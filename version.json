@@ -1,7 +1,7 @@
 {
-  "versionCode": 4,
-  "versionName": "1.1.1",
-  "apk": "https://edwinguan11.github.io/sprint/sprint-1.1.1.apk",
+  "versionCode": 6,
+  "versionName": "1.2.1",
+  "apk": "https://edwinguan11.github.io/sprint/sprint-1.2.1.apk",
   "web": "https://edwinguan11.github.io/sprint/",
-  "notes": "1.1.1：新增「專注守衛」— 打開 Instagram（可選 Threads / YouTube / TikTok / 小紅書）即跳返嚟攔截畫面；番茄鐘全屏黑板大計時；自訂任務可設「每天／每星期」重複到指定日期。"
+  "notes": "1.2.1：App 內更新示範版 — 以後每次有新版本，打開 App 就會自動問你更唔更新，唔使再上網下載。"
 }

@@ -5176,6 +5176,18 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         '<div class="set-sub">只喺 Android App 版本生效（要用 APK）</div></div></div>';
     }
 
+    // App 內更新
+    if (window.AndroidBridge && typeof window.AndroidBridge.checkUpdate === "function") {
+      let vn = "";
+      try { vn = window.AndroidBridge.versionName(); } catch (_) {}
+      h += '<div class="set-row"><div><div class="set-lbl">版本 v' + esc(vn) + '</div>' +
+        '<div class="set-sub">App 內更新：下載完自動開安裝器</div></div>' +
+        '<button class="btn-outline ink" data-act="check-update">檢查更新</button></div>';
+    } else {
+      h += '<div class="set-row"><div><div class="set-lbl">App 內更新</div>' +
+        '<div class="set-sub">只喺 Android App 版本生效（要用 APK）</div></div></div>';
+    }
+
     h += '<div class="set-row"><div class="set-lbl">備份與資料</div>' +
       '<div class="set-actions">' +
         '<button class="btn-outline ink" data-act="export-json">匯出備份</button>' +
@@ -6161,6 +6173,13 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       }
       case "guard-open-settings": {
         try { window.AndroidBridge.openAccessibilitySettings(); } catch (_) {}
+        break;
+      }
+      case "check-update": {
+        try {
+          window.AndroidBridge.checkUpdate();
+          showToast("檢查更新中…");
+        } catch (_) {}
         break;
       }
       case "guard-back": {

@@ -1,10 +1,14 @@
 package com.edwinguan.sprint;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.ProgressDialog;
 import android.content.ContentUris;
 import android.content.ContentValues;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
@@ -25,9 +29,13 @@ import android.widget.Toast;
 
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 
 public class MainActivity extends Activity {
 
@@ -95,6 +103,12 @@ public class MainActivity extends Activity {
         web.setWebChromeClient(new WebChromeClient());
         setContentView(web);
         web.loadUrl(HOME);
+        web.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                checkForUpdate(false);
+            }
+        }, 1500);
     }
 
     @Override
@@ -177,6 +191,225 @@ public class MainActivity extends Activity {
         }
     }
 
+    /* ---------- App 內更新 ---------- */
+    private static final String VERSION_URL = "https://edwinguan11.github.io/sprint/version.json";
+
+    private int appVerCode() {
+        try {
+            PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
+            return pi.versionCode;
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    private String appVerName() {
+        try {
+            PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
+            return pi.versionName == null ? "" : pi.versionName;
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    private void toastOnUi(final String msg) {
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    Toast.makeText(MainActivity.this, msg, Toast.LENGTH_SHORT).show();
+                } catch (Exception ignored) {
+                }
+            }
+        });
+    }
+
+    private void checkForUpdate(final boolean manual) {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                String body = null;
+                try {
+                    HttpURLConnection c = (HttpURLConnection) new URL(VERSION_URL + "?t=" + System.currentTimeMillis()).openConnection();
+                    c.setConnectTimeout(6000);
+                    c.setReadTimeout(6000);
+                    c.setInstanceFollowRedirects(true);
+                    InputStream in = c.getInputStream();
+                    ByteArrayOutputStream bo = new ByteArrayOutputStream();
+                    byte[] buf = new byte[4096];
+                    int n;
+                    while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+                    in.close();
+                    body = bo.toString("UTF-8");
+                } catch (Exception e) {
+                    body = null;
+                }
+                if (body == null) {
+                    if (manual) toastOnUi("檢查更新失敗：請檢查網絡");
+                    return;
+                }
+                try {
+                    JSONObject o = new JSONObject(body);
+                    final int code = o.optInt("versionCode", 0);
+                    final String name = o.optString("versionName", "");
+                    final String apk = o.optString("apk", "");
+                    final String notes = o.optString("notes", "");
+                    if (code > appVerCode() && apk.startsWith("https://")) {
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                showUpdateDialog(name, notes, apk);
+                            }
+                        });
+                    } else if (manual) {
+                        toastOnUi("已經係最新版本 v" + appVerName());
+                    }
+                } catch (Exception e) {
+                    if (manual) toastOnUi("檢查更新失敗：版本資料格式有誤");
+                }
+            }
+        }).start();
+    }
+
+    private void showUpdateDialog(String name, String notes, final String apkUrl) {
+        if (isFinishing()) return;
+        String msg = ((notes == null || notes.isEmpty()) ? "有新版本可以使用。" : notes)
+                + "\n\n要而家更新到 v" + name + "？（下載完會自動開安裝器）";
+        try {
+            new AlertDialog.Builder(this)
+                .setTitle("有新版本 v" + name)
+                .setMessage(msg)
+                .setPositiveButton("更新", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface d, int w) {
+                        startUpdateInstall(apkUrl);
+                    }
+                })
+                .setNegativeButton("稍後", null)
+                .show();
+        } catch (Exception ignored) {
+        }
+    }
+
+    private void startUpdateInstall(final String apkUrl) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            boolean allowed;
+            try {
+                allowed = getPackageManager().canRequestPackageInstalls();
+            } catch (Exception e) {
+                allowed = true;
+            }
+            if (!allowed) {
+                new AlertDialog.Builder(this)
+                    .setTitle("需要允許安裝更新")
+                    .setMessage("請在下一頁允許「衝刺」安裝應用程式，返回後再按一次「更新」即可。")
+                    .setPositiveButton("前往設定", new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface d, int w) {
+                            try {
+                                startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                                        Uri.parse("package:" + getPackageName())));
+                            } catch (Exception e) {
+                                try {
+                                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(apkUrl)));
+                                } catch (Exception ignored) {
+                                }
+                            }
+                        }
+                    })
+                    .setNegativeButton("取消", null)
+                    .show();
+                return;
+            }
+        }
+        downloadAndInstall(apkUrl);
+    }
+
+    private void downloadAndInstall(final String apkUrl) {
+        final ProgressDialog pd = new ProgressDialog(this);
+        pd.setTitle("正在下載更新");
+        pd.setMessage("請稍候…");
+        pd.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
+        pd.setMax(100);
+        pd.setCancelable(false);
+        pd.show();
+
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                final File tmp = new File(getCacheDir(), "update.apk");
+                try {
+                    HttpURLConnection c = (HttpURLConnection) new URL(apkUrl).openConnection();
+                    c.setConnectTimeout(15000);
+                    c.setReadTimeout(30000);
+                    c.setInstanceFollowRedirects(true);
+                    c.connect();
+                    int total = c.getContentLength();
+                    InputStream in = c.getInputStream();
+                    FileOutputStream out = new FileOutputStream(tmp);
+                    byte[] buf = new byte[16384];
+                    int n;
+                    long done = 0, last = 0;
+                    while ((n = in.read(buf)) > 0) {
+                        out.write(buf, 0, n);
+                        done += n;
+                        if (total > 0 && System.currentTimeMillis() - last > 120) {
+                            last = System.currentTimeMillis();
+                            final int pct = (int) (done * 100 / total);
+                            runOnUiThread(new Runnable() {
+                                @Override
+                                public void run() {
+                                    try {
+                                        pd.setProgress(pct);
+                                    } catch (Exception ignored) {
+                                    }
+                                }
+                            });
+                        }
+                    }
+                    out.close();
+                    in.close();
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            try {
+                                pd.dismiss();
+                            } catch (Exception ignored) {
+                            }
+                            if (tmp.length() < 50000) {
+                                Toast.makeText(MainActivity.this, "下載檔案不完整，請再試一次", Toast.LENGTH_LONG).show();
+                                return;
+                            }
+                            installApk();
+                        }
+                    });
+                } catch (final Exception e) {
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            try {
+                                pd.dismiss();
+                            } catch (Exception ignored) {
+                            }
+                            Toast.makeText(MainActivity.this, "下載失敗：" + e.getMessage(), Toast.LENGTH_LONG).show();
+                        }
+                    });
+                }
+            }
+        }).start();
+    }
+
+    private void installApk() {
+        try {
+            Intent i = new Intent(Intent.ACTION_VIEW);
+            i.setDataAndType(ApkProvider.CONTENT_URI, "application/vnd.android.package-archive");
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(i);
+        } catch (Exception e) {
+            Toast.makeText(this, "無法開啟安裝器：" + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+
     @Override
     public boolean onKeyDown(int code, KeyEvent e) {
         if (code == KeyEvent.KEYCODE_BACK) {
@@ -215,6 +448,22 @@ public class MainActivity extends Activity {
                     applyTheme(mode);
                 }
             });
+        }
+
+        /* ── App 內更新 ── */
+        @JavascriptInterface
+        public String versionName() {
+            return appVerName();
+        }
+
+        @JavascriptInterface
+        public int versionCode() {
+            return appVerCode();
+        }
+
+        @JavascriptInterface
+        public void checkUpdate() {
+            checkForUpdate(true);
         }
 
         /* ── 專注守衛 ── */

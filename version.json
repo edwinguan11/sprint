@@ -1,7 +1,7 @@
 {
-  "versionCode": 8,
-  "versionName": "1.4.0",
-  "apk": "https://edwinguan11.github.io/sprint/sprint-1.4.0.apk",
+  "versionCode": 9,
+  "versionName": "1.5.0",
+  "apk": "https://edwinguan11.github.io/sprint/sprint-1.5.0.apk",
   "web": "https://edwinguan11.github.io/sprint/",
-  "notes": "1.4.0：專注守衛改寫 — 直接用系統浮層即時攔截（唔再等 WebView 開畫面），秒出；修好時得時唔得；設定頁加「應用程式設定」快捷掣（自啟動／背景高耗電）。"
+  "notes": "1.5.0：\n· 守衛：「仍然要開」改 3 分鐘，到期仍在 IG 會即時再攔（唔會再一直用落去）\n· 新增「錯題本」：影相／揀相保存題目，到期（1／3／7 日）提你重做\n· 任務可以改期、自訂任務可以編輯\n· 定時提醒：08:00／13:00／20:30／22:15（22:30 上床）\n· 深度專注：開番茄鐘時攔埋 YouTube／TikTok／小紅書／Bilibili 等\n· 進度頁按科統計溫習分鐘（計時 + 完成任務）"
 }

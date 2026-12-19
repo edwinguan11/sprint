@@ -1,5 +1,6 @@
 package com.edwinguan.sprint;
 
+import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.ProgressDialog;
@@ -9,6 +10,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
@@ -20,6 +22,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.view.Window;
 import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -47,6 +50,10 @@ public class MainActivity extends Activity {
     private long lastBack = 0;
     private String pendingGuard = null;
     private boolean guardVisible = false;
+    private ValueCallback<Uri[]> fileChooserCb = null;
+    private Uri captureUri = null;
+    private static final int REQ_FILE = 1001;
+    private static final int REQ_NOTIF = 1002;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -103,8 +110,41 @@ public class MainActivity extends Activity {
             }
         });
 
-        web.setWebChromeClient(new WebChromeClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams params) {
+                if (fileChooserCb != null) fileChooserCb.onReceiveValue(null);
+                fileChooserCb = cb;
+                Intent pick = new Intent(Intent.ACTION_GET_CONTENT);
+                pick.addCategory(Intent.CATEGORY_OPENABLE);
+                pick.setType("image/*");
+                pick.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                Intent capture = null;
+                try {
+                    capture = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+                    captureUri = ApkProvider.CAPTURE_URI;
+                    capture.putExtra(MediaStore.EXTRA_OUTPUT, captureUri);
+                    capture.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    if (capture.resolveActivity(getPackageManager()) == null) capture = null;
+                } catch (Exception e) {
+                    capture = null;
+                }
+                Intent chooser = Intent.createChooser(pick, "揀錯題相片");
+                if (capture != null) chooser.putExtra(Intent.EXTRA_INITIAL_INTENTS, new Intent[]{capture});
+                try {
+                    startActivityForResult(chooser, REQ_FILE);
+                    return true;
+                } catch (Exception e) {
+                    fileChooserCb = null;
+                    return false;
+                }
+            }
+        });
         setContentView(web);
+        try {
+            ReminderScheduler.scheduleAll(this);
+        } catch (Exception ignored) {
+        }
         web.loadUrl(HOME);
         web.postDelayed(new Runnable() {
             @Override
@@ -112,6 +152,47 @@ public class MainActivity extends Activity {
                 checkForUpdate(false);
             }
         }, 1500);
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        if (req == REQ_FILE) {
+            Uri[] out = null;
+            if (res == RESULT_OK) {
+                try {
+                    if (data != null && data.getClipData() != null) {
+                        int n = data.getClipData().getItemCount();
+                        out = new Uri[n];
+                        for (int i = 0; i < n; i++) out[i] = data.getClipData().getItemAt(i).getUri();
+                    } else if (data != null && data.getData() != null) {
+                        out = new Uri[]{data.getData()};
+                    } else if (captureUri != null) {
+                        out = new Uri[]{captureUri};
+                    }
+                } catch (Exception ignored) {
+                }
+            }
+            if (fileChooserCb != null) {
+                fileChooserCb.onReceiveValue(out);
+                fileChooserCb = null;
+            }
+            captureUri = null;
+            return;
+        }
+        super.onActivityResult(req, res, data);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int req, String[] perms, int[] grant) {
+        super.onRequestPermissionsResult(req, perms, grant);
+        if (req == REQ_NOTIF) {
+            // nothing else to do — reminders will simply start showing once granted
+        }
+    }
+
+    private boolean notifPermissionGranted() {
+        if (Build.VERSION.SDK_INT < 33) return true;
+        return checkSelfPermission("android.permission.POST_NOTIFICATIONS") == PackageManager.PERMISSION_GRANTED;
     }
 
     @Override
@@ -469,6 +550,62 @@ public class MainActivity extends Activity {
             checkForUpdate(true);
         }
 
+        /* ── 深度專注：番茄鐘期間攔截所有娛樂 App（時限由 JS 傳入 epoch ms，0 = 關） ── */
+        @JavascriptInterface
+        public void setDeepFocus(final long untilMs) {
+            try {
+                getSharedPreferences(GUARD_PREFS, MODE_PRIVATE).edit().putLong("deep_until", untilMs).apply();
+            } catch (Exception ignored) {
+            }
+        }
+
+        /* ── 定時提醒 ── */
+        @JavascriptInterface
+        public String getReminderState() {
+            JSONObject o = new JSONObject();
+            try {
+                o.put("on", ReminderScheduler.enabledCsv(MainActivity.this));
+                o.put("perm", notifPermissionGranted());
+            } catch (Exception ignored) {
+            }
+            return o.toString();
+        }
+
+        @JavascriptInterface
+        public void setReminders(final String csv) {
+            try {
+                getSharedPreferences(ReminderScheduler.PREFS, MODE_PRIVATE)
+                        .edit().putString(ReminderScheduler.KEY_ON, csv == null ? "" : csv).apply();
+                ReminderScheduler.scheduleAll(MainActivity.this);
+            } catch (Exception ignored) {
+            }
+            if (csv != null && !csv.isEmpty() && !notifPermissionGranted()) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, REQ_NOTIF);
+                        } catch (Exception ignored) {
+                        }
+                    }
+                });
+            }
+        }
+
+        @JavascriptInterface
+        public void requestNotificationPermission() {
+            if (notifPermissionGranted()) return;
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, REQ_NOTIF);
+                    } catch (Exception ignored) {
+                    }
+                }
+            });
+        }
+
         /* ── 專注守衛 ── */
         @JavascriptInterface
         public String getGuardState() {
@@ -544,9 +681,10 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void allowOnce(final String pkg, final int minutes) {
-            if (pkg == null) return;
+            if (pkg == null || pkg.trim().isEmpty()) return;
+            int m = Math.max(1, Math.min(60, minutes));
             SharedPreferences sp = getSharedPreferences(GUARD_PREFS, MODE_PRIVATE);
-            sp.edit().putLong("allow_" + pkg, System.currentTimeMillis() + minutes * 60000L).apply();
+            sp.edit().putLong("allow_" + pkg.trim(), System.currentTimeMillis() + m * 60000L).apply();
         }
 
         @JavascriptInterface

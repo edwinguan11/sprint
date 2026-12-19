@@ -50,7 +50,13 @@ public class SprintGuardService extends AccessibilityService {
     private static final String GUARD_PREFS = "sprint_guard";
     private static final long DEBOUNCE_MS = 350L;
     private static final int COUNTDOWN_SECS = 10;
-    private static final int ALLOW_MINUTES = 5;
+    private static final int ALLOW_MINUTES = 3;
+    private static final String[] DEEP_APPS = {
+            "com.instagram.android", "com.instagram.barcelona", "com.google.android.youtube",
+            "com.zhiliaoapp.musically", "com.ss.android.ugc.aweme", "com.ss.android.ugc.trill",
+            "com.xingin.xhs", "tv.danmaku.bili", "com.sina.weibo", "com.smile.gifmaker",
+            "com.tencent.qqlive", "com.qiyi.video"
+    };
 
     private static final int C_BG = 0xFF101112;
     private static final int C_INK = 0xFFF2EFE6;
@@ -71,6 +77,8 @@ public class SprintGuardService extends AccessibilityService {
     private long countdownEndMs = 0;
     private String cachedImePkg = "";
     private boolean serviceBound = false;
+    private String lastForegroundPkg = "";
+    private String allowPkg = null;
 
     private final SharedPreferences.OnSharedPreferenceChangeListener prefListener =
             new SharedPreferences.OnSharedPreferenceChangeListener() {
@@ -87,6 +95,25 @@ public class SprintGuardService extends AccessibilityService {
         @Override
         public void onReceive(Context context, Intent intent) {
             dismissOverlay();
+        }
+    };
+
+    /* When the 3-minute pass expires while the blocked app is still on screen, block again. */
+    private final Runnable allowRecheckRunnable = new Runnable() {
+        @Override
+        public void run() {
+            if (!guardEnabled || sp == null) return;
+            String pkg = allowPkg;
+            if (pkg == null) return;
+            long until = sp.getLong("allow_" + pkg, 0);
+            if (System.currentTimeMillis() < until) {
+                mainHandler.postDelayed(this, 1000L);
+                return;
+            }
+            if (pkg.equals(lastForegroundPkg) && overlayView == null) {
+                boolean deep = System.currentTimeMillis() < sp.getLong("deep_until", 0);
+                showOverlay(pkg, deep);
+            }
         }
     };
 
@@ -172,8 +199,18 @@ public class SprintGuardService extends AccessibilityService {
             return;
         }
 
-        if (!guardEnabled || !blockedPkgs.contains(pkg)) {
-            // User moved to the launcher or another app — drop the overlay.
+        lastForegroundPkg = pkg;
+
+        if (!guardEnabled || sp == null) {
+            if (overlayView != null) dismissOverlay();
+            return;
+        }
+
+        long now = System.currentTimeMillis();
+        boolean deep = now < sp.getLong("deep_until", 0);
+        boolean blocked = blockedPkgs.contains(pkg) || (deep && isDeepApp(pkg));
+
+        if (!blocked) {
             if (overlayView != null) dismissOverlay();
             return;
         }
@@ -181,9 +218,8 @@ public class SprintGuardService extends AccessibilityService {
         // Already blocked on this package.
         if (overlayView != null && pkg.equals(overlayPkg)) return;
 
-        if (sp == null) return;
-        long now = System.currentTimeMillis();
-        if (now < sp.getLong("allow_" + pkg, 0)) {
+        // A granted pass only applies outside 深度專注.
+        if (!deep && now < sp.getLong("allow_" + pkg, 0)) {
             if (overlayView != null) dismissOverlay();
             return;
         }
@@ -193,12 +229,19 @@ public class SprintGuardService extends AccessibilityService {
         if (prev != null && mono - prev < DEBOUNCE_MS) return;
         lastTriggerMs.put(pkg, mono);
 
-        showOverlay(pkg);
+        showOverlay(pkg, deep);
+    }
+
+    private boolean isDeepApp(String pkg) {
+        for (String p : DEEP_APPS) {
+            if (p.equals(pkg)) return true;
+        }
+        return false;
     }
 
     /* ---------- Native block overlay (TYPE_ACCESSIBILITY_OVERLAY) ---------- */
 
-    private void showOverlay(final String pkg) {
+    private void showOverlay(final String pkg, final boolean deep) {
         if (wm == null || !serviceBound) return;
         dismissOverlay();
         try {
@@ -266,7 +309,7 @@ public class SprintGuardService extends AccessibilityService {
             title.setGravity(Gravity.CENTER);
             col.addView(title);
 
-            TextView reason = makeText(buildReason(appName, fresh, c, m), 14, 0xFFC7C3B6, Typeface.NORMAL, 0f);
+            TextView reason = makeText(deep ? buildDeepReason(appName) : buildReason(appName, fresh, c, m), 14, 0xFFC7C3B6, Typeface.NORMAL, 0f);
             reason.setLineSpacing(dp(6), 1f);
             reason.setGravity(Gravity.CENTER);
             LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
@@ -315,6 +358,10 @@ public class SprintGuardService extends AccessibilityService {
             });
             LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, dp(52));
+            if (deep) {
+                allowBtn.setVisibility(View.GONE);
+                allowBtn.setOnClickListener(null);
+            }
             col.addView(allowBtn, alp);
 
             Button backBtn = new Button(this);
@@ -373,7 +420,11 @@ public class SprintGuardService extends AccessibilityService {
             if (sp != null) sp.edit().putLong("allow_" + pkg, until).commit();
         } catch (Exception ignored) {
         }
+        allowPkg = pkg;
         dismissOverlay();
+        mainHandler.removeCallbacks(allowRecheckRunnable);
+        // +600ms so the pref check inside the runnable is definitely past the deadline
+        mainHandler.postDelayed(allowRecheckRunnable, ALLOW_MINUTES * 60000L + 600L);
     }
 
     private void goStudyApp() {
@@ -422,6 +473,19 @@ public class SprintGuardService extends AccessibilityService {
             return "而家 " + time + "，今日仲有 " + c + " 項未做（約 " + m + " 分鐘）。做完先開 " + appName + "。";
         }
         return "今日任務全清，你已經贏咗今日。真係要開就過咗 10 秒冷靜期先。";
+    }
+
+    private String buildDeepReason(String appName) {
+        long left = 0;
+        try {
+            if (sp != null) left = sp.getLong("deep_until", 0) - System.currentTimeMillis();
+        } catch (Exception ignored) {
+        }
+        int mins = (int) Math.max(1, Math.ceil(left / 60000.0));
+        if (mins >= 1) {
+            return "深度專注進行中，仲有 " + mins + " 分鐘。做完先開 " + appName + "。";
+        }
+        return "深度專注進行中。做完先開 " + appName + "。";
     }
 
     private View statCell(String value, String label) {
@@ -513,6 +577,7 @@ public class SprintGuardService extends AccessibilityService {
     }
 
     private void cleanup() {
+        mainHandler.removeCallbacks(allowRecheckRunnable);
         dismissOverlay();
         if (sp != null) {
             try {

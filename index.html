@@ -2205,7 +2205,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   background: var(--paper-2);
   border-top: 1px solid var(--rule);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   z-index: 500;
   box-shadow: 0 -4px 18px -14px rgba(34,40,44,.4);
 }
@@ -3011,6 +3011,395 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   line-height: 1.6;
 }
 
+/* ── 錯題本 ── */
+.page-note {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  margin: 8px 0 0;
+}
+
+.mis-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 18px 0 8px;
+}
+
+.mis-card {
+  display: flex;
+  gap: 10px;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ink-3);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.mis-card.is-due {
+  border-left-color: var(--red);
+}
+
+.mis-thumb {
+  flex: 0 0 auto;
+  width: 78px;
+  height: 78px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--paper-3);
+}
+
+.mis-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mis-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mis-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mis-state {
+  font-size: 11px;
+  letter-spacing: .04em;
+  padding: 1px 6px;
+  border-radius: 2px;
+  border: 1px solid var(--rule);
+  color: var(--ink-2);
+}
+
+.mis-state.due {
+  border-color: var(--red);
+  color: var(--red);
+  font-weight: 700;
+}
+
+.mis-state.done {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.mis-note {
+  font-size: 13.5px;
+  line-height: 1.45;
+  margin-top: 4px;
+  word-break: break-word;
+}
+
+.mis-nonote {
+  color: var(--ink-3);
+}
+
+.mis-meta {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  margin-top: 3px;
+}
+
+.mis-acts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.mis-btn {
+  min-height: 34px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.mis-today-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  margin-top: 10px;
+  border-color: var(--red);
+  border-style: dashed;
+}
+
+.mis-today-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.mis-today-sub {
+  font-size: 12px;
+  color: var(--ink-2);
+  margin-top: 3px;
+}
+
+.mis-today-thumbs {
+  display: flex;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.mis-today-thumbs img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+.mis-file-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px dashed var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.mis-pick-note {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  line-height: 1.5;
+  margin: 6px 0 8px;
+}
+
+.mis-prev-row {
+  margin-top: 4px;
+}
+
+.mis-prev {
+  position: relative;
+  width: 70px;
+  height: 70px;
+}
+
+.mis-prev img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+.mis-prev-x {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper-2);
+  font-size: 13px;
+  line-height: 22px;
+  text-align: center;
+  padding: 0;
+}
+
+.img-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 970;
+  background: rgba(8, 9, 10, .94);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  gap: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.img-viewer.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.img-viewer img {
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  border: 1px solid rgba(244, 238, 225, .25);
+  background: #fff;
+  border-radius: 3px;
+}
+
+.img-viewer-cap {
+  color: #d8d3c4;
+  font-size: 12.5px;
+  text-align: center;
+  max-width: 90vw;
+}
+
+.img-viewer-close {
+  min-height: 42px;
+  padding: 8px 22px;
+  border: 1px solid rgba(244, 238, 225, .5);
+  border-radius: 3px;
+  color: #f4eee1;
+  background: transparent;
+  font-size: 14px;
+}
+
+/* ── 任務選單／改期 ── */
+.menu-task {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 0 12px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 8px;
+}
+
+.menu-task-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  text-align: left;
+}
+
+.menu-item span {
+  font-size: 12px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.menu-item.danger {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.mv-date-wrap {
+  margin-top: 10px;
+}
+
+.moved-tag {
+  border-style: dashed;
+}
+
+/* ── 定時提醒 ── */
+.rem-box {
+  border: 1px dashed var(--rule);
+  border-radius: 3px;
+  padding: 4px 10px 10px;
+  margin: 8px 0 10px;
+  background: var(--paper);
+}
+
+.rem-box .set-row {
+  border-bottom: none;
+}
+
+.rem-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.rem-time {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.rem-desc {
+  font-size: 11.5px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+
+/* ── 按科溫習分鐘 ── */
+.submin-list {
+  margin-top: 12px;
+}
+
+.submin-row {
+  margin-bottom: 10px;
+}
+
+.submin-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.submin-val {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.submin-sep {
+  font-size: 10.5px;
+  color: var(--ink-3);
+  margin: 0 2px 0 3px;
+}
+
+.submin-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--paper-3);
+  overflow: hidden;
+  margin-top: 3px;
+}
+
+.submin-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--ink-3);
+}
+
+.submin-bar.ghost i {
+  background: var(--ink-3);
+  opacity: .45;
+}
+
 /* ── Toast ── */
 .toast {
   position: fixed;
@@ -3167,6 +3556,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     <svg class="ico" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>
     <span>計劃</span>
   </button>
+  <button class="tab-btn" data-act="tab" data-tab="mistake">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>
+    <span>錯題</span>
+    <span class="tab-badge" id="nav-mis-badge" hidden>0</span>
+  </button>
   <button class="tab-btn" data-act="tab" data-tab="progress">
     <svg class="ico" viewBox="0 0 24 24"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8"/></svg>
     <span>進度</span>
@@ -3184,6 +3578,12 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 
 <div class="guard-overlay" id="guard-overlay" aria-hidden="true">
   <div class="guard-board" id="guard-board"></div>
+</div>
+
+<div class="img-viewer" id="img-viewer" aria-hidden="true">
+  <img id="img-viewer-img" alt="錯題大圖">
+  <div class="img-viewer-cap" id="img-viewer-cap"></div>
+  <button class="img-viewer-close" data-act="img-close">閂返</button>
 </div>
 
 <div class="levelup-overlay" id="levelup-overlay" aria-hidden="true">
@@ -3321,12 +3721,15 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       reviews: [],
       focus: [],
       allclear: [],
+      mistakes: [],
+      moved: {},
       settings: {
         goal: Number(PLAN.dailyGoal) || 120,
         theme: "auto",
         sound: true,
         focusLight: false,
-        focusMin: 30
+        focusMin: 30,
+        deepFocus: true
       },
       seen: { intro: true },
       focusTimer: null
@@ -3389,8 +3792,34 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       });
     }
 
+    if (Array.isArray(raw.mistakes)) {
+      raw.mistakes.forEach(function (m) {
+        if (!m || typeof m !== "object" || !m.id) return;
+        const img = typeof m.img === "string" ? m.img : "";
+        if (img.indexOf("data:image/") !== 0) return;
+        const st = Number(m.stage);
+        s.mistakes.push({
+          id: String(m.id),
+          sub: SUBJECTS[m.sub] ? m.sub : "other",
+          img: img,
+          note: typeof m.note === "string" ? m.note.slice(0, 300) : "",
+          created: typeof m.created === "string" ? m.created : ymd(new Date()),
+          due: typeof m.due === "string" ? m.due : ymd(new Date()),
+          stage: (st === 1 || st === 2) ? st : 0,
+          archived: Boolean(m.archived)
+        });
+      });
+    }
+
+    if (raw.moved && typeof raw.moved === "object" && !Array.isArray(raw.moved)) {
+      Object.keys(raw.moved).forEach(function (k) {
+        const d = raw.moved[k];
+        if (typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d)) s.moved[k] = d;
+      });
+    }
+
     if (Array.isArray(raw.ledger)) {
-      const validKinds = { task: 1, review: 1, focus: 1, allclear: 1, streak: 1, adjust: 1 };
+      const validKinds = { task: 1, review: 1, focus: 1, allclear: 1, streak: 1, adjust: 1, mistake: 1 };
       raw.ledger.forEach(function (row) {
         if (!row || typeof row !== "object") return;
         const pts = Number(row.pts);
@@ -3450,6 +3879,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       }
       if (typeof raw.settings.sound === "boolean") s.settings.sound = raw.settings.sound;
       if (typeof raw.settings.focusLight === "boolean") s.settings.focusLight = raw.settings.focusLight;
+      if (typeof raw.settings.deepFocus === "boolean") s.settings.deepFocus = raw.settings.deepFocus;
       const fm = Number(raw.settings.focusMin);
       if (isFinite(fm) && fm >= 5 && fm <= 180) s.settings.focusMin = Math.round(fm / 5) * 5;
     }
@@ -3499,8 +3929,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   function saveState() {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      return true;
     } catch (_) {
-      // Ignore storage quota / restriction errors
+      // Storage quota / restriction error — caller decides what to say
+      return false;
     }
   }
 
@@ -3515,6 +3947,14 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   const LAST_DAY = PLAN.days[PLAN.days.length - 1].date;
   const DAY_MAP = {};
   PLAN.days.forEach(function (d) { DAY_MAP[d.date] = d; });
+  /* task id -> { date: original plan date, task } — lets a task be postponed to another day */
+  const TASK_HOME = {};
+  PLAN.days.forEach(function (d) {
+    d.tasks.forEach(function (t) { TASK_HOME[t.id] = { date: d.date, task: t }; });
+  });
+  function taskEffectiveDate(id, homeDate) {
+    return (state && state.moved && state.moved[id]) ? state.moved[id] : homeDate;
+  }
   const STAGE_MAP = {};
   PLAN.stages.forEach(function (st) { STAGE_MAP[st.id] = st; });
   const EXAM_MAP = {};
@@ -3551,13 +3991,19 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   }
 
   function getTasksForDate(dateStr) {
-    const planDay = DAY_MAP[dateStr];
     const list = [];
-    if (planDay && Array.isArray(planDay.tasks)) {
-      planDay.tasks.forEach(function (t) {
-        list.push(Object.assign({}, t, { date: dateStr, isCustom: false }));
-      });
-    }
+    Object.keys(TASK_HOME).forEach(function (id) {
+      const h = TASK_HOME[id];
+      if (taskEffectiveDate(id, h.date) === dateStr) {
+        list.push(Object.assign({}, h.task, {
+          id: id,
+          date: dateStr,
+          isCustom: false,
+          isMoved: Boolean(state.moved && state.moved[id]),
+          homeDate: h.date
+        }));
+      }
+    });
     state.custom.forEach(function (c) {
       if (customOccursOn(c, dateStr)) {
         list.push(Object.assign({}, c, {
@@ -3781,11 +4227,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 
   function getPastUnfinished(todayStr) {
     const list = [];
-    PLAN.days.forEach(function (d) {
-      if (d.date < todayStr) {
-        d.tasks.forEach(function (t) {
-          if (!state.done[t.id]) list.push({ date: d.date, task: t });
-        });
+    Object.keys(TASK_HOME).forEach(function (id) {
+      const h = TASK_HOME[id];
+      const eff = taskEffectiveDate(id, h.date);
+      if (eff < todayStr && !state.done[id]) {
+        list.push({ date: eff, task: Object.assign({}, h.task, { date: eff, homeDate: h.date }) });
       }
     });
     // Recurring custom tasks are daily habits, not debts: only one-off custom tasks show up here.
@@ -4541,16 +4987,15 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     if (isDone) {
       html += '<span class="done-stamp">完成</span>';
     }
-    if (task.isCustom) {
-      html += '<button class="task-more-btn" data-act="ask-del" data-id="' + esc(task.id) + '" aria-label="刪除自訂任務">' +
-        '<svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button>';
-    }
+    html += '<button class="task-more-btn" data-act="task-menu" data-id="' + esc(task.id) + '" aria-label="任務選項">' +
+      '<svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button>';
     html += '</div>';
 
     html += '<div class="task-meta">';
     html += '<span class="sub-tag">' + esc(sub.name) + '</span>';
     if (task.isCustom) html += '<span class="custom-tag">自訂</span>';
     if (task.isRepeat) html += '<span class="custom-tag repeat-tag">' + (task.repeat === "weekly" ? "每星期" : "每天") + '</span>';
+    if (task.isMoved) html += '<span class="late-tag moved-tag">改期自 ' + fmtMD(task.homeDate || task.date) + '</span>';
     if (isPastUndone && opts.showLate) html += '<span class="late-tag">補做</span>';
     html += '<span>' + esc(minLabel) + '</span>';
     html += '<span class="pts-val">+' + esc(task.pts) + ' 分</span>';
@@ -4847,6 +5292,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       h += '<button class="btn-text" data-act="next-rec">換一個</button>';
     }
     h += '</div></div></section>';
+
+    // 5b. Due mistake photos for today
+    if (isToday) h += renderTodayMistakeCard(todayStr);
 
     // 6. Tasks of the selected day grouped by slot
     h += '<div class="tasks-header-row stagger" style="--si:4">';
@@ -5294,13 +5742,61 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       totalFocusMin += Number(f.min) || 0;
       if (f.at && ymd(new Date(f.at)) === todayStr) todayFocusMin += Number(f.min) || 0;
     });
+    // per-subject minutes: timer minutes (focus sessions) + completed-task estimates
+    const subFocus = {};
+    function bumpSubFocus(sub, mins) {
+      const k = SUBJECTS[sub] ? sub : "other";
+      if (!subFocus[k]) subFocus[k] = { focus: 0, task: 0 };
+      subFocus[k].focus += mins;
+    }
+    state.focus.forEach(function (f) {
+      let sub = "other";
+      if (f.taskId) {
+        const t = findTaskById(f.taskId);
+        if (t) sub = t.sub;
+      }
+      bumpSubFocus(sub, Number(f.min) || 0);
+    });
+    const subTaskMin = {};
+    Object.keys(TASK_HOME).forEach(function (id) {
+      if (!state.done[id]) return;
+      const t = TASK_HOME[id].task;
+      const k = SUBJECTS[t.sub] ? t.sub : "other";
+      subTaskMin[k] = (subTaskMin[k] || 0) + (Number(t.min) || 0);
+    });
+    const subMinKeys = Object.keys(subFocus).concat(Object.keys(subTaskMin)).filter(function (v, idx, arr) { return arr.indexOf(v) === idx; });
+    let maxSubMin = 0;
+    subMinKeys.forEach(function (k) {
+      const f = subFocus[k] ? subFocus[k].focus : 0;
+      const tm = subTaskMin[k] || 0;
+      maxSubMin = Math.max(maxSubMin, f, tm);
+    });
+    let subMinHtml = '';
+    subMinKeys.forEach(function (k) {
+      const sub = SUBJECTS[k] || SUBJECTS.other;
+      const f = subFocus[k] ? subFocus[k].focus : 0;
+      const tm = subTaskMin[k] || 0;
+      if (!f && !tm) return;
+      subMinHtml += '<div class="submin-row">' +
+        '<div class="submin-head">' +
+          '<span class="sub-tag" style="--sub-color:var(' + sub.colorVar + ')">' + esc(sub.name) + '</span>' +
+          '<span class="submin-val tabular">' + f + ' 分鐘<span class="submin-sep">計時</span>· 約 ' + tm + ' 分鐘<span class="submin-sep">完成任務</span></span>' +
+        '</div>' +
+        '<div class="submin-bar"><i style="width:' + Math.round(f / Math.max(1, maxSubMin) * 100) + '%;background:var(' + sub.colorVar + ')"></i></div>' +
+        '<div class="submin-bar ghost"><i style="width:' + Math.round(tm / Math.max(1, maxSubMin) * 100) + '%"></i></div>' +
+      '</div>';
+    });
+    if (!subMinHtml) subMinHtml = '<div class="empty-box">仲未有溫習分鐘紀錄。開個番茄鐘，時間會自動記落科目。</div>';
+
     h += '<section class="card prog-card">' +
-      '<h2 class="prog-title">溫習時間</h2>' +
+      '<h2 class="prog-title">溫習時間 <span class="prog-title-sub">按科統計</span></h2>' +
       '<div class="focus-summary">' +
         '<div class="st-box"><div class="st-val">' + totalFocusMin + '</div><div class="st-lbl">總分鐘</div></div>' +
         '<div class="st-box"><div class="st-val">' + state.focus.length + '</div><div class="st-lbl">番茄次數</div></div>' +
         '<div class="st-box"><div class="st-val">' + todayFocusMin + '</div><div class="st-lbl">今日分鐘</div></div>' +
-      '</div></section>';
+      '</div>' +
+      '<div class="submin-list">' + subMinHtml + '</div>' +
+      '<p class="weak-hint">實線 = 番茄鐘／計時器實際分鐘（跟任務科目）；下線 = 已打勾任務嘅預計分鐘。</p></section>';
 
     // 8. 溫習法寶典
     h += '<section class="card prog-card" id="sec-tips">';
@@ -5340,6 +5836,37 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         '<button class="' + (state.settings.sound ? "active" : "") + '" data-act="set-sound" data-on="1">開</button>' +
         '<button class="' + (!state.settings.sound ? "active" : "") + '" data-act="set-sound" data-on="0">關</button>' +
       '</div></div>';
+
+    // 深度專注
+    h += '<div class="set-row"><div><div class="set-lbl">深度專注</div>' +
+      '<div class="set-sub">開番茄鐘時，守衛連 YouTube／TikTok／小紅書／Bilibili 等娛樂 App 都攔（要守衛開咗）</div></div>' +
+      '<div class="seg-btns">' +
+        '<button class="' + (state.settings.deepFocus ? "active" : "") + '" data-act="set-deep" data-on="1">開</button>' +
+        '<button class="' + (!state.settings.deepFocus ? "active" : "") + '" data-act="set-deep" data-on="0">關</button>' +
+      '</div></div>';
+
+    // 定時提醒
+    const rs = readReminderState();
+    if (rs) {
+      h += '<div class="rem-box">';
+      h += '<div class="set-row"><div><div class="set-lbl">定時提醒</div>' +
+        '<div class="set-sub">' + (rs.perm ? "每日自動通知你開工／早睡" : "需要允許通知先收到提醒") + '</div></div>' +
+        (rs.perm ? '' : '<button class="btn-outline ink" data-act="rem-perm">允許通知</button>') + '</div>';
+      REMINDER_SLOTS.forEach(function (sl) {
+        const on = rs.on.indexOf(sl.k) !== -1;
+        h += '<div class="rem-row"><div><div class="rem-time tabular">' + sl.time + '</div>' +
+          '<div class="rem-desc">' + esc(sl.label) + ' · ' + esc(sl.desc) + '</div></div>' +
+          '<div class="seg-btns">' +
+            '<button class="' + (on ? "active" : "") + '" data-act="rem-toggle" data-slot="' + sl.k + '" data-on="1">開</button>' +
+            '<button class="' + (!on ? "active" : "") + '" data-act="rem-toggle" data-slot="' + sl.k + '" data-on="0">關</button>' +
+          '</div></div>';
+      });
+      h += '<p class="weak-hint">晚上 22:15 提你準備 22:30 上床。vivo／iQOO 如收唔到，去 應用程式設定 開「自啟動」同「高耗電背景允許」。</p>';
+      h += '</div>';
+    } else {
+      h += '<div class="set-row"><div><div class="set-lbl">定時提醒</div>' +
+        '<div class="set-sub">只喺 Android App 版本生效（要用 APK）</div></div></div>';
+    }
 
     // 專注守衛
     const gs = readGuardState();
@@ -5400,14 +5927,306 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     return h;
   }
 
+
+  /* ── Screen 4: 錯題本（拍照，隔 1／3／7 日提你重做） ── */
+  let misDraft = null;      // { imgs: [dataUrl], sub, note }
+  let confirmMisDelId = null;
+
+  function getDueMistakes(todayStr) {
+    return state.mistakes.filter(function (m) { return !m.archived && m.due <= todayStr; })
+      .sort(function (a, b) { return a.due < b.due ? -1 : 1; });
+  }
+  function getUpcomingMistakes(todayStr) {
+    return state.mistakes.filter(function (m) { return !m.archived && m.due > todayStr; })
+      .sort(function (a, b) { return a.due < b.due ? -1 : 1; });
+  }
+  function mistakesSizeKB() {
+    try { return Math.round(JSON.stringify(state.mistakes).length / 1024); } catch (_) { return 0; }
+  }
+
+  function compressImage(file, cb) {
+    try {
+      const reader = new FileReader();
+      reader.onload = function () {
+        const img = new Image();
+        img.onload = function () {
+          try {
+            const MAX = 1100;
+            let w = img.naturalWidth || img.width;
+            let hh = img.naturalHeight || img.height;
+            if (!w || !hh) { cb(null); return; }
+            if (w >= hh && w > MAX) { hh = Math.round(hh * MAX / w); w = MAX; }
+            else if (hh > w && hh > MAX) { w = Math.round(w * MAX / hh); hh = MAX; }
+            const c = document.createElement("canvas");
+            c.width = w; c.height = hh;
+            const ctx = c.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, hh);
+            ctx.drawImage(img, 0, 0, w, hh);
+            let q = 0.62;
+            let out = c.toDataURL("image/jpeg", q);
+            while (out.length > 230000 && q > 0.32) { q -= 0.08; out = c.toDataURL("image/jpeg", q); }
+            cb(out);
+          } catch (_) { cb(null); }
+        };
+        img.onerror = function () { cb(null); };
+        img.src = reader.result;
+      };
+      reader.onerror = function () { cb(null); };
+      reader.readAsDataURL(file);
+    } catch (_) { cb(null); }
+  }
+
+  function handleMistakeFiles(files) {
+    if (!files || !files.length) return;
+    const list = Array.prototype.slice.call(files).slice(0, 4);
+    let pending = list.length;
+    list.forEach(function (f) {
+      compressImage(f, function (dataUrl) {
+        pending--;
+        if (dataUrl && misDraft) {
+          if (misDraft.imgs.length < 4) misDraft.imgs.push(dataUrl);
+        } else if (!dataUrl && misDraft) {
+          showToast("其中一張相片讀唔到，試下再揀");
+        }
+        if (pending <= 0) renderMistakePreviews();
+      });
+    });
+  }
+
+  function renderMistakePreviews() {
+    const box = document.getElementById("mis-previews");
+    if (!box || !misDraft) return;
+    if (!misDraft.imgs.length) { box.innerHTML = ""; return; }
+    box.innerHTML = misDraft.imgs.map(function (src, i) {
+      return '<div class="mis-prev"><img src="' + src + '" alt=""><button type="button" class="mis-prev-x" data-act="mis-remove-img" data-idx="' + i + '" aria-label="移除">×</button></div>';
+    }).join("");
+  }
+
+  function openMistakeSheet() {
+    misDraft = { imgs: [], sub: "math", note: "" };
+    const subChips = Object.keys(SUBJECTS).map(function (k) {
+      const sub = SUBJECTS[k];
+      return '<button type="button" class="sub-pick-chip' + (misDraft.sub === k ? ' active' : '') + '" style="--sub-color:var(' + sub.colorVar + ')" data-act="pick-mis-sub" data-sub="' + k + '">' + esc(sub.name) + '</button>';
+    }).join("");
+    openSheet(
+      '<div class="drag-handle"></div>' +
+      '<div class="sheet-head"><h2 class="sheet-title">加錯題</h2>' +
+        '<button class="btn-text" data-act="close-sheet">關閉</button></div>' +
+      '<div class="field"><label>影相／揀相（最多 4 張）</label>' +
+        '<input type="file" id="mis-file" accept="image/*" multiple class="mis-file-input">' +
+        '<div class="mis-pick-note">影低題目就得，唔使改圖；儲存後明日會提你重做。</div>' +
+        '<div class="chip-grid mis-prev-row" id="mis-previews"></div>' +
+      '</div>' +
+      '<div class="field"><label>科目</label><div class="chip-grid" id="mis-subs">' + subChips + '</div></div>' +
+      '<div class="field"><label for="mis-note">備註（可留空）</label>' +
+        '<input id="mis-note" type="text" placeholder="例如：第 8 題，錯在實線／虛線" autocomplete="off"></div>' +
+      '<button type="button" class="btn-primary full-btn" data-act="save-mistake">儲存錯題</button>'
+    );
+    setTimeout(function () {
+      const inp = document.getElementById("mis-file");
+      if (inp) inp.addEventListener("change", function () { handleMistakeFiles(inp.files); });
+    }, 0);
+  }
+
+  function saveMistakes() {
+    if (!misDraft || misDraft.imgs.length === 0) {
+      showToast("請先影相或揀最少一張相");
+      return;
+    }
+    const noteEl = document.getElementById("mis-note");
+    const note = noteEl ? noteEl.value.trim().slice(0, 300) : "";
+    const todayStr = getTodayYmd();
+    const base = Date.now();
+    const added = misDraft.imgs.map(function (src, i) {
+      return {
+        id: "m_" + base + "_" + i,
+        sub: misDraft.sub,
+        img: src,
+        note: note,
+        created: todayStr,
+        due: addDays(todayStr, 1),
+        stage: 0,
+        archived: false
+      };
+    });
+    added.forEach(function (m) { state.mistakes.push(m); });
+    if (!saveState()) {
+      added.forEach(function (m) { state.mistakes.pop(); });
+      showToast("儲存空間唔夠：刪咗啲舊錯題相再試");
+      return;
+    }
+    misDraft = null;
+    closeSheet();
+    activeTab = "mistake";
+    render();
+    showToast("已加入 " + added.length + " 張錯題 · 明日提醒重做");
+  }
+
+  function completeMistake(id) {
+    const m = state.mistakes.filter(function (x) { return x.id === id; })[0];
+    if (!m) return;
+    const todayStr = getTodayYmd();
+    appendLedger(10, "mistake", m.id, "錯題重做：" + (m.note || (SUBJECTS[m.sub] || SUBJECTS.other).name));
+    playTick(); buzz(12);
+    if (m.stage === 0) {
+      m.stage = 1;
+      m.due = addDays(todayStr, 3);
+      showToast("已重做 +10 分 · 3 日後再考你");
+    } else if (m.stage === 1) {
+      m.stage = 2;
+      m.due = addDays(todayStr, 7);
+      showToast("已重做 +10 分 · 7 日後最後一次");
+    } else {
+      m.archived = true;
+      showToast("已重做 +10 分 · 呢題畢業！");
+    }
+    checkStreakMilestone(todayStr);
+    saveState();
+    render();
+  }
+
+  function deleteMistake(id) {
+    state.mistakes = state.mistakes.filter(function (m) { return m.id !== id; });
+    state.ledger = state.ledger.filter(function (r) { return !(r.kind === "mistake" && r.ref === id); });
+    confirmMisDelId = null;
+    saveState();
+    render();
+    showToast("已刪除");
+  }
+
+  function openImageViewer(id) {
+    const m = state.mistakes.filter(function (x) { return x.id === id; })[0];
+    const box = document.getElementById("img-viewer");
+    if (!m || !box) return;
+    document.getElementById("img-viewer-img").src = m.img;
+    const sub = SUBJECTS[m.sub] || SUBJECTS.other;
+    document.getElementById("img-viewer-cap").textContent = sub.name + (m.note ? " · " + m.note : "");
+    box.classList.add("open");
+    box.setAttribute("aria-hidden", "false");
+  }
+  function closeImageViewer() {
+    const box = document.getElementById("img-viewer");
+    if (!box) return;
+    box.classList.remove("open");
+    box.setAttribute("aria-hidden", "true");
+    const im = document.getElementById("img-viewer-img");
+    if (im) im.removeAttribute("src");
+  }
+
+  function renderMistakeRow(m, todayStr) {
+    const sub = SUBJECTS[m.sub] || SUBJECTS.other;
+    const due = !m.archived && m.due <= todayStr;
+    const over = due ? diffDays(m.due, todayStr) : 0;
+    let stateTxt, stateCls;
+    if (m.archived) { stateTxt = "已完成"; stateCls = "done"; }
+    else if (due) { stateTxt = over > 0 ? "逾期 " + over + " 日" : "今日到期"; stateCls = "due"; }
+    else { stateTxt = "下次 " + fmtMD(m.due); stateCls = "later"; }
+    let h = '<div class="mis-card' + (due ? " is-due" : "") + '">';
+    h += '<button class="mis-thumb" data-act="mis-view" data-id="' + esc(m.id) + '" aria-label="睇大圖"><img src="' + esc(m.img) + '" alt="錯題相片"></button>';
+    h += '<div class="mis-main">';
+    h += '<div class="mis-top"><span class="sub-tag" style="--sub-color:var(' + sub.colorVar + ')">' + esc(sub.name) + '</span>' +
+      '<span class="mis-state ' + stateCls + '">' + esc(stateTxt) + '</span></div>';
+    h += '<div class="mis-note">' + (m.note ? esc(m.note) : '<span class="mis-nonote">（冇備註）</span>') + '</div>';
+    h += '<div class="mis-meta tabular">' + fmtMD(m.created) + ' 加入 · 已重做 ' + m.stage + ' 次</div>';
+    h += '<div class="mis-acts">';
+    if (due) {
+      h += '<button class="btn-outline ink mis-btn" data-act="mis-done" data-id="' + esc(m.id) + '">已重做 +10</button>';
+    }
+    if (confirmMisDelId === m.id) {
+      h += '<button class="btn-outline danger mis-btn" data-act="mis-del-yes" data-id="' + esc(m.id) + '">確定刪除？</button>';
+      h += '<button class="btn-text" data-act="mis-del-no">取消</button>';
+    } else {
+      h += '<button class="btn-text" data-act="mis-del-ask" data-id="' + esc(m.id) + '">刪除</button>';
+    }
+    h += '</div></div></div>';
+    return h;
+  }
+
+  function renderMistakeScreen() {
+    const todayStr = getTodayYmd();
+    const due = getDueMistakes(todayStr);
+    const later = getUpcomingMistakes(todayStr);
+    const archived = state.mistakes.filter(function (m) { return m.archived; });
+    let h = '<header class="page-head stagger" style="--si:0">';
+    h += '<h1 class="page-title">錯題本</h1>';
+    h += '<div class="page-stat tabular">到期 ' + due.length + ' · 之後 ' + later.length + ' · 已完成 ' + archived.length + '</div>';
+    h += '<p class="page-note">影低題目就保存，唔使改圖。儲存後明日到期；重做一次隔 3 日，再隔 7 日。</p>';
+    h += '</header>';
+    h += '<button class="btn-primary full-btn stagger" style="--si:1" data-act="open-mistake">＋ 加錯題（影相／揀相）</button>';
+
+    if (state.mistakes.length === 0) {
+      h += '<div class="empty-box stagger" style="--si:2">仲未有錯題。做卷／做功課錯咗嘅題目，影張相擺呢度，到期會提你重做。</div>';
+      return h;
+    }
+    if (due.length) {
+      h += '<h2 class="section-heading mis-head stagger" style="--si:2">今日要重做 <span class="score-goal tabular">' + due.length + '</span></h2>';
+      due.forEach(function (m) { h += renderMistakeRow(m, todayStr); });
+    }
+    if (later.length) {
+      h += '<h2 class="section-heading mis-head stagger" style="--si:3">之後到期 <span class="score-goal tabular">' + later.length + '</span></h2>';
+      later.forEach(function (m) { h += renderMistakeRow(m, todayStr); });
+    }
+    if (archived.length) {
+      h += '<h2 class="section-heading mis-head stagger" style="--si:4">已完成 <span class="score-goal tabular">' + archived.length + '</span></h2>';
+      archived.forEach(function (m) { h += renderMistakeRow(m, todayStr); });
+    }
+    h += '<p class="weak-hint">相片用 ' + mistakesSizeKB() + ' KB（上限約 4.5 MB）。備份 JSON 會連相片一齊匯出。</p>';
+    return h;
+  }
+
+  function renderTodayMistakeCard(todayStr) {
+    const due = getDueMistakes(todayStr);
+    if (!due.length) return "";
+    let h = '<button class="card mis-today-card stagger" style="--si:3" data-act="tab" data-tab="mistake">';
+    h += '<div class="mis-today-left"><div class="mis-today-title">今日要重做 ' + due.length + ' 張錯題</div>' +
+      '<div class="mis-today-sub">影咗嘅題目到期喇，重做一次 +10 分</div></div>';
+    h += '<div class="mis-today-thumbs">';
+    due.slice(0, 3).forEach(function (m) { h += '<img src="' + esc(m.img) + '" alt="">'; });
+    h += '</div></button>';
+    return h;
+  }
+
+  /* Deep focus: while a focus timer is running, the native guard also blocks every entertainment app. */
+  function pushDeepFocus() {
+    if (!window.AndroidBridge || typeof window.AndroidBridge.setDeepFocus !== "function") return;
+    try {
+      let until = 0;
+      if (state.settings.deepFocus && state.focusTimer && state.focusTimer.running) {
+        until = state.focusTimer.endAt || 0;
+      }
+      window.AndroidBridge.setDeepFocus(until);
+    } catch (_) {}
+  }
+
+  /* ── 定時提醒 (Android) ── */
+  const REMINDER_SLOTS = [
+    { k: "m", label: "早上", time: "08:00", desc: "今日有幾多項任務" },
+    { k: "a", label: "午間", time: "13:00", desc: "仲有幾多未做，開個番茄鐘？" },
+    { k: "e", label: "晚上", time: "20:30", desc: "今晚仲有幾多項" },
+    { k: "n", label: "睡前", time: "22:15", desc: "22:30 上床，早啲休息" }
+  ];
+  function readReminderState() {
+    if (!window.AndroidBridge || typeof window.AndroidBridge.getReminderState !== "function") return null;
+    try {
+      const r = JSON.parse(window.AndroidBridge.getReminderState());
+      return {
+        on: String(r.on || "").split(",").filter(Boolean),
+        perm: r.perm !== false
+      };
+    } catch (_) { return null; }
+  }
+
   /* ── Main Render ── */
   function render() {
     const main = document.getElementById("main-view");
     const fab = document.getElementById("fab-add");
     const badge = document.getElementById("nav-rev-badge");
+    const misBadge = document.getElementById("nav-mis-badge");
     const tabBtns = document.querySelectorAll("#tabbar .tab-btn");
 
     applyTheme();
+    pushDeepFocus();
 
     const todayStr = getTodayYmd();
     const dueCount = getDueReviews(todayStr).length;
@@ -5417,6 +6236,15 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         badge.hidden = false;
       } else {
         badge.hidden = true;
+      }
+    }
+    const dueMis = getDueMistakes(todayStr).length;
+    if (misBadge) {
+      if (dueMis > 0) {
+        misBadge.textContent = String(dueMis);
+        misBadge.hidden = false;
+      } else {
+        misBadge.hidden = true;
       }
     }
 
@@ -5432,6 +6260,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       main.innerHTML = renderTodayScreen();
     } else if (activeTab === "plan") {
       main.innerHTML = renderPlanScreen();
+    } else if (activeTab === "mistake") {
+      main.innerHTML = renderMistakeScreen();
     } else {
       main.innerHTML = renderProgressScreen();
     }
@@ -5481,6 +6311,106 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         p: state.ledger.reduce(function (a, r) { return a + (Number(r.pts) || 0); }, 0)
       }));
     } catch (_) {}
+  }
+
+  /* ── 任務選單：改期／編輯／刪除 ── */
+  let moveDraft = null; // { taskId, date }
+
+  function openTaskMenu(id) {
+    const task = findTaskById(id);
+    if (!task) return;
+    const sub = SUBJECTS[task.sub] || SUBJECTS.other;
+    let h = '<div class="drag-handle"></div>';
+    h += '<div class="sheet-head"><h2 class="sheet-title">任務選項</h2>' +
+      '<button class="btn-text" data-act="close-sheet">關閉</button></div>';
+    h += '<div class="menu-task"><span class="sub-tag" style="--sub-color:var(' + sub.colorVar + ')">' + esc(sub.name) + '</span>' +
+      '<span class="menu-task-title">' + esc(task.title) + '</span></div>';
+    h += '<div class="menu-list">';
+    h += '<button class="menu-item" data-act="open-move" data-id="' + esc(id) + '">改期（搬去第日）<span>' + fmtDMY(task.date) + ' →</span></button>';
+    if (task.isCustom) {
+      h += '<button class="menu-item" data-act="open-edit-custom" data-id="' + esc(id) + '">編輯（標題／科目／分鐘／重複）<span>→</span></button>';
+    }
+    const homeOfTask = TASK_HOME[id] ? TASK_HOME[id].date : (task.homeDate || "");
+    if (state.moved && state.moved[id] && homeOfTask) {
+      h += '<button class="menu-item" data-act="unmove" data-id="' + esc(id) + '">搬返原本日子<span>' + fmtDMY(homeOfTask) + '</span></button>';
+    }
+    if (task.isCustom) {
+      h += '<button class="menu-item danger" data-act="ask-del" data-id="' + esc(id) + '">刪除' + (task.isRepeat ? '（所有日子）' : '') + '<span>→</span></button>';
+    }
+    h += '</div>';
+    openSheet(h);
+  }
+
+  function openMoveSheet(id) {
+    const task = findTaskById(id);
+    if (!task) return;
+    moveDraft = { taskId: id, date: task.date };
+    const title = task.title;
+    const quick = [1, 2, 3].map(function (n) {
+      const d = addDays(task.date < getTodayYmd() ? getTodayYmd() : task.date, n);
+      return '<button type="button" class="sub-pick-chip" style="--sub-color:var(--green)" data-act="mv-quick" data-date="' + d + '">' + (n === 1 ? "聽日" : n === 2 ? "後日" : "+3 日") + ' ' + fmtMD(d) + '</button>';
+    }).join("");
+    openSheet(
+      '<div class="drag-handle"></div>' +
+      '<div class="sheet-head"><h2 class="sheet-title">改期</h2>' +
+        '<button class="btn-text" data-act="close-sheet">關閉</button></div>' +
+      '<div class="menu-task"><span class="menu-task-title">' + esc(title) + '</span></div>' +
+      '<div class="field"><label>搬去邊日</label>' +
+        '<div class="chip-grid">' + quick + '</div>' +
+        '<div class="mv-date-wrap">' + dateFieldHTML("mv-date", moveDraft.date) + '</div>' +
+      '</div>' +
+      '<div class="ct-summary" id="mv-summary"></div>' +
+      '<button type="button" class="btn-primary full-btn" data-act="save-move">確認改期</button>'
+    );
+    setTimeout(syncMoveSheet, 0);
+  }
+
+  function syncMoveSheet() {
+    if (!moveDraft) return;
+    const el = document.getElementById("mv-date-val");
+    if (el) el.textContent = fmtDMY(moveDraft.date);
+    document.querySelectorAll('[data-act="mv-quick"]').forEach(function (c) {
+      c.classList.toggle("active", c.getAttribute("data-date") === moveDraft.date);
+    });
+    const sum = document.getElementById("mv-summary");
+    if (sum) {
+      const t = findTaskById(moveDraft.taskId);
+      const home = t && t.homeDate ? t.homeDate : (t ? t.date : "");
+      sum.textContent = "由 " + fmtDMY(home) + " 搬去 " + fmtDMY(moveDraft.date) + "。原本日子唔會再見到佢；搬走期間唔計「舊任務未清」。";
+    }
+  }
+
+  function saveMove() {
+    if (!moveDraft) return;
+    const id = moveDraft.taskId;
+    const task = findTaskById(id);
+    if (!task) return;
+    const date = moveDraft.date;
+    if (TASK_HOME[id]) {
+      const home = TASK_HOME[id].date;
+      if (date === home) delete state.moved[id];
+      else state.moved[id] = date;
+    } else if (task.isCustom) {
+      const base = String(id).split("@")[0];
+      const c = state.custom.filter(function (x) { return x.id === base; })[0];
+      if (c) c.date = date;
+    } else {
+      return;
+    }
+    saveState();
+    moveDraft = null;
+    datePop = null;
+    closeSheet();
+    render();
+    showToast("已改期");
+  }
+
+  function unmoveTask(id) {
+    delete state.moved[id];
+    saveState();
+    closeSheet();
+    render();
+    showToast("已搬返原本日子");
   }
 
   /* ── Bottom Sheet Helpers ── */
@@ -5552,22 +6482,21 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     if (!datePop) return;
     const slot = document.getElementById("dp-slot-" + datePop.target);
     if (!slot) return;
-    const isStart = datePop.target === "ct-date";
-    const cur = isStart ? customDraft.date : customDraftUntil();
-    const min = isStart ? FIRST_DAY : customDraft.date;
+    const cur = datePop.cur;
+    const min = datePop.min || "";
     const y = datePop.y;
     const m = datePop.m;
     const firstDow = new Date(y, m, 1).getDay();
     const daysInMonth = new Date(y, m + 1, 0).getDate();
     const todayStr = getTodayYmd();
     let grid = "";
-    for (let i = 0; i < firstDow; i++) grid += '<span class="cal-pad"></span>';
+    for (let k = 0; k < firstDow; k++) grid += '<span class="cal-pad"></span>';
     for (let d = 1; d <= daysInMonth; d++) {
       const ds = y + "-" + pad2(m + 1) + "-" + pad2(d);
       const cls = ["cal-day"];
       if (ds === cur) cls.push("is-selected");
       if (ds === todayStr) cls.push("is-today");
-      grid += '<button type="button" class="' + cls.join(" ") + '"' + (ds < min ? " disabled" : "") +
+      grid += '<button type="button" class="' + cls.join(" ") + '"' + (min && ds < min ? " disabled" : "") +
         ' data-act="dp-pick" data-ymd="' + ds + '">' + d + '</button>';
     }
     slot.hidden = false;
@@ -5583,16 +6512,14 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       '</div>';
   }
 
-  function openDatePop(target) {
+  function openDatePop(target, cur, min, onPick) {
     if (datePop && datePop.target === target) {
       datePop = null;
       renderDatePop();
       return;
     }
-    const cur = target === "ct-date" ? customDraft.date : (customDraftUntil() || addDays(customDraft.date, 30));
-    if (target === "ct-until" && !customDraft.until) customDraft.until = cur;
     const d = parseYmd(cur);
-    datePop = { target: target, y: d.getFullYear(), m: d.getMonth() };
+    datePop = { target: target, y: d.getFullYear(), m: d.getMonth(), cur: cur, min: min || "", onPick: onPick };
     renderDatePop();
     const slot = document.getElementById("dp-slot-" + target);
     if (slot && slot.scrollIntoView) {
@@ -5604,19 +6531,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 
   function pickDatePop(ymdStr) {
     if (!datePop) return;
-    if (datePop.target === "ct-date") {
-      customDraft.date = ymdStr;
-      const el = document.getElementById("ct-date-val");
-      if (el) el.textContent = fmtDMY(ymdStr);
-    } else {
-      customDraft.until = ymdStr;
-      customDraft.untilMode = "date";
-      const el = document.getElementById("ct-until-val");
-      if (el) el.textContent = fmtDMY(ymdStr);
-    }
+    const cb = datePop.onPick;
     datePop = null;
     renderDatePop();
-    syncCustomSheetSummary();
+    if (typeof cb === "function") cb(ymdStr);
   }
 
   function syncCustomSheetSummary() {
@@ -5654,10 +6572,22 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     }
   }
 
-  function openCustomSheet(prefillDate) {
-    const start = prefillDate || selectedDay || getTodayYmd();
+  function openCustomSheet(prefillDate, editId) {
+    const editC = editId ? state.custom.filter(function (c) { return c.id === editId; })[0] : null;
+    const start = editC ? editC.date : (prefillDate || selectedDay || getTodayYmd());
     datePop = null;
-    customDraft = {
+    customDraft = editC ? {
+      editId: editC.id,
+      date: editC.date,
+      sub: editC.sub,
+      min: editC.min,
+      title: editC.title,
+      repeat: editC.repeat || "none",
+      weekdays: (editC.weekdays || []).slice(),
+      untilMode: editC.until ? "date" : "never",
+      until: editC.until || ""
+    } : {
+      editId: null,
       date: start,
       sub: "chi",
       min: 30,
@@ -5684,10 +6614,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 
     openSheet(
       '<div class="drag-handle"></div>' +
-      '<div class="sheet-head"><h2 class="sheet-title">加自訂任務</h2>' +
+      '<div class="sheet-head"><h2 class="sheet-title">' + (customDraft.editId ? "編輯自訂任務" : "加自訂任務") + '</h2>' +
         '<button class="btn-text" data-act="close-sheet">關閉</button></div>' +
       '<div class="field"><label for="ct-title">標題</label>' +
-        '<input id="ct-title" type="text" placeholder="例如：刷單詞 30 分鐘" autocomplete="off"></div>' +
+        '<input id="ct-title" type="text" placeholder="例如：刷單詞 30 分鐘" autocomplete="off" value="' + esc(customDraft.title || "") + '"></div>' +
       '<div class="field"><label>重複</label>' +
         '<div class="chip-grid" id="ct-repeat">' + repChips + '</div>' +
         '<div class="chip-grid wd-row" id="ct-weekdays" hidden>' + wdChips + '</div>' +
@@ -5761,20 +6691,36 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         until = "";
       }
     }
-    const newTask = {
-      id: "c_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
-      date: date,
-      slot: "custom",
-      sub: customDraft.sub,
-      title: title,
-      min: min,
-      pts: pts,
-      detail: "",
-      repeat: repeat,
-      weekdays: weekdays,
-      until: until
-    };
-    state.custom.push(newTask);
+    const editId = customDraft.editId || null;
+    let newTask;
+    if (editId) {
+      const old = state.custom.filter(function (c) { return c.id === editId; })[0];
+      if (!old) return;
+      old.date = date;
+      old.sub = customDraft.sub;
+      old.title = title;
+      old.min = min;
+      old.pts = pts;
+      old.repeat = repeat;
+      old.weekdays = weekdays;
+      old.until = until;
+      newTask = old;
+    } else {
+      newTask = {
+        id: "c_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        date: date,
+        slot: "custom",
+        sub: customDraft.sub,
+        title: title,
+        min: min,
+        pts: pts,
+        detail: "",
+        repeat: repeat,
+        weekdays: weekdays,
+        until: until
+      };
+      state.custom.push(newTask);
+    }
     if (DAY_MAP[date]) {
       openStages[getStageForDate(date).id] = true;
       openPlanDays[date] = true;
@@ -5783,7 +6729,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     datePop = null;
     closeSheet();
     render();
-    if (repeat === "none") {
+    if (editId) {
+      showToast("已更新任務");
+    } else if (repeat === "none") {
       showToast("已加入 +" + pts + " 分");
     } else {
       const n = countCustomOccurrences(newTask);
@@ -6022,6 +6970,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     if (ft.running) ft.endAt = Date.now() + min * 60000;
     if ([25, 45, 60].indexOf(min) === -1) state.settings.focusMin = min;
     saveState();
+    pushDeepFocus();
     renderFocusBoard();
   }
 
@@ -6067,6 +7016,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     const ov = document.getElementById("focus-overlay");
     ov.classList.remove("open");
     ov.setAttribute("aria-hidden", "true");
+    pushDeepFocus();
     render();
   }
 
@@ -6087,6 +7037,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     appendLedger(pts, "focus", taskId, "專注 " + ft.min + " 分鐘");
     state.focusTimer = null;
     saveState();
+    pushDeepFocus();
 
     playChime();
     buzz([15, 60, 15]);
@@ -6163,7 +7114,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     } else if (s.count > 0) {
       reason = "而家 " + fmtHHMM(now) + "，今日仲有 " + s.count + " 項未做（約 " + s.mins + " 分鐘）。做完先開 " + appName + "。";
     } else {
-      reason = "今日 " + s.total + " 項全清，你已經贏咗今日。真係要開，就過咗 10 秒冷靜期先。";
+      reason = "今日 " + s.total + " 項全清，你已經贏咗今日。要開就過 10 秒冷靜期（只放行 3 分鐘）。";
     }
     board.innerHTML =
       '<div class="guard-kicker">專注守衛</div>' +
@@ -6191,7 +7142,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       b.textContent = "仍然要開（" + guardSecsLeft + "）";
     } else {
       b.disabled = false;
-      b.textContent = "仍然要開（5 分鐘）";
+      b.textContent = "仍然要開（3 分鐘）";
     }
   }
 
@@ -6332,6 +7283,83 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         }, 80);
         break;
       }
+      case "task-menu": {
+        openTaskMenu(btn.getAttribute("data-id"));
+        break;
+      }
+      case "open-move": {
+        openMoveSheet(btn.getAttribute("data-id"));
+        break;
+      }
+      case "mv-quick": {
+        if (moveDraft) {
+          moveDraft.date = btn.getAttribute("data-date");
+          syncMoveSheet();
+        }
+        break;
+      }
+      case "save-move": {
+        saveMove();
+        break;
+      }
+      case "unmove": {
+        unmoveTask(btn.getAttribute("data-id"));
+        break;
+      }
+      case "open-edit-custom": {
+        const id = btn.getAttribute("data-id");
+        const base = String(id).split("@")[0];
+        openCustomSheet(null, base);
+        break;
+      }
+      case "open-mistake": {
+        openMistakeSheet();
+        break;
+      }
+      case "pick-mis-sub": {
+        if (misDraft) misDraft.sub = btn.getAttribute("data-sub") || "other";
+        document.querySelectorAll("#mis-subs .sub-pick-chip").forEach(function (c) {
+          c.classList.toggle("active", c.getAttribute("data-sub") === (misDraft && misDraft.sub));
+        });
+        break;
+      }
+      case "mis-remove-img": {
+        if (misDraft) {
+          misDraft.imgs.splice(Number(btn.getAttribute("data-idx")) || 0, 1);
+          renderMistakePreviews();
+        }
+        break;
+      }
+      case "save-mistake": {
+        saveMistakes();
+        break;
+      }
+      case "mis-done": {
+        completeMistake(btn.getAttribute("data-id"));
+        break;
+      }
+      case "mis-del-ask": {
+        confirmMisDelId = btn.getAttribute("data-id");
+        render();
+        break;
+      }
+      case "mis-del-no": {
+        confirmMisDelId = null;
+        render();
+        break;
+      }
+      case "mis-del-yes": {
+        deleteMistake(btn.getAttribute("data-id"));
+        break;
+      }
+      case "mis-view": {
+        openImageViewer(btn.getAttribute("data-id"));
+        break;
+      }
+      case "img-close": {
+        closeImageViewer();
+        break;
+      }
       case "next-rec": {
         if (window.__currentRecCount > 1) {
           recIndex = (recIndex + 1) % window.__currentRecCount;
@@ -6462,7 +7490,31 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         break;
       }
       case "dp-open": {
-        openDatePop(btn.getAttribute("data-target"));
+        const tgt = btn.getAttribute("data-target");
+        if (tgt === "ct-date") {
+          openDatePop("ct-date", customDraft.date, FIRST_DAY, function (v) {
+            customDraft.date = v;
+            const el = document.getElementById("ct-date-val");
+            if (el) el.textContent = fmtDMY(v);
+            syncCustomSheetSummary();
+          });
+        } else if (tgt === "ct-until") {
+          const cur = customDraftUntil() || addDays(customDraft.date, 30);
+          openDatePop("ct-until", cur, customDraft.date, function (v) {
+            customDraft.until = v;
+            customDraft.untilMode = "date";
+            const el = document.getElementById("ct-until-val");
+            if (el) el.textContent = fmtDMY(v);
+            syncCustomSheetSummary();
+          });
+        } else if (tgt === "mv-date" && moveDraft) {
+          openDatePop("mv-date", moveDraft.date, getTodayYmd(), function (v) {
+            moveDraft.date = v;
+            const el = document.getElementById("mv-date-val");
+            if (el) el.textContent = fmtDMY(v);
+            syncMoveSheet();
+          });
+        }
         break;
       }
       case "dp-month": {
@@ -6518,6 +7570,34 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         if (state.settings.sound) playTick();
         break;
       }
+      case "set-deep": {
+        state.settings.deepFocus = btn.getAttribute("data-on") === "1";
+        saveState();
+        pushDeepFocus();
+        render();
+        showToast(state.settings.deepFocus ? "深度專注已開：番茄鐘期間攔截娛樂 App" : "深度專注已關");
+        break;
+      }
+      case "rem-toggle": {
+        const r0 = readReminderState();
+        if (!r0) break;
+        const slot = btn.getAttribute("data-slot");
+        const on = btn.getAttribute("data-on") === "1";
+        const list = r0.on.slice();
+        const i = list.indexOf(slot);
+        if (on && i === -1) list.push(slot);
+        if (!on && i !== -1) list.splice(i, 1);
+        const order = ["m", "a", "e", "n"];
+        list.sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
+        try { window.AndroidBridge.setReminders(list.join(",")); } catch (_) {}
+        render();
+        break;
+      }
+      case "rem-perm": {
+        try { window.AndroidBridge.requestNotificationPermission(); } catch (_) {}
+        showToast("喺系統問你嘅時候按「允許」");
+        break;
+      }
       case "guard-toggle": {
         const g0 = readGuardState();
         if (!g0) break;
@@ -6562,7 +7642,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         if (guardSecsLeft > 0) break;
         clearInterval(guardCountdownTimer);
         guardCountdownTimer = null;
-        try { window.AndroidBridge.allowOnce(guardPkg, 5); } catch (_) {}
+        try { window.AndroidBridge.allowOnce(guardPkg, 3); } catch (_) {}
         closeGuardOverlay();
         try { window.AndroidBridge.openApp(guardPkg); } catch (_) {}
         break;
@@ -6657,6 +7737,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
           acquireWakeLock();
         }
         saveState();
+        pushDeepFocus();
         renderFocusBoard();
         break;
       }

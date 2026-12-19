@@ -394,48 +394,49 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 }
 
 .cd-main-row {
+  --cd-size: clamp(26px, 12vw, 48px);
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 8px;
+  flex-wrap: nowrap;
 }
 
 .cd-days-wrap {
   display: inline-flex;
   align-items: baseline;
-  gap: 5px;
+  gap: 4px;
 }
 
 .cd-days {
   font-family: var(--font-serif);
   font-variant-numeric: tabular-nums;
-  font-size: 44px;
+  font-size: var(--cd-size);
   font-weight: 700;
   line-height: 1;
-  letter-spacing: .01em;
+  letter-spacing: 0;
 }
 
 .cd-unit {
-  font-size: 13px;
+  font-size: clamp(11px, 3vw, 14px);
   color: var(--board-ink-dim);
 }
 
 .cd-hms {
   font-family: var(--font-serif);
   font-variant-numeric: tabular-nums;
-  font-size: 20px;
-  font-weight: 600;
+  font-size: var(--cd-size);
+  font-weight: 700;
   line-height: 1;
   display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  letter-spacing: .02em;
+  align-items: baseline;
+  gap: 0;
+  letter-spacing: 0;
 }
 
 .cd-digit-slot {
   display: inline-block;
-  min-width: 1.25em;
+  min-width: 1.08em;
   text-align: center;
   overflow: hidden;
   vertical-align: bottom;
@@ -451,8 +452,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 }
 
 .cd-sep {
-  opacity: .65;
-  margin: 0 1px;
+  opacity: .6;
+  margin: 0;
 }
 
 .cd-done-msg {

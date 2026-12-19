@@ -1,7 +1,7 @@
 {
-  "versionCode": 11,
-  "versionName": "1.5.2",
-  "apk": "https://edwinguan11.github.io/sprint/sprint-1.5.2.apk",
+  "versionCode": 12,
+  "versionName": "1.5.3",
+  "apk": "https://edwinguan11.github.io/sprint/sprint-1.5.3.apk",
   "web": "https://edwinguan11.github.io/sprint/",
-  "notes": "1.5.2：\n· 溫習時間只計真正計時嘅分鐘（唔再顯示「約 X 分鐘」預計），「準備」唔計入\n· 任務按「開始專注」會直接用該任务本身嘅分鐘（例如 90 分鐘），自由專注維持 25 分鐘"
+  "notes": "1.5.3：倒數牌「小時:分鐘:秒」放大到同「日子」一樣大細，同一行顯示"
 }

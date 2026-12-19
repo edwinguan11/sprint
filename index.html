@@ -3385,11 +3385,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   background: var(--ink-3);
 }
 
-.submin-bar.ghost i {
-  background: var(--ink-3);
-  opacity: .45;
-}
-
 /* ── Toast ── */
 .toast {
   position: fixed;
@@ -5728,65 +5723,52 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     // 7. 溫習時間
     let totalFocusMin = 0;
     let todayFocusMin = 0;
-    state.focus.forEach(function (f) {
-      totalFocusMin += Number(f.min) || 0;
-      if (f.at && ymd(new Date(f.at)) === todayStr) todayFocusMin += Number(f.min) || 0;
-    });
-    // per-subject minutes: timer minutes (focus sessions) + completed-task estimates
+    let focusCount = 0;
+    // per-subject minutes: timer minutes (focus sessions only, excluding prep)
     const subFocus = {};
-    function bumpSubFocus(sub, mins) {
-      const k = SUBJECTS[sub] ? sub : "other";
-      if (!subFocus[k]) subFocus[k] = { focus: 0, task: 0 };
-      subFocus[k].focus += mins;
-    }
     state.focus.forEach(function (f) {
       let sub = "other";
       if (f.taskId) {
         const t = findTaskById(f.taskId);
         if (t) sub = t.sub;
       }
-      bumpSubFocus(sub, Number(f.min) || 0);
+      if (sub === "prep") return;
+      const mins = Number(f.min) || 0;
+      totalFocusMin += mins;
+      focusCount++;
+      if (f.at && ymd(new Date(f.at)) === todayStr) todayFocusMin += mins;
+      const k = SUBJECTS[sub] ? sub : "other";
+      subFocus[k] = (subFocus[k] || 0) + mins;
     });
-    const subTaskMin = {};
-    Object.keys(TASK_HOME).forEach(function (id) {
-      if (!state.done[id]) return;
-      const t = TASK_HOME[id].task;
-      const k = SUBJECTS[t.sub] ? t.sub : "other";
-      subTaskMin[k] = (subTaskMin[k] || 0) + (Number(t.min) || 0);
-    });
-    const subMinKeys = Object.keys(subFocus).concat(Object.keys(subTaskMin)).filter(function (v, idx, arr) { return arr.indexOf(v) === idx; });
+    const subMinKeys = Object.keys(subFocus);
     let maxSubMin = 0;
     subMinKeys.forEach(function (k) {
-      const f = subFocus[k] ? subFocus[k].focus : 0;
-      const tm = subTaskMin[k] || 0;
-      maxSubMin = Math.max(maxSubMin, f, tm);
+      maxSubMin = Math.max(maxSubMin, subFocus[k] || 0);
     });
     let subMinHtml = '';
     subMinKeys.forEach(function (k) {
       const sub = SUBJECTS[k] || SUBJECTS.other;
-      const f = subFocus[k] ? subFocus[k].focus : 0;
-      const tm = subTaskMin[k] || 0;
-      if (!f && !tm) return;
+      const f = subFocus[k] || 0;
+      if (!f) return;
       subMinHtml += '<div class="submin-row">' +
         '<div class="submin-head">' +
           '<span class="sub-tag" style="--sub-color:var(' + sub.colorVar + ')">' + esc(sub.name) + '</span>' +
-          '<span class="submin-val tabular">' + f + ' 分鐘<span class="submin-sep">計時</span>· 約 ' + tm + ' 分鐘<span class="submin-sep">完成任務</span></span>' +
+          '<span class="submin-val tabular">' + f + ' 分鐘</span>' +
         '</div>' +
         '<div class="submin-bar"><i style="width:' + Math.round(f / Math.max(1, maxSubMin) * 100) + '%;background:var(' + sub.colorVar + ')"></i></div>' +
-        '<div class="submin-bar ghost"><i style="width:' + Math.round(tm / Math.max(1, maxSubMin) * 100) + '%"></i></div>' +
       '</div>';
     });
-    if (!subMinHtml) subMinHtml = '<div class="empty-box">仲未有溫習分鐘紀錄。開個番茄鐘，時間會自動記落科目。</div>';
+    if (!subMinHtml) subMinHtml = '<div class="empty-box">仲未有計時紀錄。按任務「開始專注」開番茄鐘，時間會自動記落科目。</div>';
 
     h += '<section class="card prog-card">' +
       '<h2 class="prog-title">溫習時間 <span class="prog-title-sub">按科統計</span></h2>' +
       '<div class="focus-summary">' +
         '<div class="st-box"><div class="st-val">' + totalFocusMin + '</div><div class="st-lbl">總分鐘</div></div>' +
-        '<div class="st-box"><div class="st-val">' + state.focus.length + '</div><div class="st-lbl">番茄次數</div></div>' +
+        '<div class="st-box"><div class="st-val">' + focusCount + '</div><div class="st-lbl">番茄次數</div></div>' +
         '<div class="st-box"><div class="st-val">' + todayFocusMin + '</div><div class="st-lbl">今日分鐘</div></div>' +
       '</div>' +
       '<div class="submin-list">' + subMinHtml + '</div>' +
-      '<p class="weak-hint">實線 = 番茄鐘／計時器實際分鐘（跟任務科目）；下線 = 已打勾任務嘅預計分鐘。</p></section>';
+      '<p class="weak-hint">只計番茄鐘／計時器實際分鐘（跟任務科目）；「準備」唔計。</p></section>';
 
     // 8. 溫習法寶典
     h += '<section class="card prog-card" id="sec-tips">';
@@ -6977,7 +6959,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         return;
       }
     } else {
-      const min = 25;
+      const rawMin = task && Number(task.min) > 0 ? Number(task.min) : 25;
+      const min = Math.max(5, Math.min(180, Math.round(rawMin / 5) * 5));
       state.focusTimer = {
         running: true,
         endAt: Date.now() + min * 60000,

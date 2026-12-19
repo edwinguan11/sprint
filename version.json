@@ -1,7 +1,7 @@
 {
-  "versionCode": 6,
-  "versionName": "1.2.1",
-  "apk": "https://edwinguan11.github.io/sprint/sprint-1.2.1.apk",
+  "versionCode": 7,
+  "versionName": "1.3.0",
+  "apk": "https://edwinguan11.github.io/sprint/sprint-1.3.0.apk",
   "web": "https://edwinguan11.github.io/sprint/",
-  "notes": "1.2.1：App 內更新示範版 — 以後每次有新版本，打開 App 就會自動問你更唔更新，唔使再上網下載。"
+  "notes": "1.3.0：\n· 日期全部改做「日/月/年」（19/12/2026），自訂任務用內建日曆揀日子\n· 重複任務唔再限 1 月 20 日：預設「一直重複」，可揀「指定完結日」；考試完結後 App 照用\n· 專注模式改做黑白（黑底白字，可切白底黑字），加「自訂」分鐘（5–180）\n· 修好讀取舊紀錄時自訂重複任務會令紀錄被重置嘅 bug"
 }

@@ -1,0 +1,5754 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f5f52">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="衝刺">
+<link rel="manifest" href="manifest.webmanifest">
+<title>衝刺 — 溫習手帳</title>
+<style>
+:root {
+  --paper: #f4eee1;
+  --paper-2: #fbf7ec;
+  --paper-3: #e9e1cf;
+  --ink: #22282c;
+  --ink-2: #5d635f;
+  --ink-3: #8d8a7e;
+  --green: #1f5f52;
+  --green-2: #2a7a68;
+  --red: #c2402c;
+  --rule: #cfc5ae;
+  --shadow: 0 1px 0 rgba(34,40,44,.08), 0 10px 24px -18px rgba(34,40,44,.45);
+  --margin-line: rgba(194,64,44,.18);
+  --tape: rgba(235,214,162,.62);
+  --stamp-blend: multiply;
+  --sub-math: #2f6690;
+  --sub-chi: #b0442c;
+  --sub-eng: #2f7d5c;
+  --sub-ict: #6b4e8f;
+  --sub-bafs: #a5701c;
+  --sub-csd: #4c6b3a;
+  --sub-prep: #6f6a5f;
+  --sub-other: #6f6a5f;
+  --font-serif: "Noto Serif TC","Songti TC","PMingLiU","Noto Serif CJK TC",Georgia,serif;
+  --font-sans: "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  --heat-0: #e9e1cf;
+  --heat-1: #bfd8cf;
+  --heat-2: #7db4a3;
+  --heat-3: #3e8774;
+  --heat-4: #1f5f52;
+  --board-bg: #1f5f52;
+  --board-bg-2: #17493f;
+  --board-ink: #f4eee1;
+  --board-ink-dim: rgba(244,238,225,.72);
+  --board-rule: rgba(244,238,225,.2);
+  --tab-h: 62px;
+}
+
+[data-theme="dark"] {
+  --paper: #14181a;
+  --paper-2: #1c2225;
+  --paper-3: #242b2e;
+  --ink: #ece6d6;
+  --ink-2: #a8a595;
+  --ink-3: #77776c;
+  --green: #3f9c85;
+  --green-2: #4cb399;
+  --red: #e2604a;
+  --rule: #333b3c;
+  --shadow: 0 1px 0 rgba(0,0,0,.35), 0 12px 26px -18px rgba(0,0,0,.75);
+  --margin-line: rgba(226,96,74,.22);
+  --tape: rgba(168,150,108,.36);
+  --stamp-blend: normal;
+  --sub-math: #6aa2cf;
+  --sub-chi: #df775d;
+  --sub-eng: #58b48b;
+  --sub-ict: #a587cc;
+  --sub-bafs: #d9a043;
+  --sub-csd: #82aa69;
+  --sub-prep: #a29d90;
+  --sub-other: #a29d90;
+  --heat-0: #242b2e;
+  --heat-1: #234740;
+  --heat-2: #2b6457;
+  --heat-3: #36806e;
+  --heat-4: #4fb097;
+  --board-bg: #173a34;
+  --board-bg-2: #112c27;
+  --board-ink: #ece6d6;
+  --board-ink-dim: rgba(236,230,214,.72);
+  --board-rule: rgba(236,230,214,.18);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(34,40,44,.085) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+[data-theme="dark"] body {
+  background-image: radial-gradient(rgba(236,230,214,.055) 1px, transparent 1px);
+}
+
+/* Paper grain texture overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 950;
+  opacity: .036;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  background: none;
+  border: 0;
+  padding: 0;
+  user-select: none;
+  transition: transform 110ms ease, background-color 140ms ease, opacity 140ms ease, border-color 140ms ease;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+}
+
+.serif {
+  font-family: var(--font-serif);
+  letter-spacing: .04em;
+}
+
+.planner-shell {
+  max-width: 560px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 12px 14px calc(var(--tab-h) + 34px + env(safe-area-inset-bottom));
+  position: relative;
+}
+
+@media (min-width: 820px) {
+  .planner-shell {
+    padding-top: 24px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+.main-view {
+  position: relative;
+}
+
+.main-view.view-enter {
+  animation: viewEnter 220ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes viewEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stagger {
+  animation: cardStagger 260ms cubic-bezier(.2,.8,.2,1) both;
+  animation-delay: calc(var(--si, 0) * 40ms);
+}
+
+@keyframes cardStagger {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Inline SVG icon base */
+.ico {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  flex-shrink: 0;
+  display: block;
+}
+
+.ico-sm {
+  width: 16px;
+  height: 16px;
+}
+
+.ico-xs {
+  width: 14px;
+  height: 14px;
+}
+
+/* Paper card base */
+.card {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+/* ── Masthead ── */
+.masthead {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.masthead-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  gap: 8px;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .24em;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.seal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--red);
+  display: inline-block;
+  transform: rotate(10deg);
+}
+
+.badge-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  min-height: 26px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+
+.badge-chip.back-today {
+  border-color: var(--green);
+  color: var(--green);
+  font-weight: 600;
+  min-height: 30px;
+}
+
+.badge-chip.preview {
+  border-color: var(--sub-bafs);
+  color: var(--sub-bafs);
+}
+
+.badge-chip.done-all {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.theme-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.4px solid var(--ink);
+  background: var(--paper-2);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.theme-btn:hover {
+  background: var(--paper-3);
+}
+
+.masthead-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.masthead-date {
+  font-family: var(--font-serif);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: .04em;
+  margin: 0;
+}
+
+.masthead-stage {
+  font-size: 12px;
+  color: var(--ink-2);
+  margin: 4px 0 0;
+  letter-spacing: .04em;
+}
+
+/* ── Countdown Departure Board ── */
+.countdown-board {
+  background: linear-gradient(180deg, var(--board-bg) 0%, var(--board-bg-2) 100%);
+  color: var(--board-ink);
+  border-radius: 5px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: 12px;
+  position: relative;
+  border: 1px solid rgba(0,0,0,.18);
+}
+
+.perf-edge {
+  height: 6px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(244,238,225,.24) 0px,
+    rgba(244,238,225,.24) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+  border-bottom: 1px dashed rgba(244,238,225,.22);
+}
+
+.cd-body {
+  padding: 14px 16px 12px;
+}
+
+.cd-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: .12em;
+  color: var(--board-ink-dim);
+  margin-bottom: 6px;
+}
+
+.cd-target-pill {
+  font-size: 11px;
+  letter-spacing: .06em;
+  padding: 1px 6px;
+  border: 1px solid var(--board-rule);
+  border-radius: 2px;
+  color: var(--board-ink);
+}
+
+.cd-main-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cd-days-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.cd-days {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .01em;
+}
+
+.cd-unit {
+  font-size: 13px;
+  color: var(--board-ink-dim);
+}
+
+.cd-hms {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  letter-spacing: .02em;
+}
+
+.cd-digit-slot {
+  display: inline-block;
+  min-width: 1.25em;
+  text-align: center;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.cd-digit-slot.swap {
+  animation: digitSwap 120ms ease-out;
+}
+
+@keyframes digitSwap {
+  from { opacity: .4; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cd-sep {
+  opacity: .65;
+  margin: 0 1px;
+}
+
+.cd-done-msg {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  padding: 6px 0 2px;
+}
+
+.cd-sub {
+  font-size: 12px;
+  color: var(--board-ink-dim);
+  margin-top: 4px;
+}
+
+.cd-chips {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--board-rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cd-chip {
+  font-size: 11px;
+  letter-spacing: .03em;
+  padding: 3px 7px;
+  border: 1px solid var(--board-rule);
+  border-radius: 3px;
+  color: var(--board-ink);
+  background: rgba(255,255,255,.06);
+  white-space: nowrap;
+}
+
+/* ── Score Strip ── */
+.score-strip {
+  display: grid;
+  grid-template-columns: 1.28fr 1fr .92fr;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.score-cell {
+  padding: 10px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+
+.score-cell + .score-cell {
+  border-left: 1px solid var(--rule);
+}
+
+.score-today-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ring-box {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.ring-svg {
+  width: 56px;
+  height: 56px;
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  fill: none;
+  stroke: var(--paper-3);
+  stroke-width: 5;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 900ms cubic-bezier(.2,.8,.2,1);
+}
+
+.ring-fill.goal-met {
+  stroke: var(--red);
+}
+
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.score-num-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  min-width: 0;
+}
+
+.score-label {
+  font-size: 11px;
+  color: var(--ink-2);
+  letter-spacing: .08em;
+  line-height: 1.2;
+}
+
+.score-big {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.score-goal {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.score-sub-val {
+  font-size: 11px;
+  color: var(--green);
+  font-weight: 600;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.streak-val-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.flame-ico {
+  width: 18px;
+  height: 18px;
+  color: var(--red);
+  transform-origin: 50% 85%;
+  animation: flameFlicker 1.3s ease-in-out infinite;
+}
+
+@keyframes flameFlicker {
+  0%, 100% { transform: scaleY(1) rotate(-2deg); opacity: .95; }
+  30% { transform: scaleY(1.1) rotate(2deg); opacity: 1; }
+  65% { transform: scaleY(.94) rotate(-1deg); opacity: .88; }
+}
+
+/* ── Past Unfinished Note ── */
+.past-note {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  background: var(--paper-3);
+  border: 1px dashed var(--rule);
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--ink-2);
+  text-align: left;
+  min-height: 40px;
+}
+
+.past-note strong {
+  color: var(--red);
+  font-weight: 600;
+}
+
+/* ── Day Strip ── */
+.day-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 1px 6px;
+  margin-bottom: 10px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.day-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.day-chip {
+  flex: 0 0 54px;
+  min-height: 60px;
+  padding: 6px 4px 7px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--paper-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  position: relative;
+}
+
+.day-chip .dc-wd {
+  font-size: 11px;
+  color: var(--ink-3);
+  line-height: 1;
+}
+
+.day-chip .dc-num {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.day-chip .dc-dots {
+  display: flex;
+  gap: 3px;
+  min-height: 5px;
+  align-items: center;
+}
+
+.day-chip .dc-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--rule);
+}
+
+.day-chip .dc-dot.on {
+  background: var(--green);
+}
+
+.day-chip.is-exam::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.day-chip.is-today {
+  border-bottom: 2.5px solid var(--ink);
+}
+
+.day-chip.is-selected {
+  background: var(--ink);
+  color: var(--paper-2);
+  border-color: var(--ink);
+}
+
+.day-chip.is-selected .dc-wd {
+  color: rgba(251,247,236,.72);
+}
+
+[data-theme="dark"] .day-chip.is-selected .dc-wd {
+  color: rgba(28,34,37,.7);
+}
+
+.day-chip.is-selected .dc-dot {
+  background: rgba(251,247,236,.35);
+}
+
+.day-chip.is-selected .dc-dot.on {
+  background: var(--paper-2);
+}
+
+[data-theme="dark"] .day-chip.is-selected .dc-dot {
+  background: rgba(28,34,37,.3);
+}
+
+[data-theme="dark"] .day-chip.is-selected .dc-dot.on {
+  background: var(--paper-2);
+}
+
+/* ── Recommendation Card ("而家做呢樣") ── */
+.rec-card {
+  margin-bottom: 14px;
+  padding: 15px 14px 13px;
+  border-left: 3px solid var(--green);
+  position: relative;
+}
+
+.rec-tape {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 78px;
+  height: 18px;
+  margin-left: -39px;
+  background: var(--tape);
+  border: 1px solid rgba(141,138,126,.2);
+  transform: rotate(2deg);
+  pointer-events: none;
+  border-radius: 1px;
+}
+
+.rec-inner.swapping {
+  animation: recSwap 180ms cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes recSwap {
+  0% { opacity: 0; transform: translateX(6px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+.rec-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.rec-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: var(--green);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rec-time {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.rec-title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0 0 6px;
+}
+
+.rec-reason {
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.rec-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--paper-2);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn-primary.green {
+  background: var(--green);
+  color: #fbf7ec;
+}
+
+.btn-text {
+  min-height: 40px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--rule);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-outline {
+  min-height: 40px;
+  padding: 7px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.btn-outline.danger {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.btn-outline.ink {
+  border-color: var(--ink);
+}
+
+/* ── Task Section / Margin Line ── */
+.tasks-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 14px 0 8px;
+  position: relative;
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.allclear-stamp {
+  display: inline-block;
+  border: 2px double var(--red);
+  border-radius: 3px;
+  padding: 2px 8px;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: var(--red);
+  transform: rotate(-7deg);
+  mix-blend-mode: var(--stamp-blend);
+}
+
+.allclear-stamp.slam {
+  animation: stampSlam 420ms cubic-bezier(.34,1.56,.64,1) both;
+}
+
+.day-tasks-sheet {
+  position: relative;
+  padding-left: 0;
+}
+
+.day-tasks-sheet.has-margin::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 34px;
+  width: 1px;
+  background: var(--margin-line);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.slot-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 6px;
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: var(--ink-2);
+}
+
+.slot-head::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* ── Exam Strip ── */
+.exam-strip {
+  border: 1.5px solid var(--red);
+  border-radius: 4px;
+  background: var(--paper-2);
+  padding: 10px 12px 10px 44px;
+  margin-bottom: 10px;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+
+.exam-strip::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--red);
+  border-radius: 3px 0 0 3px;
+}
+
+.exam-tag-badge {
+  position: absolute;
+  left: 11px;
+  top: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--red);
+  writing-mode: vertical-rl;
+  letter-spacing: .14em;
+  line-height: 1;
+}
+
+.exam-name {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--red);
+  line-height: 1.3;
+}
+
+.exam-meta {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  color: var(--ink);
+  margin-top: 3px;
+}
+
+.exam-note {
+  font-size: 12px;
+  color: var(--ink-2);
+  margin-top: 3px;
+}
+
+/* ── Task Card ── */
+.task-card {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--sub-color, var(--ink-3));
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  padding: 11px 11px 10px 10px;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.task-card.is-custom {
+  border-style: dashed;
+  border-left-style: solid;
+}
+
+.task-card.shaking {
+  animation: rowShake 180ms ease-in-out;
+}
+
+@keyframes rowShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(2px); }
+  55% { transform: translateX(-2px); }
+  80% { transform: translateX(1px); }
+}
+
+.task-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.chk-btn {
+  width: 40px;
+  height: 40px;
+  margin: -7px 0 -7px -7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+.chk-box {
+  width: 26px;
+  height: 26px;
+  border: 1.6px solid var(--ink);
+  border-radius: 3px;
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.task-card.is-done .chk-box {
+  background: var(--paper-3);
+  border-color: var(--green);
+}
+
+.chk-svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--green);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.chk-svg path {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+}
+
+.task-card.is-done .chk-svg path {
+  stroke-dashoffset: 0;
+}
+
+.task-card.just-done .chk-svg path {
+  animation: tickDraw 260ms ease-out forwards;
+}
+
+@keyframes tickDraw {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+
+.task-main {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+.task-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  position: relative;
+}
+
+.task-title {
+  font-size: 15px;
+  line-height: 1.38;
+  color: var(--ink);
+  position: relative;
+  display: inline-block;
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.task-title-text {
+  position: relative;
+  background-image: linear-gradient(var(--ink-3), var(--ink-3));
+  background-repeat: no-repeat;
+  background-position: left 55%;
+  background-size: 0% 2px;
+  transition: color 200ms ease;
+}
+
+.task-card.is-done .task-title-text {
+  color: var(--ink-2);
+  background-size: 100% 2px;
+}
+
+.task-card.just-done .task-title-text {
+  animation: strikeGrow 220ms ease-out forwards;
+}
+
+@keyframes strikeGrow {
+  from { background-size: 0% 2px; }
+  to { background-size: 100% 2px; }
+}
+
+/* Completed rubber stamp */
+.done-stamp {
+  flex-shrink: 0;
+  margin-top: 1px;
+  padding: 1px 6px;
+  border: 1.5px double rgba(194,64,44,.82);
+  border-radius: 2px;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  line-height: 1.25;
+  color: var(--red);
+  transform: rotate(-9deg);
+  mix-blend-mode: var(--stamp-blend);
+  opacity: .9;
+  user-select: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cfilter id='s'%3E%3CfeTurbulence baseFrequency='1.6' numOctaves='1'/%3E%3C/filter%3E%3Crect width='40' height='40' filter='url(%23s)' opacity='.12'/%3E%3C/svg%3E");
+}
+
+.task-card.just-done .done-stamp {
+  animation: stampSlam 300ms cubic-bezier(.34,1.56,.64,1) both;
+}
+
+@keyframes stampSlam {
+  0% { transform: scale(1.55) rotate(-14deg); opacity: 0; }
+  100% { transform: scale(1) rotate(-9deg); opacity: .92; }
+}
+
+.task-more-btn {
+  width: 34px;
+  height: 34px;
+  margin: -5px -6px -5px 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-3);
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.task-more-btn:hover {
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.task-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.sub-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--sub-color, var(--ink-3));
+  color: var(--sub-color, var(--ink-2));
+  transform: rotate(-1.2deg);
+  letter-spacing: .04em;
+  background: transparent;
+}
+
+.sub-tag.plain {
+  transform: none;
+}
+
+.custom-tag {
+  font-size: 11px;
+  padding: 1px 5px;
+  border: 1px dashed var(--ink-3);
+  border-radius: 2px;
+  color: var(--ink-2);
+}
+
+.late-tag {
+  font-size: 11px;
+  padding: 1px 5px;
+  border: 1px solid var(--sub-bafs);
+  border-radius: 2px;
+  color: var(--sub-bafs);
+}
+
+.pts-val {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.task-detail {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  margin-top: 5px;
+  line-height: 1.45;
+}
+
+.task-extra-row {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rate-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.rate-prompt {
+  font-size: 11.5px;
+  color: var(--ink-2);
+  margin-right: 2px;
+}
+
+.rate-chip {
+  min-height: 32px;
+  padding: 4px 9px;
+  font-size: 12px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.rate-chip.active-1 {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fbf7ec;
+  font-weight: 600;
+}
+
+.rate-chip.active-2 {
+  background: var(--sub-bafs);
+  border-color: var(--sub-bafs);
+  color: #fbf7ec;
+  font-weight: 600;
+}
+
+.rate-chip.active-3 {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fbf7ec;
+  font-weight: 600;
+}
+
+.note-toggle {
+  min-height: 32px;
+  padding: 4px 7px;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+}
+
+.note-box {
+  margin-top: 7px;
+  width: 100%;
+  min-height: 58px;
+  padding: 8px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.inline-confirm {
+  margin-top: 8px;
+  padding: 8px 9px;
+  border: 1px dashed var(--red);
+  border-radius: 3px;
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+
+.inline-confirm-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.empty-box {
+  padding: 20px 14px;
+  text-align: center;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  border: 1px dashed var(--rule);
+  border-radius: 4px;
+  background: var(--paper-2);
+}
+
+/* ── Timer Launcher Row ── */
+.timer-launch {
+  width: 100%;
+  margin: 14px 0 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  min-height: 48px;
+}
+
+.timer-launch-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.timer-launch-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.timer-launch-sub {
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+
+/* ── Daily Tip Card ── */
+.tip-card {
+  padding: 13px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tip-seal {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 1.8px solid var(--red);
+  border-radius: 3px;
+  color: var(--red);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-4deg);
+  letter-spacing: .04em;
+  line-height: 1.1;
+  text-align: center;
+  padding: 2px;
+}
+
+.tip-body-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.tip-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 3px;
+}
+
+.tip-text {
+  font-size: 13px;
+  color: var(--ink-2);
+  margin: 0 0 6px;
+  line-height: 1.5;
+}
+
+.tip-link {
+  font-size: 12px;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ── Plan Tab ── */
+.page-head {
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.page-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  letter-spacing: .04em;
+}
+
+.page-stat {
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-bottom: 8px;
+}
+
+.rule-bar {
+  height: 3px;
+  background: var(--paper-3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.rule-bar-fill {
+  height: 100%;
+  background: var(--ink);
+  transition: width 420ms cubic-bezier(.2,.8,.2,1);
+}
+
+.rule-bar-fill.green {
+  background: var(--green);
+}
+
+.filter-row {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 12px;
+  padding-bottom: 0;
+}
+
+.filter-row::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-tab {
+  min-height: 40px;
+  padding: 6px 2px 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+  border-bottom: 2.5px solid transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.filter-tab.active {
+  color: var(--ink);
+  font-weight: 700;
+  border-bottom-color: var(--ink);
+}
+
+.stage-card {
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.stage-head {
+  width: 100%;
+  padding: 12px 13px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  min-height: 48px;
+}
+
+.stage-head:hover {
+  background: var(--paper-3);
+}
+
+.stage-name {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.stage-dates {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+
+.stage-note {
+  font-size: 12px;
+  color: var(--ink-2);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.stage-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.stage-count {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.chev {
+  transition: transform 220ms ease;
+}
+
+.open > .stage-head .chev,
+.open > .acc-head .chev,
+.open > .day-row-head .chev {
+  transform: rotate(180deg);
+}
+
+.acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms cubic-bezier(.2,.8,.2,1);
+}
+
+.open > .acc-panel {
+  grid-template-rows: 1fr;
+}
+
+.acc-inner {
+  overflow: hidden;
+}
+
+.stage-days {
+  border-top: 1px dashed var(--rule);
+  padding: 4px 10px 8px;
+}
+
+.day-row {
+  border-bottom: 1px solid var(--paper-3);
+}
+
+.day-row:last-child {
+  border-bottom: 0;
+}
+
+.day-row-head {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+}
+
+.day-row-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.day-row-date {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.day-row-date.is-today {
+  color: var(--green);
+}
+
+.day-row-exam {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+  flex-shrink: 0;
+}
+
+.day-row-dots {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.day-row-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rule);
+}
+
+.day-row-dot.on {
+  background: var(--green);
+}
+
+.day-row-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.day-row-count {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.day-expand-body {
+  padding: 4px 2px 10px;
+}
+
+.ghost-add-btn {
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1px dashed var(--rule);
+  border-radius: 3px;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.ghost-add-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* ── Progress Tab ── */
+.prog-card {
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.prog-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.prog-title-sub {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-3);
+  letter-spacing: .04em;
+}
+
+.level-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.level-pts {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.level-info {
+  text-align: right;
+}
+
+.level-name {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.level-next {
+  font-size: 12px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+
+.seg-bar {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  margin-top: 12px;
+}
+
+.seg-cell {
+  height: 7px;
+  border-radius: 1px;
+  background: var(--paper-3);
+}
+
+.seg-cell.on {
+  background: var(--green);
+}
+
+.streak-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.st-box {
+  background: var(--paper);
+  border: 1px solid var(--paper-3);
+  border-radius: 3px;
+  padding: 8px 4px;
+}
+
+.st-val {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.st-lbl {
+  font-size: 11px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+
+.heat-dow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--ink-3);
+  margin-bottom: 4px;
+}
+
+.heat-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.heat-cell {
+  aspect-ratio: 1 / 1;
+  min-height: 36px;
+  border-radius: 3px;
+  border: 1px solid rgba(34,40,44,.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--ink);
+  animation: heatFade 300ms ease-out both;
+  animation-delay: calc(var(--hi, 0) * 14ms);
+}
+
+@keyframes heatFade {
+  from { opacity: 0; transform: scale(.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.heat-cell.lvl-0 { background: var(--heat-0); color: var(--ink-2); }
+.heat-cell.lvl-1 { background: var(--heat-1); color: var(--ink); }
+.heat-cell.lvl-2 { background: var(--heat-2); color: var(--ink); }
+.heat-cell.lvl-3 { background: var(--heat-3); color: #fbf7ec; }
+.heat-cell.lvl-4 { background: var(--heat-4); color: #fbf7ec; }
+
+.heat-cell.is-today {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.heat-cell.is-exam::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.heat-spacer {
+  visibility: hidden;
+}
+
+.heat-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.heat-sw {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+/* 14-day SVG bar chart */
+.chart-svg {
+  width: 100%;
+  height: 165px;
+  display: block;
+  overflow: visible;
+}
+
+.chart-bar {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: barGrow 500ms cubic-bezier(.2,.8,.2,1) both;
+  animation-delay: calc(var(--bi, 0) * 20ms);
+}
+
+@keyframes barGrow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+/* Subject bars */
+.sub-prog-row {
+  margin-bottom: 10px;
+}
+
+.sub-prog-row:last-child {
+  margin-bottom: 0;
+}
+
+.sub-prog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.sub-prog-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sub-weak-pill {
+  font-size: 11px;
+  color: var(--red);
+  font-weight: 600;
+}
+
+.sub-prog-num {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.sub-bar-track {
+  height: 6px;
+  background: var(--paper-3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.sub-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 500ms cubic-bezier(.2,.8,.2,1);
+}
+
+/* Review queue & weak list */
+.rev-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.rev-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.rev-row:first-child {
+  padding-top: 0;
+}
+
+.rev-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.rev-title {
+  font-size: 13.5px;
+  line-height: 1.35;
+  margin-bottom: 3px;
+}
+
+.rev-meta {
+  font-size: 11.5px;
+  color: var(--ink-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.rev-acts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.rev-ok-btn {
+  width: 40px;
+  height: 40px;
+  border: 1.4px solid var(--green);
+  border-radius: 3px;
+  color: var(--green);
+  background: var(--paper);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.weak-row {
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--rule);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.weak-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.weak-hint {
+  font-size: 12px;
+  color: var(--red);
+  margin: 0 0 8px;
+}
+
+/* Focus stats */
+.focus-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+/* Tips accordion */
+.acc-item {
+  border-bottom: 1px dashed var(--rule);
+}
+
+.acc-item:last-child {
+  border-bottom: 0;
+}
+
+.acc-head {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+}
+
+.acc-head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.acc-seal {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--red);
+  border: 1px solid var(--red);
+  border-radius: 2px;
+  padding: 1px 5px;
+  flex-shrink: 0;
+}
+
+.acc-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.acc-body {
+  padding: 0 2px 10px 44px;
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+/* Settings */
+.set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--rule);
+  flex-wrap: wrap;
+}
+
+.set-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.set-lbl {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.set-sub {
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.stepper button {
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+}
+
+.stepper-val {
+  min-width: 52px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 700;
+  border-left: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  height: 40px;
+  line-height: 40px;
+  padding: 0 6px;
+}
+
+.seg-btns {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.seg-btns button {
+  min-height: 38px;
+  padding: 0 11px;
+  font-size: 12px;
+  background: var(--paper);
+  color: var(--ink-2);
+  border-right: 1px solid var(--rule);
+}
+
+.seg-btns button:last-child {
+  border-right: 0;
+}
+
+.seg-btns button.active {
+  background: var(--ink);
+  color: var(--paper-2);
+  font-weight: 600;
+}
+
+.set-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* ── Bottom Tab Bar (Ticket Stub) ── */
+.tabbar {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 560px;
+  height: calc(var(--tab-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--paper-2);
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  z-index: 500;
+  box-shadow: 0 -4px 18px -14px rgba(34,40,44,.4);
+}
+
+.tab-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11.5px;
+  letter-spacing: .12em;
+  color: var(--ink-3);
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.tab-btn::after {
+  content: "";
+  position: absolute;
+  bottom: 7px;
+  width: 0;
+  height: 2px;
+  background: var(--ink);
+  transition: width 220ms cubic-bezier(.2,.8,.2,1);
+}
+
+.tab-btn.active {
+  color: var(--ink);
+  font-weight: 700;
+  transform: translateY(-1px);
+}
+
+.tab-btn.active::after {
+  width: 28px;
+}
+
+.tab-btn .tab-badge {
+  position: absolute;
+  top: 7px;
+  right: calc(50% - 22px);
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--red);
+  color: #fbf7ec;
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+}
+
+/* ── Floating Action Button (Plan Tab) ── */
+.fab {
+  position: fixed;
+  right: max(14px, calc(50% - 266px));
+  bottom: calc(var(--tab-h) + 14px + env(safe-area-inset-bottom));
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper-2);
+  border: 1.5px solid var(--paper-2);
+  box-shadow: 0 4px 16px -4px rgba(0,0,0,.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 490;
+}
+
+.fab[hidden] {
+  display: none;
+}
+
+.tasks-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-add {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.mini-add:active {
+  background: var(--ink);
+  color: var(--paper-2);
+}
+
+/* ── Bottom Sheet ── */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20,24,26,.48);
+  z-index: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.sheet-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sheet-panel {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  padding: 10px 16px calc(18px + env(safe-area-inset-bottom));
+  transform: translateY(100%);
+  transition: transform 280ms cubic-bezier(.22,1,.36,1);
+  box-shadow: 0 -10px 30px -12px rgba(0,0,0,.4);
+}
+
+.sheet-backdrop.open .sheet-panel {
+  transform: translateY(0);
+}
+
+.sheet-backdrop.closing .sheet-panel {
+  transition-duration: 220ms;
+  transform: translateY(100%);
+}
+
+.drag-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--rule);
+  margin: 0 auto 12px;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.sheet-title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.field {
+  margin-bottom: 12px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-2);
+  letter-spacing: .06em;
+  margin-bottom: 5px;
+}
+
+.field input[type="text"],
+.field input[type="date"],
+.field input[type="number"],
+.field textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.field textarea {
+  min-height: 150px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sub-pick-chip {
+  min-height: 36px;
+  padding: 5px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12.5px;
+}
+
+.sub-pick-chip.active {
+  background: var(--sub-color, var(--ink));
+  border-color: var(--sub-color, var(--ink));
+  color: #fbf7ec;
+  font-weight: 600;
+}
+
+.min-pts-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pts-preview {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.warn-banner {
+  padding: 8px 10px;
+  border: 1px dashed var(--red);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--red);
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.full-btn {
+  width: 100%;
+  min-height: 44px;
+  font-size: 14px;
+}
+
+/* ── Focus Overlay (Chalkboard) ── */
+.focus-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(14,18,19,.82);
+  z-index: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.focus-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.focus-board {
+  width: 100%;
+  max-width: 400px;
+  background: linear-gradient(180deg, var(--board-bg) 0%, var(--board-bg-2) 100%);
+  color: var(--board-ink);
+  border: 1px solid var(--board-rule);
+  border-radius: 6px;
+  padding: 20px 18px 18px;
+  text-align: center;
+  box-shadow: 0 20px 50px -15px rgba(0,0,0,.65);
+  position: relative;
+}
+
+.focus-kicker {
+  font-size: 11px;
+  letter-spacing: .16em;
+  color: var(--board-ink-dim);
+  margin-bottom: 6px;
+}
+
+.focus-task-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0 0 12px;
+  min-height: 24px;
+}
+
+.focus-modes {
+  display: inline-flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.focus-mode-chip {
+  min-width: 56px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 1px solid var(--board-rule);
+  border-radius: 3px;
+  color: var(--board-ink-dim);
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+
+.focus-mode-chip.active {
+  background: var(--board-ink);
+  color: #17493f;
+  border-color: var(--board-ink);
+  font-weight: 700;
+}
+
+.focus-ring-wrap {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  margin: 0 auto 14px;
+}
+
+.focus-ring-svg {
+  width: 210px;
+  height: 210px;
+  transform: rotate(-90deg);
+}
+
+.focus-ring-track {
+  fill: none;
+  stroke: rgba(244,238,225,.16);
+  stroke-width: 7;
+}
+
+.focus-ring-fill {
+  fill: none;
+  stroke: #f4eee1;
+  stroke-width: 7;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 180ms linear;
+}
+
+.focus-ring-wrap.flash .focus-ring-fill {
+  stroke: #e2b857;
+}
+
+.focus-digits {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.focus-time {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .03em;
+}
+
+.focus-pts-hint {
+  font-size: 12px;
+  color: var(--board-ink-dim);
+  margin-top: 6px;
+}
+
+.focus-done-stamp {
+  display: inline-block;
+  border: 2.5px double #f4eee1;
+  border-radius: 3px;
+  padding: 5px 12px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  transform: rotate(-6deg);
+  margin-bottom: 10px;
+  animation: stampSlam 340ms cubic-bezier(.34,1.56,.64,1) both;
+}
+
+.focus-btns {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.focus-btn {
+  min-height: 42px;
+  padding: 8px 16px;
+  border-radius: 3px;
+  border: 1px solid var(--board-rule);
+  color: var(--board-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.focus-btn.primary {
+  background: var(--board-ink);
+  color: #17493f;
+  border-color: var(--board-ink);
+}
+
+/* ── Toast ── */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tab-h) + 14px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px);
+  max-width: min(92vw, 480px);
+  background: var(--paper-3);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  padding: 9px 14px;
+  font-size: 13px;
+  z-index: 900;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ── Floating +pts chip ── */
+.float-pts {
+  position: fixed;
+  z-index: 920;
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--green);
+  pointer-events: none;
+  animation: floatUp 700ms ease-out forwards;
+  text-shadow: 0 1px 0 var(--paper-2);
+}
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -44px) scale(1.08); }
+}
+
+/* ── Confetti ── */
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 930;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 7px;
+  height: 11px;
+  border-radius: 1px;
+  opacity: .92;
+  animation: confettiFall var(--dur, 900ms) cubic-bezier(.15,.7,.35,1) forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  80% { opacity: .95; }
+  100% { transform: translate(var(--dx, 0px), var(--dy, 260px)) rotate(var(--rot, 360deg)); opacity: 0; }
+}
+
+/* ── Level-up Seal Overlay ── */
+.levelup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 940;
+  background: rgba(20,24,26,.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.levelup-overlay.show {
+  opacity: 1;
+}
+
+.levelup-seal {
+  background: var(--paper-2);
+  border: 4px double var(--red);
+  border-radius: 6px;
+  padding: 20px 30px;
+  text-align: center;
+  color: var(--red);
+  transform: rotate(-8deg) scale(2);
+  box-shadow: 0 20px 50px rgba(0,0,0,.35);
+}
+
+.levelup-overlay.show .levelup-seal {
+  animation: levelSealSlam 460ms cubic-bezier(.22,1.5,.45,1) forwards;
+}
+
+@keyframes levelSealSlam {
+  0% { transform: rotate(-14deg) scale(2); opacity: 0; }
+  100% { transform: rotate(-8deg) scale(1); opacity: 1; }
+}
+
+.levelup-kicker {
+  font-size: 13px;
+  letter-spacing: .3em;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.levelup-name {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.15;
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .flame-ico {
+    animation: none !important;
+  }
+  .confetti-layer {
+    display: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="planner-shell" id="app">
+  <main class="main-view" id="main-view"></main>
+</div>
+
+<button class="fab" id="fab-add" data-act="open-custom" aria-label="加自訂任務" hidden>
+  <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+
+<nav class="tabbar" id="tabbar" aria-label="主導覽">
+  <button class="tab-btn active" data-act="tab" data-tab="today">
+    <svg class="ico" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+    <span>今日</span>
+  </button>
+  <button class="tab-btn" data-act="tab" data-tab="plan">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>
+    <span>計劃</span>
+  </button>
+  <button class="tab-btn" data-act="tab" data-tab="progress">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8"/></svg>
+    <span>進度</span>
+    <span class="tab-badge" id="nav-rev-badge" hidden>0</span>
+  </button>
+</nav>
+
+<div class="sheet-backdrop" id="sheet-backdrop" aria-hidden="true">
+  <div class="sheet-panel" id="sheet-panel"></div>
+</div>
+
+<div class="focus-overlay" id="focus-overlay" aria-hidden="true">
+  <div class="focus-board" id="focus-board"></div>
+</div>
+
+<div class="levelup-overlay" id="levelup-overlay" aria-hidden="true">
+  <div class="levelup-seal">
+    <div class="levelup-kicker">升級</div>
+    <div class="levelup-name" id="levelup-name"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="tasks.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const PLAN = window.PLAN;
+  if (!PLAN || !Array.isArray(PLAN.days)) {
+    document.getElementById("main-view").innerHTML =
+      '<div class="empty-box">找不到溫習計劃資料（tasks.js）。請確認檔案齊全。</div>';
+    return;
+  }
+
+  const STORAGE_KEY = "sprint_v1";
+  const STATE_VERSION = 1;
+
+  const SUBJECTS = {
+    math:  { name: "數學", colorVar: "--sub-math",  hex: "#2f6690" },
+    chi:   { name: "中文", colorVar: "--sub-chi",   hex: "#b0442c" },
+    eng:   { name: "英文", colorVar: "--sub-eng",   hex: "#2f7d5c" },
+    ict:   { name: "ICT",  colorVar: "--sub-ict",   hex: "#6b4e8f" },
+    bafs:  { name: "BAFS", colorVar: "--sub-bafs",  hex: "#a5701c" },
+    csd:   { name: "公社", colorVar: "--sub-csd",   hex: "#4c6b3a" },
+    prep:  { name: "準備", colorVar: "--sub-prep",  hex: "#6f6a5f" },
+    other: { name: "其他", colorVar: "--sub-other", hex: "#6f6a5f" }
+  };
+
+  const LEVELS = [
+    { min: 0,    name: "熱身" },
+    { min: 150,  name: "入狀態" },
+    { min: 400,  name: "穩打穩紮" },
+    { min: 800,  name: "越戰越勇" },
+    { min: 1400, name: "衝刺期" },
+    { min: 2200, name: "壓線衝刺" },
+    { min: 3200, name: "狀元" }
+  ];
+
+  const WD_FULL = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
+  const WD_SHORT = ["日", "一", "二", "三", "四", "五", "六"];
+  const WD_MON = ["一", "二", "三", "四", "五", "六", "日"];
+
+  const REDUCED_MOTION = (function () {
+    try { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+    catch (_) { return false; }
+  })();
+
+  /* ── Local Date Helpers (never use toISOString().slice(0,10)) ── */
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  function ymd(d) {
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+
+  function parseYmd(s) {
+    const p = String(s || "").split("-");
+    if (p.length !== 3) return new Date();
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]), 0, 0, 0, 0);
+  }
+
+  function addDays(s, n) {
+    const d = parseYmd(s);
+    d.setDate(d.getDate() + n);
+    return ymd(d);
+  }
+
+  function diffDays(a, b) {
+    const da = parseYmd(a);
+    const db = parseYmd(b);
+    return Math.round((db.getTime() - da.getTime()) / 86400000);
+  }
+
+  function fmtMD(s) {
+    const d = parseYmd(s);
+    return (d.getMonth() + 1) + "/" + d.getDate();
+  }
+
+  function fmtMDLong(s) {
+    const d = parseYmd(s);
+    return (d.getMonth() + 1) + "月" + d.getDate() + "日";
+  }
+
+  function fmtFullDate(s) {
+    const d = parseYmd(s);
+    return (d.getMonth() + 1) + "月" + d.getDate() + "日 · " + WD_FULL[d.getDay()];
+  }
+
+  function weekdayChar(s) {
+    return WD_SHORT[parseYmd(s).getDay()];
+  }
+
+  function dayOfYear(s) {
+    const d = parseYmd(s);
+    const start = new Date(d.getFullYear(), 0, 0);
+    return Math.floor((d - start) / 86400000);
+  }
+
+  function fmtHHMM(d) {
+    return pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+
+  function calcCustomPts(min) {
+    return 5 * Math.round((10 + min * 0.4) / 5);
+  }
+
+  function clamp(n, lo, hi) {
+    return Math.max(lo, Math.min(hi, n));
+  }
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  /* ── State Management ── */
+  function createEmptyState() {
+    return {
+      v: STATE_VERSION,
+      done: {},
+      custom: [],
+      ledger: [],
+      reviews: [],
+      focus: [],
+      allclear: [],
+      settings: {
+        goal: Number(PLAN.dailyGoal) || 120,
+        theme: "auto",
+        sound: true
+      },
+      seen: { intro: true },
+      focusTimer: null
+    };
+  }
+
+  function sanitizeState(raw) {
+    const s = createEmptyState();
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+
+    if (raw.done && typeof raw.done === "object" && !Array.isArray(raw.done)) {
+      Object.keys(raw.done).forEach(function (k) {
+        const v = raw.done[k];
+        if (v && typeof v === "object") {
+          const r = Number(v.rating);
+          s.done[k] = {
+            at: typeof v.at === "string" ? v.at : new Date().toISOString(),
+            rating: (r === 1 || r === 2 || r === 3) ? r : 0,
+            note: typeof v.note === "string" ? v.note : ""
+          };
+        }
+      });
+    }
+
+    if (Array.isArray(raw.custom)) {
+      raw.custom.forEach(function (c) {
+        if (!c || typeof c !== "object" || !c.id || !c.title || !c.date) return;
+        const m = clamp(Math.round((Number(c.min) || 30) / 5) * 5, 5, 180);
+        const sub = SUBJECTS[c.sub] ? c.sub : "other";
+        s.custom.push({
+          id: String(c.id),
+          date: String(c.date),
+          slot: typeof c.slot === "string" && c.slot ? c.slot : "after",
+          sub: sub,
+          title: String(c.title).trim(),
+          min: m,
+          pts: typeof c.pts === "number" && isFinite(c.pts) ? c.pts : calcCustomPts(m),
+          detail: typeof c.detail === "string" ? c.detail : ""
+        });
+      });
+    }
+
+    if (Array.isArray(raw.ledger)) {
+      const validKinds = { task: 1, review: 1, focus: 1, allclear: 1, streak: 1, adjust: 1 };
+      raw.ledger.forEach(function (row) {
+        if (!row || typeof row !== "object") return;
+        const pts = Number(row.pts);
+        if (!isFinite(pts)) return;
+        s.ledger.push({
+          ts: typeof row.ts === "string" ? row.ts : new Date().toISOString(),
+          pts: pts,
+          kind: validKinds[row.kind] ? row.kind : "adjust",
+          ref: typeof row.ref === "string" ? row.ref : "",
+          label: typeof row.label === "string" ? row.label : ""
+        });
+      });
+    }
+
+    if (Array.isArray(raw.reviews)) {
+      raw.reviews.forEach(function (rv) {
+        if (!rv || typeof rv !== "object" || !rv.id || !rv.taskId) return;
+        const st = Number(rv.stage);
+        s.reviews.push({
+          id: String(rv.id),
+          taskId: String(rv.taskId),
+          title: String(rv.title || ""),
+          sub: SUBJECTS[rv.sub] ? rv.sub : "other",
+          stage: (st === 1 || st === 2) ? st : 0,
+          due: typeof rv.due === "string" ? rv.due : ymd(new Date()),
+          added: typeof rv.added === "string" ? rv.added : ymd(new Date())
+        });
+      });
+    }
+
+    if (Array.isArray(raw.focus)) {
+      raw.focus.forEach(function (f) {
+        if (!f || typeof f !== "object") return;
+        s.focus.push({
+          at: typeof f.at === "string" ? f.at : new Date().toISOString(),
+          min: Math.max(1, Number(f.min) || 25),
+          taskId: typeof f.taskId === "string" ? f.taskId : ""
+        });
+      });
+    }
+
+    if (Array.isArray(raw.allclear)) {
+      const seen = {};
+      raw.allclear.forEach(function (d) {
+        if (typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && !seen[d]) {
+          seen[d] = 1;
+          s.allclear.push(d);
+        }
+      });
+    }
+
+    if (raw.settings && typeof raw.settings === "object") {
+      const g = Number(raw.settings.goal);
+      if (isFinite(g) && g >= 40 && g <= 300) s.settings.goal = Math.round(g / 20) * 20;
+      if (raw.settings.theme === "light" || raw.settings.theme === "dark" || raw.settings.theme === "auto") {
+        s.settings.theme = raw.settings.theme;
+      }
+      if (typeof raw.settings.sound === "boolean") s.settings.sound = raw.settings.sound;
+    }
+
+    if (raw.seen && typeof raw.seen === "object") {
+      s.seen.intro = Boolean(raw.seen.intro);
+    }
+
+    if (raw.focusTimer && typeof raw.focusTimer === "object") {
+      const ft = raw.focusTimer;
+      const m = Number(ft.min);
+      if (isFinite(m) && m > 0) {
+        s.focusTimer = {
+          running: Boolean(ft.running),
+          endAt: typeof ft.endAt === "number" ? ft.endAt : 0,
+          remainingMs: typeof ft.remainingMs === "number" ? Math.max(0, ft.remainingMs) : m * 60000,
+          min: m,
+          taskId: typeof ft.taskId === "string" ? ft.taskId : "",
+          taskTitle: typeof ft.taskTitle === "string" ? ft.taskTitle : ""
+        };
+      }
+    }
+
+    return s;
+  }
+
+  let corruptLoaded = false;
+  function loadState() {
+    try {
+      const str = window.localStorage.getItem(STORAGE_KEY);
+      if (!str) return createEmptyState();
+      const parsed = JSON.parse(str);
+      const clean = sanitizeState(parsed);
+      if (!clean) {
+        corruptLoaded = true;
+        return createEmptyState();
+      }
+      return clean;
+    } catch (_) {
+      corruptLoaded = true;
+      return createEmptyState();
+    }
+  }
+
+  let state = loadState();
+
+  function saveState() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {
+      // Ignore storage quota / restriction errors
+    }
+  }
+
+  function replaceStateInPlace(nextState) {
+    Object.keys(state).forEach(function (k) { delete state[k]; });
+    Object.keys(nextState).forEach(function (k) { state[k] = nextState[k]; });
+    saveState();
+  }
+
+  /* ── Plan Lookup Helpers ── */
+  const FIRST_DAY = PLAN.days[0].date;
+  const LAST_DAY = PLAN.days[PLAN.days.length - 1].date;
+  const DAY_MAP = {};
+  PLAN.days.forEach(function (d) { DAY_MAP[d.date] = d; });
+  const STAGE_MAP = {};
+  PLAN.stages.forEach(function (st) { STAGE_MAP[st.id] = st; });
+  const EXAM_MAP = {};
+  PLAN.exams.forEach(function (ex) {
+    if (!EXAM_MAP[ex.date]) EXAM_MAP[ex.date] = [];
+    EXAM_MAP[ex.date].push(ex);
+  });
+
+  function getTodayYmd() {
+    return ymd(new Date());
+  }
+
+  function isBeforePlan(dayStr) {
+    return dayStr < FIRST_DAY;
+  }
+
+  function isAfterPlan(dayStr) {
+    return dayStr > LAST_DAY;
+  }
+
+  function defaultSelectedDay(todayStr) {
+    if (DAY_MAP[todayStr]) return todayStr;
+    if (todayStr < FIRST_DAY) return FIRST_DAY;
+    return LAST_DAY;
+  }
+
+  function getStageForDate(dateStr) {
+    const dayObj = DAY_MAP[dateStr];
+    if (dayObj && STAGE_MAP[dayObj.stage]) return STAGE_MAP[dayObj.stage];
+    for (let i = 0; i < PLAN.stages.length; i++) {
+      const st = PLAN.stages[i];
+      if (dateStr >= st.from && dateStr <= st.to) return st;
+    }
+    return dateStr < FIRST_DAY ? PLAN.stages[0] : PLAN.stages[PLAN.stages.length - 1];
+  }
+
+  function getTasksForDate(dateStr) {
+    const planDay = DAY_MAP[dateStr];
+    const list = [];
+    if (planDay && Array.isArray(planDay.tasks)) {
+      planDay.tasks.forEach(function (t) {
+        list.push(Object.assign({}, t, { date: dateStr, isCustom: false }));
+      });
+    }
+    state.custom.forEach(function (c) {
+      if (c.date === dateStr) {
+        list.push(Object.assign({}, c, { isCustom: true }));
+      }
+    });
+    return list;
+  }
+
+  function findTaskById(taskId) {
+    for (let i = 0; i < PLAN.days.length; i++) {
+      const d = PLAN.days[i];
+      for (let j = 0; j < d.tasks.length; j++) {
+        if (d.tasks[j].id === taskId) {
+          return Object.assign({}, d.tasks[j], { date: d.date, isCustom: false });
+        }
+      }
+    }
+    for (let k = 0; k < state.custom.length; k++) {
+      if (state.custom[k].id === taskId) {
+        return Object.assign({}, state.custom[k], { isCustom: true });
+      }
+    }
+    return null;
+  }
+
+  function getSlotLabel(dateStr, slotKey) {
+    const st = getStageForDate(dateStr);
+    if (st && st.slots && st.slots[slotKey]) return st.slots[slotKey];
+    if (slotKey === "prep") return "準備 · 其他";
+    return "自訂安排";
+  }
+
+  function getSlotOrder(dateStr, slotKey) {
+    const st = getStageForDate(dateStr);
+    if (st && st.slots) {
+      const keys = Object.keys(st.slots);
+      const idx = keys.indexOf(slotKey);
+      if (idx !== -1) return idx;
+    }
+    return 99;
+  }
+
+  function getExamStartDate(exam) {
+    const m = String(exam.time || "").match(/(\d{1,2}):(\d{2})/);
+    const hh = m ? pad2(Number(m[1])) : "08";
+    const mm = m ? m[2] : "30";
+    return new Date(exam.date + "T" + hh + ":" + mm + ":00+08:00");
+  }
+
+  function getUpcomingExams(now) {
+    const t = now.getTime();
+    return PLAN.exams
+      .map(function (ex) { return { exam: ex, at: getExamStartDate(ex) }; })
+      .filter(function (x) { return x.at.getTime() > t; })
+      .sort(function (a, b) { return a.at.getTime() - b.at.getTime(); });
+  }
+
+  function shortExamName(name) {
+    return String(name || "")
+      .replace(/及卷二.*/, "")
+      .replace(/（.*）/, "")
+      .replace(/\s*＋.*/, "")
+      .replace("中國語文", "中文")
+      .replace("英國語文", "英文")
+      .replace("公民與社會發展", "公社")
+      .trim();
+  }
+
+  /* ── Points / Level / Streak / Reviews ── */
+  function totalPoints() {
+    let sum = 0;
+    for (let i = 0; i < state.ledger.length; i++) sum += Number(state.ledger[i].pts) || 0;
+    return sum;
+  }
+
+  function pointsOnDate(dateStr) {
+    let sum = 0;
+    for (let i = 0; i < state.ledger.length; i++) {
+      const row = state.ledger[i];
+      if (!row.ts) continue;
+      const d = ymd(new Date(row.ts));
+      if (d === dateStr) sum += Number(row.pts) || 0;
+    }
+    return sum;
+  }
+
+  function getLevel(pts) {
+    let cur = LEVELS[0];
+    let next = LEVELS[1] || null;
+    for (let i = 0; i < LEVELS.length; i++) {
+      if (pts >= LEVELS[i].min) {
+        cur = LEVELS[i];
+        next = LEVELS[i + 1] || null;
+      }
+    }
+    return { cur: cur, next: next };
+  }
+
+  function getActiveCompletionDates() {
+    const set = {};
+    for (let i = 0; i < state.ledger.length; i++) {
+      const row = state.ledger[i];
+      if (row.kind === "task" || row.kind === "review") {
+        set[ymd(new Date(row.ts))] = true;
+      }
+    }
+    return set;
+  }
+
+  function calcCurrentStreak(todayStr) {
+    const active = getActiveCompletionDates();
+    let cursor = todayStr;
+    if (!active[cursor]) {
+      cursor = addDays(todayStr, -1);
+      if (!active[cursor]) return 0;
+    }
+    let count = 0;
+    while (active[cursor]) {
+      count++;
+      cursor = addDays(cursor, -1);
+    }
+    return count;
+  }
+
+  function calcBestStreak() {
+    const active = getActiveCompletionDates();
+    const dates = Object.keys(active).sort();
+    if (!dates.length) return 0;
+    let best = 1;
+    let run = 1;
+    for (let i = 1; i < dates.length; i++) {
+      if (diffDays(dates[i - 1], dates[i]) === 1) {
+        run++;
+        if (run > best) best = run;
+      } else {
+        run = 1;
+      }
+    }
+    return best;
+  }
+
+  function getDueReviews(todayStr) {
+    return state.reviews
+      .filter(function (rv) { return rv.due <= todayStr; })
+      .sort(function (a, b) {
+        if (a.due !== b.due) return a.due < b.due ? -1 : 1;
+        return a.stage - b.stage;
+      });
+  }
+
+  function getWeakTasks() {
+    const items = [];
+    Object.keys(state.done).forEach(function (id) {
+      const info = state.done[id];
+      if (info && info.rating === 1) {
+        const t = findTaskById(id);
+        if (t) items.push({ task: t, info: info });
+      }
+    });
+    items.sort(function (a, b) { return a.task.date < b.task.date ? -1 : 1; });
+    return items;
+  }
+
+  function getPastUnfinished(todayStr) {
+    const list = [];
+    PLAN.days.forEach(function (d) {
+      if (d.date < todayStr) {
+        d.tasks.forEach(function (t) {
+          if (!state.done[t.id]) list.push({ date: d.date, task: t });
+        });
+      }
+    });
+    state.custom.forEach(function (c) {
+      if (c.date < todayStr && !state.done[c.id]) {
+        list.push({ date: c.date, task: c });
+      }
+    });
+    list.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    return list;
+  }
+
+  /* ── UI Session State (non-persisted) ── */
+  let currentToday = getTodayYmd();
+  let selectedDay = defaultSelectedDay(currentToday);
+  let activeTab = "today"; // today | plan | progress
+  let planFilter = "all";  // all | todo | done | custom
+  let openStages = {};
+  openStages[getStageForDate(selectedDay).id] = true;
+  let openPlanDays = {};
+  openPlanDays[selectedDay] = true;
+  let openNotes = {};
+  let confirmDeleteId = null;
+  let confirmReset = false;
+  let openTipIdx = -1;
+  let recIndex = 0;
+  let recSwapAnim = false;
+  let lastJustDoneId = null;
+  let lastAllClearDay = null;
+  let lastRenderedScore = null;
+  let lastRenderedTotal = null;
+  let lastRenderedTab = null;
+
+  /* ── Theme ── */
+  const darkMQ = (function () {
+    try { return window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null; }
+    catch (_) { return null; }
+  })();
+
+  function effectiveTheme() {
+    if (state.settings.theme === "dark") return "dark";
+    if (state.settings.theme === "light") return "light";
+    return darkMQ && darkMQ.matches ? "dark" : "light";
+  }
+
+  function applyTheme() {
+    const eff = effectiveTheme();
+    document.documentElement.setAttribute("data-theme", eff);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", eff === "dark" ? "#14181a" : "#1f5f52");
+  }
+
+  if (darkMQ) {
+    const onMQ = function () {
+      if (state.settings.theme === "auto") {
+        applyTheme();
+        render();
+      }
+    };
+    if (darkMQ.addEventListener) darkMQ.addEventListener("change", onMQ);
+    else if (darkMQ.addListener) darkMQ.addListener(onMQ);
+  }
+
+  /* ── Audio & Haptics ── */
+  let audioCtx = null;
+  function getAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      try { audioCtx.resume(); } catch (_) {}
+    }
+    return audioCtx;
+  }
+
+  function playTick() {
+    if (!state.settings.sound) return;
+    try {
+      const ctx = getAudio();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = 900;
+      gain.gain.setValueAtTime(0.05, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.045);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.05);
+    } catch (_) {}
+  }
+
+  function playChime() {
+    if (!state.settings.sound) return;
+    try {
+      const ctx = getAudio();
+      if (!ctx) return;
+      const notes = [587.33, 880];
+      notes.forEach(function (freq, i) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const t = ctx.currentTime + i * 0.14;
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.07, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.48);
+      });
+    } catch (_) {}
+  }
+
+  function buzz(pattern) {
+    try {
+      if (navigator.vibrate) navigator.vibrate(pattern);
+    } catch (_) {}
+  }
+
+  /* ── Toast & Visual Effects ── */
+  let toastTimer = null;
+  function showToast(msg, ms) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.remove("show");
+    }, ms || 1850);
+  }
+
+  function spawnFloatPts(text, anchorEl) {
+    if (REDUCED_MOTION) return;
+    const chip = document.createElement("div");
+    chip.className = "float-pts";
+    chip.textContent = text;
+    let x = window.innerWidth / 2;
+    let y = window.innerHeight / 2;
+    if (anchorEl && anchorEl.getBoundingClientRect) {
+      const r = anchorEl.getBoundingClientRect();
+      x = r.left + r.width / 2;
+      y = r.top + 6;
+    }
+    chip.style.left = x + "px";
+    chip.style.top = y + "px";
+    document.body.appendChild(chip);
+    setTimeout(function () { chip.remove(); }, 760);
+  }
+
+  function fireConfetti() {
+    if (REDUCED_MOTION) return;
+    const layer = document.createElement("div");
+    layer.className = "confetti-layer";
+    const colors = ["#2f6690", "#b0442c", "#2f7d5c", "#6b4e8f", "#a5701c", "#4c6b3a", "#c2402c"];
+    const vw = window.innerWidth || 400;
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement("span");
+      p.className = "confetti-piece";
+      const left = Math.random() * vw;
+      const dx = (Math.random() - 0.5) * 180;
+      const dy = 260 + Math.random() * 340;
+      const rot = (Math.random() - 0.5) * 720;
+      const dur = 750 + Math.random() * 350;
+      p.style.left = left + "px";
+      p.style.top = (60 + Math.random() * 140) + "px";
+      p.style.background = colors[i % colors.length];
+      p.style.setProperty("--dx", dx.toFixed(1) + "px");
+      p.style.setProperty("--dy", dy.toFixed(1) + "px");
+      p.style.setProperty("--rot", rot.toFixed(0) + "deg");
+      p.style.setProperty("--dur", dur.toFixed(0) + "ms");
+      layer.appendChild(p);
+    }
+    document.body.appendChild(layer);
+    setTimeout(function () { layer.remove(); }, 1150);
+  }
+
+  let levelUpTimer = null;
+  function showLevelUp(levelName) {
+    const ov = document.getElementById("levelup-overlay");
+    const nm = document.getElementById("levelup-name");
+    if (!ov || !nm) return;
+    nm.textContent = levelName;
+    ov.classList.add("show");
+    ov.setAttribute("aria-hidden", "false");
+    playChime();
+    buzz([15, 60, 15]);
+    clearTimeout(levelUpTimer);
+    levelUpTimer = setTimeout(function () {
+      ov.classList.remove("show");
+      ov.setAttribute("aria-hidden", "true");
+    }, 1600);
+  }
+
+  function tweenNumber(el, from, to, dur) {
+    if (!el || from === to || REDUCED_MOTION) {
+      if (el) el.textContent = String(to);
+      return;
+    }
+    const start = performance.now();
+    function step(now) {
+      const t = Math.min(1, (now - start) / (dur || 500));
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = String(Math.round(from + (to - from) * eased));
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ── Points & Task Mutation Actions ── */
+  function appendLedger(pts, kind, ref, label) {
+    const prevPts = totalPoints();
+    const prevLvl = getLevel(prevPts).cur;
+    state.ledger.push({
+      ts: new Date().toISOString(),
+      pts: pts,
+      kind: kind,
+      ref: ref || "",
+      label: label || ""
+    });
+    const newPts = totalPoints();
+    const newLvl = getLevel(newPts).cur;
+    if (newLvl.min > prevLvl.min) {
+      setTimeout(function () { showLevelUp(newLvl.name); }, 280);
+    }
+  }
+
+  function checkStreakMilestone(todayStr) {
+    const streak = calcCurrentStreak(todayStr);
+    if (streak >= 3 && streak % 3 === 0) {
+      const refStr = String(streak);
+      const exists = state.ledger.some(function (r) {
+        return r.kind === "streak" && r.ref === refStr;
+      });
+      if (!exists) {
+        appendLedger(10, "streak", refStr, "連續打卡 " + streak + " 日獎勵");
+        setTimeout(function () {
+          showToast("連續打卡 " + streak + " 日 · +10 分");
+        }, 420);
+      }
+    }
+  }
+
+  function scheduleReviewForTask(task, rating, todayStr) {
+    state.reviews = state.reviews.filter(function (rv) { return rv.taskId !== task.id; });
+    if (rating === 1) {
+      state.reviews.push({
+        id: "r_" + task.id + "_" + Date.now(),
+        taskId: task.id,
+        title: task.title,
+        sub: task.sub,
+        stage: 0,
+        due: addDays(todayStr, 1),
+        added: todayStr
+      });
+    } else if (rating === 2) {
+      state.reviews.push({
+        id: "r_" + task.id + "_" + Date.now(),
+        taskId: task.id,
+        title: task.title,
+        sub: task.sub,
+        stage: 0,
+        due: addDays(todayStr, 3),
+        added: todayStr
+      });
+    }
+  }
+
+  function toggleTask(taskId, anchorEl) {
+    const task = findTaskById(taskId);
+    if (!task) return;
+    const todayStr = getTodayYmd();
+
+    if (state.done[taskId]) {
+      // Untick: reverse cleanly
+      delete state.done[taskId];
+      state.ledger = state.ledger.filter(function (r) {
+        return !(r.kind === "task" && r.ref === taskId);
+      });
+      state.reviews = state.reviews.filter(function (rv) {
+        return rv.taskId !== taskId;
+      });
+      lastJustDoneId = null;
+      saveState();
+      render();
+      showToast("已取消完成");
+    } else {
+      // Tick complete
+      state.done[taskId] = {
+        at: new Date().toISOString(),
+        rating: 0,
+        note: ""
+      };
+      appendLedger(task.pts, "task", taskId, task.title);
+      lastJustDoneId = taskId;
+      playTick();
+      buzz(12);
+      spawnFloatPts("+" + task.pts, anchorEl);
+
+      // Check all-clear (today only, >=1 task, once per day)
+      const isTodayTask = task.date === todayStr;
+      let firedAllClear = false;
+      if (isTodayTask && !isBeforePlan(todayStr)) {
+        const dayTasks = getTasksForDate(todayStr);
+        if (dayTasks.length >= 1 && dayTasks.every(function (t) { return Boolean(state.done[t.id]); })) {
+          if (state.allclear.indexOf(todayStr) === -1) {
+            state.allclear.push(todayStr);
+            appendLedger(20, "allclear", todayStr, "全日清晒獎勵");
+            lastAllClearDay = todayStr;
+            firedAllClear = true;
+          }
+        }
+      }
+
+      checkStreakMilestone(todayStr);
+      saveState();
+      render();
+
+      if (firedAllClear) {
+        fireConfetti();
+        showToast("全日清晒！額外 +20 分");
+      } else {
+        showToast("完成 · +" + task.pts + " 分");
+      }
+      setTimeout(function () {
+        if (lastJustDoneId === taskId) lastJustDoneId = null;
+      }, 650);
+    }
+  }
+
+  function setTaskRating(taskId, rating) {
+    const info = state.done[taskId];
+    const task = findTaskById(taskId);
+    if (!info || !task) return;
+    info.rating = rating;
+    scheduleReviewForTask(task, rating, getTodayYmd());
+    saveState();
+    render();
+    if (rating === 1) showToast("已加入複習隊列（明日回想）");
+    else if (rating === 2) showToast("已加入複習隊列（3 日後回想）");
+    else if (rating === 3) showToast("標記為「熟」，唔使排複習");
+  }
+
+  function deleteCustomTask(taskId) {
+    state.custom = state.custom.filter(function (c) { return c.id !== taskId; });
+    delete state.done[taskId];
+    state.ledger = state.ledger.filter(function (r) {
+      return !(r.kind === "task" && r.ref === taskId);
+    });
+    state.reviews = state.reviews.filter(function (rv) {
+      return rv.taskId !== taskId;
+    });
+    confirmDeleteId = null;
+    saveState();
+    render();
+    showToast("已刪除");
+  }
+
+  function completeReview(revId, anchorEl) {
+    const idx = state.reviews.findIndex(function (r) { return r.id === revId; });
+    if (idx === -1) return;
+    const rv = state.reviews[idx];
+    const todayStr = getTodayYmd();
+    appendLedger(10, "review", rv.id, "複習：" + rv.title);
+    playTick();
+    buzz(12);
+    spawnFloatPts("+10", anchorEl);
+    if (rv.stage === 0) {
+      rv.stage = 1;
+      rv.due = addDays(todayStr, 3);
+      showToast("回想完成 +10 分 · 3 日後再溫");
+    } else if (rv.stage === 1) {
+      rv.stage = 2;
+      rv.due = addDays(todayStr, 7);
+      showToast("回想完成 +10 分 · 7 日後最後一次");
+    } else {
+      state.reviews.splice(idx, 1);
+      showToast("回想完成 +10 分 · 已畢業！");
+    }
+    checkStreakMilestone(todayStr);
+    saveState();
+    render();
+  }
+
+  function skipReview(revId) {
+    const rv = state.reviews.find(function (r) { return r.id === revId; });
+    if (!rv) return;
+    const todayStr = getTodayYmd();
+    const base = rv.due < todayStr ? todayStr : rv.due;
+    rv.due = addDays(base, 1);
+    saveState();
+    render();
+    showToast("已推遲至 " + fmtMD(rv.due));
+  }
+
+  /* ── Smart Recommendation Engine (SPEC §6) ── */
+  function subjectHasUpcomingExam(subKey, nextExam) {
+    if (!nextExam) return false;
+    const nm = String(nextExam.name || "");
+    if (subKey === "math" && nm.indexOf("數學") !== -1) return true;
+    if (subKey === "chi" && nm.indexOf("中文") !== -1 || subKey === "chi" && nm.indexOf("中國語文") !== -1) return true;
+    if (subKey === "eng" && (nm.indexOf("英文") !== -1 || nm.indexOf("英國語文") !== -1)) return true;
+    if (subKey === "ict" && nm.indexOf("ICT") !== -1) return true;
+    if (subKey === "bafs" && nm.indexOf("BAFS") !== -1) return true;
+    if (subKey === "csd" && nm.indexOf("公社") !== -1 || subKey === "csd" && nm.indexOf("公民") !== -1) return true;
+    return false;
+  }
+
+  function findDaysToSubjectExam(subKey, todayStr) {
+    const mapName = { math: "數學", chi: "中國語文", eng: "英國語文", ict: "ICT", bafs: "BAFS", csd: "公民" };
+    const needle = mapName[subKey];
+    if (!needle) return null;
+    for (let i = 0; i < PLAN.exams.length; i++) {
+      const ex = PLAN.exams[i];
+      if (ex.date >= todayStr && ex.name.indexOf(needle) !== -1) {
+        return { days: diffDays(todayStr, ex.date), exam: ex };
+      }
+    }
+    return null;
+  }
+
+  function buildRecommendations(dayStr, now) {
+    const todayStr = getTodayYmd();
+    const isToday = dayStr === todayStr;
+    const tasks = getTasksForDate(dayStr);
+    const remaining = tasks.filter(function (t) { return !state.done[t.id]; });
+    const dueReviews = getDueReviews(todayStr);
+    const weakList = getWeakTasks();
+    const weakBySub = {};
+    weakList.forEach(function (w) {
+      weakBySub[w.task.sub] = (weakBySub[w.task.sub] || 0) + 1;
+    });
+
+    const upcoming = getUpcomingExams(now);
+    const nextExamObj = upcoming.length ? upcoming[0] : null;
+    const nextExam = nextExamObj ? nextExamObj.exam : null;
+    const daysToNext = nextExamObj ? Math.max(0, Math.ceil((nextExamObj.at.getTime() - now.getTime()) / 86400000)) : null;
+
+    const totalRemMin = remaining.reduce(function (acc, t) { return acc + (Number(t.min) || 0); }, 0);
+    const hh = now.getHours();
+    const mm = now.getMinutes();
+    const curMin = hh * 60 + mm;
+    const timeStr = fmtHHMM(now);
+    const cutoffMin = 22 * 60 + 30;
+    const minsLeftTonight = Math.max(0, cutoffMin - curMin);
+
+    const candidates = [];
+
+    // Whole plan is over
+    if (todayStr > LAST_DAY) {
+      const totalPts = state.ledger.reduce(function (a, r) { return a + (Number(r.pts) || 0); }, 0);
+      return [{
+        type: "done-plan",
+        title: "考試完結",
+        reason: "全部科目考完。呢個計劃累積咗 " + totalPts + " 分，任務同紀錄會留喺度。好好放假。",
+        primaryLabel: "睇總成績",
+        primaryAct: "go-progress"
+      }];
+    }
+
+    function makeTaskReason(task, modeHint) {
+      const subInfo = SUBJECTS[task.sub] || SUBJECTS.other;
+      if (!isToday) {
+        return "呢日仲有 " + remaining.length + " 項未做（共約 " + totalRemMin + " 分鐘），可以按時段順序做起。";
+      }
+      if (modeHint === "late") {
+        return "夜喇，做完呢件就收工。而家 " + timeStr + "，今日仲有 " + remaining.length + " 項（約 " + totalRemMin + " 分鐘）。";
+      }
+      if (!Number(task.min)) {
+        return "呢項唔使計時，做完直接打勾就得。";
+      }
+      if (modeHint === "short") {
+        return "今日時間唔多：仲有 " + remaining.length + " 項（約 " + totalRemMin + " 分鐘），距 22:30 得返 " + minsLeftTonight + " 分鐘。先做最短嗰項開個頭。";
+      }
+      if (weakBySub[task.sub]) {
+        const exSub = findDaysToSubjectExam(task.sub, todayStr);
+        if (exSub) {
+          return "你嘅 " + subInfo.name + " 有 " + weakBySub[task.sub] + " 項標咗生疏，考" + subInfo.name + "前只剩 " + exSub.days + " 日。";
+        }
+      }
+      if (nextExam && subjectHasUpcomingExam(task.sub, nextExam) && daysToNext !== null) {
+        const exDateStr = fmtMDLong(nextExam.date);
+        const exWd = weekdayChar(nextExam.date);
+        if (modeHint === "core") {
+          return "週" + exWd + "（" + exDateStr + "）考" + shortExamName(nextExam.name) + "，仲剩 " + daysToNext + " 日。呢項係今日主攻，做完先好轉科。";
+        }
+      }
+      if (curMin >= 360 && curMin < 1320) {
+        const surplus = minsLeftTonight >= totalRemMin ? "夠做，仲有時間覆錯題。" : "建議先集中做核心高分嗰項。";
+        return "而家 " + timeStr + "，今晚 22:30 前仲有 " + minsLeftTonight + " 分鐘。今日仲有 " + remaining.length + " 項（約 " + totalRemMin + " 分鐘），" + surplus;
+      }
+      return "今日仲有 " + remaining.length + " 項未完成（約 " + totalRemMin + " 分鐘）。";
+    }
+
+    function makeReviewCandidate(rv) {
+      const daysAgo = Math.max(0, diffDays(rv.added, todayStr));
+      const overdue = rv.due < todayStr;
+      const stageNum = rv.stage + 1;
+      const reason = "你 " + (daysAgo === 0 ? "今日" : daysAgo + " 日前") + "將「" +
+        rv.title.slice(0, 22) + (rv.title.length > 22 ? "…" : "") +
+        "」標咗生疏／普通，" + (overdue ? "已經到期，" : "今日係") +
+        "第 " + stageNum + " 次回想（+10 分）。";
+      return {
+        type: "review",
+        review: rv,
+        title: "回想：" + rv.title,
+        reason: reason,
+        primaryLabel: "完成回想 +10",
+        primaryAct: "rec-review-done"
+      };
+    }
+
+    // Empty day
+    if (tasks.length === 0) {
+      return [{
+        type: "empty",
+        title: isToday ? "今日冇安排任務" : fmtMD(dayStr) + " 冇安排任務",
+        reason: isToday ? "難得有空檔，可以休息或者開個自由番茄鐘重溫錯題。" : "呢日未有溫習項目，可以返回今日繼續跟進度。",
+        primaryLabel: isToday ? "開始專注" : "返回今日",
+        primaryAct: isToday ? "open-focus-free" : "go-today"
+      }];
+    }
+
+    // Not today: skip clock logic
+    if (!isToday) {
+      if (remaining.length === 0) {
+        return [{
+          type: "allclear-other",
+          title: fmtMD(dayStr) + " 全部 " + tasks.length + " 項已完成",
+          reason: "呢日嘅進度已經清晒！可以返回今日或者睇下聽日安排。",
+          primaryLabel: "返回今日",
+          primaryAct: "go-today"
+        }];
+      }
+      remaining.forEach(function (t) {
+        candidates.push({
+          type: "task",
+          task: t,
+          title: t.title,
+          reason: makeTaskReason(t, "other"),
+          primaryLabel: Number(t.min) ? "開始專注" : "標記完成",
+          primaryAct: Number(t.min) ? "rec-start-task" : "rec-tick-task"
+        });
+      });
+      return candidates;
+    }
+
+    // Is today: all tasks done
+    if (remaining.length === 0) {
+      const todayPts = pointsOnDate(todayStr);
+      const streak = calcCurrentStreak(todayStr);
+      const nightNote = curMin >= 21 * 60 ? "夜咗，做埋就可以早啲休息。" : "";
+      if (dueReviews.length > 0) {
+        candidates.push({
+          type: "allclear",
+          title: "今日 " + tasks.length + " 項全清",
+          reason: "今日拎咗 " + todayPts + " 分，連續打卡 " + streak + " 日。仲有 " + dueReviews.length + " 項複習到期，順手清埋？" + nightNote,
+          primaryLabel: "做複習",
+          primaryAct: "jump-reviews"
+        });
+      } else {
+        candidates.push({
+          type: "allclear",
+          title: "今日 " + tasks.length + " 項全清",
+          reason: "今日拎咗 " + todayPts + " 分，連續打卡 " + streak + " 日。" + (nightNote || "可以休息下，或者預覽聽日安排。"),
+          primaryLabel: dayStr < LAST_DAY ? "睇聽日嘅安排" : "睇進度",
+          primaryAct: dayStr < LAST_DAY ? "go-tomorrow" : "go-progress"
+        });
+      }
+      dueReviews.forEach(function (rv) {
+        candidates.push(makeReviewCandidate(rv));
+      });
+      return candidates;
+    }
+
+    // Exam day: before / during the exam, don't push study tasks
+    const todayExams = PLAN.exams.filter(function (ex) { return ex.date === todayStr; });
+    if (todayExams.length) {
+      function hm(s) { return Math.floor(s / 60) + ":" + pad2(s % 60); }
+      const spans = todayExams.map(function (ex) {
+        const ts = String(ex.time || "").match(/\d{1,2}:\d{2}/g) || ["8:30"];
+        const s = Number(ts[0].split(":")[0]) * 60 + Number(ts[0].split(":")[1]);
+        const lastTs = ts[ts.length - 1];
+        let e = ts.length > 1
+          ? Number(lastTs.split(":")[0]) * 60 + Number(lastTs.split(":")[1])
+          : s + 90;
+        if (e <= s) e = s + 90;
+        return { ex: ex, s: s, e: e };
+      }).sort(function (a, b) { return a.s - b.s; });
+      const firstSpan = spans[0];
+      const lastEnd = Math.max.apply(null, spans.map(function (x) { return x.e; }));
+      if (curMin < firstSpan.s) {
+        const minsTo = firstSpan.s - curMin;
+        return [{
+          type: "exam-wait",
+          title: (minsTo <= 75 ? "準備出門：" : "今朝考試：") + firstSpan.ex.name,
+          reason: minsTo <= 75
+            ? "今日 " + hm(firstSpan.s) + " 開考，仲有 " + minsTo + " 分鐘。帶齊計數機、文具、水；唔好再開新課題，深呼吸就夠。"
+            : "今日 " + firstSpan.ex.time + " 開考（" + firstSpan.ex.name + "）。考前只輕輕睇公式表同錯題簿，唔好開新嘢；考完再跟今日嘅溫習任務。",
+          primaryLabel: "睇考試詳情",
+          primaryAct: "jump-exam"
+        }];
+      }
+      if (curMin >= firstSpan.e && curMin < lastEnd) {
+        const nextSpan = spans.find(function (x) { return x.s > curMin; });
+        if (nextSpan) {
+          return [{
+            type: "exam-break",
+            title: "小休：" + nextSpan.ex.name,
+            reason: nextSpan.ex.name + " 於 " + hm(nextSpan.s) + " 開始，仲有 " + (nextSpan.s - curMin) + " 分鐘。飲啖水、去洗手間，唔好諗上一科。",
+            primaryLabel: "知道",
+            primaryAct: "noop"
+          }];
+        }
+      }
+      if (curMin <= lastEnd) {
+        return [{
+          type: "exam-now",
+          title: "考試進行中：" + firstSpan.ex.name,
+          reason: "專心應考，考完先再返嚟，呢度嘅任務會等你。",
+          primaryLabel: "打氣",
+          primaryAct: "noop"
+        }];
+      }
+    }
+
+    // Is today & remaining tasks exist
+    const isSleepTime = curMin >= 23 * 60 + 30 || curMin < 6 * 60;
+    if (isSleepTime) {
+      candidates.push({
+        type: "sleep",
+        title: "而家最緊要係睡",
+        reason: "而家 " + timeStr + "。記憶靠睡眠鞏固，聽朝 7 點再開工。（仲有 " + remaining.length + " 項未做）",
+        primaryLabel: "睇聽日",
+        primaryAct: dayStr < LAST_DAY ? "go-tomorrow" : "go-today"
+      });
+    }
+
+    // Order remaining tasks by clock heuristic
+    const orderedTasks = remaining.slice();
+    let modeHint = "normal";
+    if (curMin >= 6 * 60 && curMin < 12 * 60 + 30) {
+      // Earliest slot first
+      orderedTasks.sort(function (a, b) {
+        const oa = getSlotOrder(dayStr, a.slot);
+        const ob = getSlotOrder(dayStr, b.slot);
+        if (oa !== ob) return oa - ob;
+        return (b.pts || 0) - (a.pts || 0);
+      });
+      modeHint = "morning";
+    } else if (curMin >= 12 * 60 + 30 && curMin < 18 * 60) {
+      // Highest pts (core)
+      orderedTasks.sort(function (a, b) { return (b.pts || 0) - (a.pts || 0); });
+      modeHint = "core";
+    } else if (curMin >= 18 * 60 && curMin < 22 * 60) {
+      if (minsLeftTonight < 90) {
+        orderedTasks.sort(function (a, b) { return (a.min || 0) - (b.min || 0); });
+        modeHint = "short";
+      } else {
+        orderedTasks.sort(function (a, b) { return (b.pts || 0) - (a.pts || 0); });
+        modeHint = "core";
+      }
+    } else if (curMin >= 22 * 60 && curMin < 23 * 60 + 30) {
+      orderedTasks.sort(function (a, b) {
+        const aSleep = a.title.indexOf("早睡") !== -1 ? 0 : 1;
+        const bSleep = b.title.indexOf("早睡") !== -1 ? 0 : 1;
+        if (aSleep !== bSleep) return aSleep - bSleep;
+        return (a.min || 0) - (b.min || 0);
+      });
+      modeHint = "late";
+    } else {
+      orderedTasks.sort(function (a, b) { return (a.min || 0) - (b.min || 0); });
+      modeHint = "late";
+    }
+
+    const reviewFirst = dueReviews.length > 0 && curMin < 21 * 60 + 30 &&
+      (curMin >= 20 * 60 + 30 || dueReviews[0].due < todayStr);
+
+    if (reviewFirst && !isSleepTime) {
+      candidates.push(makeReviewCandidate(dueReviews[0]));
+    }
+
+    orderedTasks.forEach(function (t, i) {
+      candidates.push({
+        type: "task",
+        task: t,
+        title: t.title,
+        reason: makeTaskReason(t, i === 0 ? modeHint : "normal"),
+        primaryLabel: Number(t.min) ? "開始專注" : "標記完成",
+        primaryAct: Number(t.min) ? "rec-start-task" : "rec-tick-task"
+      });
+    });
+
+    if (dueReviews.length > 0 && curMin < 21 * 60 + 30) {
+      dueReviews.forEach(function (rv, idx) {
+        if (reviewFirst && idx === 0) return;
+        candidates.push(makeReviewCandidate(rv));
+      });
+    }
+
+    return candidates;
+  }
+
+  /* ── Shared Task Card Renderer ── */
+  function renderExamStrip(dateStr) {
+    const exams = EXAM_MAP[dateStr];
+    if (!exams || !exams.length) return "";
+    return exams.map(function (ex) {
+      const meta = ex.time + (ex.room ? " · 試場 " + ex.room : "");
+      return '<div class="exam-strip">' +
+        '<div class="exam-tag-badge">考試</div>' +
+        '<div class="exam-name">' + esc(ex.name) + '</div>' +
+        '<div class="exam-meta">' + esc(meta) + '</div>' +
+        (ex.note ? '<div class="exam-note">' + esc(ex.note) + '</div>' : '') +
+      '</div>';
+    }).join("");
+  }
+
+  function renderTaskCard(task, opts) {
+    opts = opts || {};
+    const sub = SUBJECTS[task.sub] || SUBJECTS.other;
+    const doneInfo = state.done[task.id];
+    const isDone = Boolean(doneInfo);
+    const isJustDone = lastJustDoneId === task.id;
+    const isPastUndone = !isDone && task.date < getTodayYmd();
+    const classes = ["task-card"];
+    if (task.isCustom) classes.push("is-custom");
+    if (isDone) classes.push("is-done");
+    if (isJustDone) classes.push("just-done", "shaking");
+
+    const minLabel = task.min > 0 ? "約 " + task.min + " 分鐘" : "輕鬆完成";
+    const noteOpen = Boolean(openNotes[task.id]);
+
+    let html = '<article class="' + classes.join(" ") + '" data-task-id="' + esc(task.id) + '" style="--sub-color:var(' + sub.colorVar + ')">';
+    html += '<div class="task-top">';
+    html += '<button class="chk-btn" data-act="toggle-task" data-id="' + esc(task.id) + '" aria-label="' + (isDone ? "取消完成" : "標記完成") + '">';
+    html += '<span class="chk-box"><svg class="chk-svg" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+    html += '</button>';
+    html += '<div class="task-main">';
+    html += '<div class="task-title-row">';
+    html += '<div class="task-title"><span class="task-title-text">' + esc(task.title) + '</span></div>';
+    if (isDone) {
+      html += '<span class="done-stamp">完成</span>';
+    }
+    if (task.isCustom) {
+      html += '<button class="task-more-btn" data-act="ask-del" data-id="' + esc(task.id) + '" aria-label="刪除自訂任務">' +
+        '<svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button>';
+    }
+    html += '</div>';
+
+    html += '<div class="task-meta">';
+    html += '<span class="sub-tag">' + esc(sub.name) + '</span>';
+    if (task.isCustom) html += '<span class="custom-tag">自訂</span>';
+    if (isPastUndone && opts.showLate) html += '<span class="late-tag">補做</span>';
+    html += '<span>' + esc(minLabel) + '</span>';
+    html += '<span class="pts-val">+' + esc(task.pts) + ' 分</span>';
+    html += '</div>';
+
+    if (task.detail) {
+      html += '<div class="task-detail">' + esc(task.detail) + '</div>';
+    }
+    html += '</div></div>';
+
+    if (task.isCustom && confirmDeleteId === task.id) {
+      html += '<div class="inline-confirm">' +
+        '<span>確定刪除呢件自訂任務？</span>' +
+        '<div class="inline-confirm-btns">' +
+          '<button class="btn-outline danger" data-act="confirm-del" data-id="' + esc(task.id) + '">刪除</button>' +
+          '<button class="btn-outline" data-act="cancel-del">取消</button>' +
+        '</div></div>';
+    }
+
+    if (isDone) {
+      const r = doneInfo.rating || 0;
+      html += '<div class="task-extra-row">';
+      html += '<div class="rate-group">' +
+        '<span class="rate-prompt">記唔記得？</span>' +
+        '<button class="rate-chip' + (r === 1 ? ' active-1' : '') + '" data-act="rate" data-id="' + esc(task.id) + '" data-rating="1">生疏</button>' +
+        '<button class="rate-chip' + (r === 2 ? ' active-2' : '') + '" data-act="rate" data-id="' + esc(task.id) + '" data-rating="2">普通</button>' +
+        '<button class="rate-chip' + (r === 3 ? ' active-3' : '') + '" data-act="rate" data-id="' + esc(task.id) + '" data-rating="3">熟</button>' +
+      '</div>';
+      html += '<button class="note-toggle" data-act="toggle-note" data-id="' + esc(task.id) + '">' +
+        (doneInfo.note ? "睇／改備註" : "加備註") + '</button>';
+      html += '</div>';
+      if (noteOpen) {
+        html += '<textarea class="note-box" data-note-id="' + esc(task.id) + '" placeholder="記低錯處、要再背嘅句或者心得…">' + esc(doneInfo.note) + '</textarea>';
+      }
+    }
+
+    html += '</article>';
+    return html;
+  }
+
+  /* ── Countdown Board Renderer & Live Ticker ── */
+  function getCountdownData(now) {
+    const todayStr = ymd(now);
+    const planStart = new Date(FIRST_DAY + "T00:00:00+08:00");
+    if (now.getTime() < planStart.getTime()) {
+      const ms = planStart.getTime() - now.getTime();
+      const totalSec = Math.floor(ms / 1000);
+      return {
+        mode: "before",
+        kicker: "溫習計劃 " + fmtMD(FIRST_DAY) + " 開始",
+        tag: "準備",
+        days: Math.floor(totalSec / 86400),
+        hh: Math.floor((totalSec % 86400) / 3600),
+        mm: Math.floor((totalSec % 3600) / 60),
+        ss: totalSec % 60,
+        sub: "先睇定每日任務，到日開工",
+        chips: PLAN.exams.slice(0, 3)
+      };
+    }
+
+    const upcoming = getUpcomingExams(now);
+    if (upcoming.length === 0) {
+      return {
+        mode: "done",
+        kicker: "中五第一學期考試",
+        tag: "完結",
+        chips: []
+      };
+    }
+
+    const next = upcoming[0];
+    const ms = Math.max(0, next.at.getTime() - now.getTime());
+    const totalSec = Math.floor(ms / 1000);
+    return {
+      mode: "exam",
+      kicker: "距 " + next.exam.name + " 開考",
+      tag: fmtMD(next.exam.date) + " " + (next.exam.time.split("–")[0] || "8:30"),
+      days: Math.floor(totalSec / 86400),
+      hh: Math.floor((totalSec % 86400) / 3600),
+      mm: Math.floor((totalSec % 3600) / 60),
+      ss: totalSec % 60,
+      sub: next.exam.room ? "試場 " + next.exam.room : (next.exam.note || ""),
+      chips: upcoming.slice(1, 4).map(function (x) { return x.exam; }),
+      isToday: todayStr === next.exam.date
+    };
+  }
+
+  function renderCountdownBoard(now) {
+    const cd = getCountdownData(now);
+    let h = '<section class="countdown-board" id="cd-board" aria-label="考試倒數">';
+    h += '<div class="perf-edge"></div><div class="cd-body">';
+    h += '<div class="cd-kicker"><span id="cd-kicker">' + esc(cd.kicker) + '</span><span class="cd-target-pill tabular" id="cd-tag">' + esc(cd.tag) + '</span></div>';
+    if (cd.mode === "done") {
+      h += '<div class="cd-done-msg">全部考完 · 辛苦了</div>';
+      h += '<div class="cd-sub">好好放假，唔好諗分數住。</div>';
+    } else {
+      h += '<div class="cd-main-row">';
+      h += '<div class="cd-days-wrap"><span class="cd-days" id="cd-days">' + cd.days + '</span><span class="cd-unit">日</span></div>';
+      h += '<div class="cd-hms" aria-label="時分秒">' +
+        '<span class="cd-digit-slot" id="cd-hh">' + pad2(cd.hh) + '</span><span class="cd-sep">:</span>' +
+        '<span class="cd-digit-slot" id="cd-mm">' + pad2(cd.mm) + '</span><span class="cd-sep">:</span>' +
+        '<span class="cd-digit-slot" id="cd-ss">' + pad2(cd.ss) + '</span>' +
+      '</div></div>';
+      if (cd.sub) h += '<div class="cd-sub" id="cd-sub">' + esc(cd.sub) + '</div>';
+      if (cd.chips && cd.chips.length) {
+        h += '<div class="cd-chips">';
+        cd.chips.forEach(function (ex) {
+          h += '<span class="cd-chip tabular">' + fmtMD(ex.date) + ' ' + esc(shortExamName(ex.name)) + '</span>';
+        });
+        h += '</div>';
+      }
+    }
+    h += '</div></section>';
+    return h;
+  }
+
+  function updateCountdownDigits() {
+    if (activeTab !== "today") return;
+    const board = document.getElementById("cd-board");
+    if (!board) return;
+    const now = new Date();
+    const cd = getCountdownData(now);
+    const kEl = document.getElementById("cd-kicker");
+    if (cd.mode === "done") {
+      if (kEl && kEl.textContent !== cd.kicker) render();
+      return;
+    }
+    const dEl = document.getElementById("cd-days");
+    const hEl = document.getElementById("cd-hh");
+    const mEl = document.getElementById("cd-mm");
+    const sEl = document.getElementById("cd-ss");
+    if (!dEl || !hEl || !mEl || !sEl) return;
+
+    if (kEl && kEl.textContent !== cd.kicker) {
+      // Exam rolled over -> re-render board cleanly
+      board.outerHTML = renderCountdownBoard(now);
+      return;
+    }
+    function setSwap(el, val) {
+      if (el.textContent !== val) {
+        el.textContent = val;
+        if (!REDUCED_MOTION) {
+          el.classList.remove("swap");
+          void el.offsetWidth;
+          el.classList.add("swap");
+        }
+      }
+    }
+    setSwap(dEl, String(cd.days));
+    setSwap(hEl, pad2(cd.hh));
+    setSwap(mEl, pad2(cd.mm));
+    setSwap(sEl, pad2(cd.ss));
+  }
+
+  /* ── Screen 1: 今日 ── */
+  function renderTodayScreen() {
+    const now = new Date();
+    const todayStr = getTodayYmd();
+    const isToday = selectedDay === todayStr;
+    const stage = getStageForDate(selectedDay);
+    const dayTasks = getTasksForDate(selectedDay);
+    const doneCount = dayTasks.filter(function (t) { return Boolean(state.done[t.id]); }).length;
+    const allCleared = dayTasks.length > 0 && doneCount === dayTasks.length;
+
+    const goal = state.settings.goal;
+    const scoreDay = pointsOnDate(selectedDay);
+    const totPts = totalPoints();
+    const lvlInfo = getLevel(totPts);
+    const streak = calcCurrentStreak(todayStr);
+
+    const ringR = 22;
+    const ringC = 2 * Math.PI * ringR;
+    const ratio = clamp(scoreDay / Math.max(1, goal), 0, 1);
+    const ringOffset = ringC * (1 - ratio);
+
+    const isDark = effectiveTheme() === "dark";
+    const themeIcon = isDark
+      ? '<svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+      : '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+
+    let h = "";
+
+    // 1. Masthead
+    h += '<header class="masthead stagger" style="--si:0">';
+    h += '<div class="masthead-top"><div class="brand-row">';
+    h += '<span class="brand-name"><span class="seal-dot"></span>衝刺</span>';
+    if (!isToday && !isBeforePlan(todayStr) && !isAfterPlan(todayStr)) {
+      h += '<button class="badge-chip back-today" data-act="go-today">返回今日</button>';
+    } else if (isBeforePlan(todayStr) && selectedDay === FIRST_DAY) {
+      h += '<span class="badge-chip preview">預覽 · 未計獎勵</span>';
+    } else if (isAfterPlan(todayStr)) {
+      h += '<span class="badge-chip done-all">考試完結</span>';
+    }
+    h += '</div>';
+    h += '<button class="theme-btn" data-act="toggle-theme" aria-label="切換淺色／深色主題">' + themeIcon + '</button>';
+    h += '</div>';
+    h += '<div class="masthead-main"><div>';
+    h += '<h1 class="masthead-date">' + esc(fmtFullDate(selectedDay)) + '</h1>';
+    h += '<p class="masthead-stage">' + esc(stage.name) + '</p>';
+    h += '</div></div></header>';
+
+    // 2. Countdown board
+    h += renderCountdownBoard(now);
+
+    // 3. Score strip
+    h += '<section class="card score-strip stagger" style="--si:1" aria-label="積分摘要">';
+    h += '<div class="score-cell"><div class="score-today-wrap">';
+    h += '<div class="ring-box">' +
+      '<svg class="ring-svg" viewBox="0 0 56 56">' +
+        '<circle class="ring-track" cx="28" cy="28" r="' + ringR + '"/>' +
+        '<circle class="ring-fill' + (ratio >= 1 ? ' goal-met' : '') + '" id="score-ring-fill" cx="28" cy="28" r="' + ringR + '" ' +
+        'stroke-dasharray="' + ringC.toFixed(2) + '" stroke-dashoffset="' + ringOffset.toFixed(2) + '"/>' +
+      '</svg>' +
+      '<div class="ring-center">' + Math.round(ratio * 100) + '%</div>' +
+    '</div>';
+    h += '<div class="score-num-col">' +
+      '<span class="score-label">' + (isToday ? "今日積分" : fmtMD(selectedDay) + " 積分") + '</span>' +
+      '<div><span class="score-big" id="score-day-num">' + scoreDay + '</span> <span class="score-goal">/ ' + goal + '</span></div>' +
+    '</div></div></div>';
+
+    h += '<div class="score-cell">' +
+      '<span class="score-label">總分</span>' +
+      '<div class="score-big" id="score-tot-num">' + totPts + '</div>' +
+      '<div class="score-sub-val">' + esc(lvlInfo.cur.name) + '</div>' +
+    '</div>';
+
+    h += '<div class="score-cell">' +
+      '<span class="score-label">連續打卡</span>' +
+      '<div class="streak-val-row">' +
+      (streak >= 1 ? '<svg class="flame-ico" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2c1.2 3.2 4.5 5 4.5 9.2 0 3-2.2 5.3-4.5 5.3s-4.5-2.3-4.5-5.3c0-1.6.7-3 1.5-4.1-.1 1.4.8 2.2 1.6 2.1C11.4 9 12.6 6.2 12 2zm0 19.5c4.4 0 7.5-3.2 7.5-7.6 0-5.4-4.2-8.7-6.3-11.9-.2-.3-.6-.1-.6.2-.1 2.7-1.2 4.6-2.2 5.5-.8-1-1-2.4-.9-3.6 0-.3-.4-.5-.6-.2C6.4 7 4.5 10.2 4.5 13.9c0 4.4 3.1 7.6 7.5 7.6z"/></svg>' : '') +
+      '<span class="score-big">' + streak + '</span>' +
+      '<span class="score-goal">日</span></div>' +
+      '<div class="score-sub-val">' + doneCount + ' / ' + dayTasks.length + ' 項</div>' +
+    '</div>';
+    h += '</section>';
+
+    // Past unfinished note
+    const pastUndone = getPastUnfinished(todayStr);
+    if (pastUndone.length > 0 && todayStr <= LAST_DAY) {
+      h += '<button class="past-note stagger" style="--si:2" data-act="jump-past-todo">' +
+        '<span>有 <strong>' + pastUndone.length + '</strong> 項舊任務未清（最早 ' + fmtMD(pastUndone[0].date) + '）</span>' +
+        '<svg class="ico ico-xs" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>' +
+      '</button>';
+    }
+
+    // 4. Day strip (±4 days around selected/today within plan)
+    const centerDay = DAY_MAP[todayStr] ? todayStr : selectedDay;
+    const stripDates = [];
+    for (let offset = -4; offset <= 4; offset++) {
+      const ds = addDays(centerDay, offset);
+      if (DAY_MAP[ds]) stripDates.push(ds);
+    }
+    if (stripDates.indexOf(selectedDay) === -1 && DAY_MAP[selectedDay]) {
+      stripDates.push(selectedDay);
+      stripDates.sort();
+    }
+    h += '<div class="day-strip stagger" style="--si:2" role="tablist" aria-label="切換日期">';
+    stripDates.forEach(function (ds) {
+      const ts = getTasksForDate(ds);
+      const dn = ts.filter(function (t) { return Boolean(state.done[t.id]); }).length;
+      const dotTotal = Math.min(3, ts.length);
+      const dotDone = ts.length <= 3 ? dn : Math.round((dn / Math.max(1, ts.length)) * 3);
+      let dotsHtml = "";
+      for (let i = 0; i < dotTotal; i++) {
+        dotsHtml += '<span class="dc-dot' + (i < dotDone ? ' on' : '') + '"></span>';
+      }
+      const cls = ["day-chip"];
+      if (ds === todayStr) cls.push("is-today");
+      if (ds === selectedDay) cls.push("is-selected");
+      if (EXAM_MAP[ds]) cls.push("is-exam");
+      h += '<button class="' + cls.join(" ") + '" data-act="pick-day" data-date="' + ds + '">' +
+        '<span class="dc-wd">' + weekdayChar(ds) + '</span>' +
+        '<span class="dc-num">' + parseYmd(ds).getDate() + '</span>' +
+        '<span class="dc-dots">' + dotsHtml + '</span>' +
+      '</button>';
+    });
+    h += '</div>';
+
+    // 5. 「而家做呢樣」 recommendation card
+    const recs = buildRecommendations(selectedDay, now);
+    const safeIdx = recs.length ? (recIndex % recs.length) : 0;
+    const rec = recs[safeIdx];
+    window.__currentRec = rec;
+    window.__currentRecCount = recs.length;
+
+    h += '<section class="card rec-card stagger" style="--si:3" aria-label="而家做呢樣">';
+    h += '<div class="rec-tape"></div>';
+    h += '<div class="rec-inner' + (recSwapAnim ? ' swapping' : '') + '">';
+    h += '<div class="rec-label-row">' +
+      '<span class="rec-label"><svg class="ico ico-xs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>而家做呢樣 · ' + fmtHHMM(now) + '</span>' +
+      (recs.length > 1 ? '<span class="rec-time">' + (safeIdx + 1) + ' / ' + recs.length + '</span>' : '') +
+    '</div>';
+    h += '<h2 class="rec-title">' + esc(rec.title) + '</h2>';
+    h += '<p class="rec-reason">' + esc(rec.reason) + '</p>';
+    h += '<div class="rec-actions">';
+    h += '<button class="btn-primary' + (rec.type === "review" ? ' green' : '') + '" data-act="' + esc(rec.primaryAct) + '">' + esc(rec.primaryLabel) + '</button>';
+    if (recs.length > 1) {
+      h += '<button class="btn-text" data-act="next-rec">換一個</button>';
+    }
+    h += '</div></div></section>';
+
+    // 6. Tasks of the selected day grouped by slot
+    h += '<div class="tasks-header-row stagger" style="--si:4">';
+    h += '<h2 class="section-heading">' + (isToday ? "今日任務" : fmtMD(selectedDay) + " 任務") + '</h2>';
+    h += '<div class="tasks-head-right">';
+    if (allCleared) {
+      h += '<span class="allclear-stamp' + (lastAllClearDay === selectedDay ? ' slam' : '') + '">全日清晒</span>';
+    } else {
+      h += '<span class="score-goal tabular">' + doneCount + ' / ' + dayTasks.length + '</span>';
+    }
+    h += '<button class="mini-add" data-act="open-custom" data-date="' + selectedDay + '" aria-label="加自訂任務">＋</button>';
+    h += '</div>';
+    h += '</div>';
+
+    const examHtml = renderExamStrip(selectedDay);
+    const hasMargin = dayTasks.length > 0 || Boolean(examHtml);
+    h += '<section class="day-tasks-sheet stagger' + (hasMargin ? ' has-margin' : '') + '" style="--si:4">';
+    h += examHtml;
+
+    if (dayTasks.length === 0) {
+      h += '<div class="empty-box">呢日冇安排，休息一下。</div>';
+    } else {
+      const slotGroups = {};
+      const slotKeys = [];
+      dayTasks.forEach(function (t) {
+        if (!slotGroups[t.slot]) {
+          slotGroups[t.slot] = [];
+          slotKeys.push(t.slot);
+        }
+        slotGroups[t.slot].push(t);
+      });
+      slotKeys.sort(function (a, b) {
+        return getSlotOrder(selectedDay, a) - getSlotOrder(selectedDay, b);
+      });
+      slotKeys.forEach(function (sk) {
+        h += '<div class="slot-head"><span>' + esc(getSlotLabel(selectedDay, sk)) + '</span></div>';
+        slotGroups[sk].forEach(function (t) {
+          h += renderTaskCard(t, { showLate: selectedDay < todayStr });
+        });
+      });
+    }
+    h += '</section>';
+
+    // 7. Timer launcher row
+    h += '<button class="card timer-launch stagger" style="--si:5" data-act="open-focus-free">' +
+      '<div class="timer-launch-left">' +
+        '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 2v3M12 9v4l2.5 2"/></svg>' +
+        '<div><div class="timer-launch-title">番茄鐘 25 分鐘 · +5 分</div>' +
+        '<div class="timer-launch-sub">' + (state.focusTimer ? "有進行中／暫停嘅專注時段，按此繼續" : "黑板倒數，鎖屏／切走都唔會走鐘") + '</div></div>' +
+      '</div>' +
+      '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>' +
+    '</button>';
+
+    // 8. Daily tip card
+    if (PLAN.tips && PLAN.tips.length) {
+      const tip = PLAN.tips[dayOfYear(selectedDay) % PLAN.tips.length];
+      h += '<section class="card tip-card stagger" style="--si:5">' +
+        '<div class="tip-seal">' + esc(tip.k) + '</div>' +
+        '<div class="tip-body-wrap">' +
+          '<h3 class="tip-title">' + esc(tip.t) + '</h3>' +
+          '<p class="tip-text">' + esc(tip.b) + '</p>' +
+          '<button class="tip-link" data-act="jump-tips">全部溫習法</button>' +
+        '</div></section>';
+    }
+
+    return h;
+  }
+
+  /* ── Screen 2: 計劃 ── */
+  function matchPlanFilter(task) {
+    const isDone = Boolean(state.done[task.id]);
+    if (planFilter === "todo") return !isDone;
+    if (planFilter === "done") return isDone;
+    if (planFilter === "custom") return Boolean(task.isCustom);
+    return true;
+  }
+
+  function renderPlanScreen() {
+    const todayStr = getTodayYmd();
+    let totalAll = 0;
+    let doneAll = 0;
+    PLAN.days.forEach(function (d) {
+      const ts = getTasksForDate(d.date);
+      totalAll += ts.length;
+      ts.forEach(function (t) { if (state.done[t.id]) doneAll++; });
+    });
+    // Include custom tasks outside plan range
+    const extraCustom = state.custom.filter(function (c) { return !DAY_MAP[c.date]; });
+    extraCustom.forEach(function (c) {
+      totalAll++;
+      if (state.done[c.id]) doneAll++;
+    });
+    const pct = totalAll ? Math.round((doneAll / totalAll) * 100) : 0;
+
+    let h = '<header class="page-head stagger" style="--si:0">';
+    h += '<h1 class="page-title">全部任務</h1>';
+    h += '<div class="page-stat tabular">已完成 ' + doneAll + ' / ' + totalAll + ' · ' + pct + '%</div>';
+    h += '<div class="rule-bar"><div class="rule-bar-fill" style="width:' + pct + '%"></div></div>';
+    h += '</header>';
+
+    const filters = [
+      { k: "all", label: "全部" },
+      { k: "todo", label: "未做" },
+      { k: "done", label: "已完成" },
+      { k: "custom", label: "自訂" }
+    ];
+    h += '<div class="filter-row stagger" style="--si:1" role="tablist">';
+    filters.forEach(function (f) {
+      h += '<button class="filter-tab' + (planFilter === f.k ? ' active' : '') + '" data-act="plan-filter" data-filter="' + f.k + '">' + f.label + '</button>';
+    });
+    h += '</div>';
+
+    PLAN.stages.forEach(function (st, si) {
+      const stageDays = PLAN.days.filter(function (d) { return d.stage === st.id; });
+      let stTotal = 0;
+      let stDone = 0;
+      let matchingDaysHtml = "";
+      let visibleDayCount = 0;
+
+      stageDays.forEach(function (d) {
+        const allTasks = getTasksForDate(d.date);
+        const filtered = allTasks.filter(matchPlanFilter);
+        const dDone = allTasks.filter(function (t) { return Boolean(state.done[t.id]); }).length;
+        stTotal += allTasks.length;
+        stDone += dDone;
+
+        if (planFilter !== "all" && filtered.length === 0) return;
+        visibleDayCount++;
+
+        const isOpen = Boolean(openPlanDays[d.date]) || (planFilter !== "all" && filtered.length > 0 && openPlanDays[d.date] !== false);
+        let dots = "";
+        allTasks.forEach(function (t) {
+          dots += '<span class="day-row-dot' + (state.done[t.id] ? ' on' : '') + '"></span>';
+        });
+
+        matchingDaysHtml += '<div class="day-row' + (isOpen ? ' open' : '') + '">';
+        matchingDaysHtml += '<button class="day-row-head" data-act="toggle-plan-day" data-date="' + d.date + '">' +
+          '<div class="day-row-left">' +
+            '<span class="day-row-date' + (d.date === todayStr ? ' is-today' : '') + '">' + fmtMD(d.date) + ' ' + WD_FULL[parseYmd(d.date).getDay()] + '</span>' +
+            (EXAM_MAP[d.date] ? '<span class="day-row-exam" title="考試日"></span>' : '') +
+            '<div class="day-row-dots">' + dots + '</div>' +
+          '</div>' +
+          '<div class="day-row-right">' +
+            '<span class="day-row-count">' + dDone + '/' + allTasks.length + '</span>' +
+            '<svg class="ico ico-xs chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>' +
+          '</div></button>';
+
+        matchingDaysHtml += '<div class="acc-panel"><div class="acc-inner"><div class="day-expand-body">';
+        matchingDaysHtml += renderExamStrip(d.date);
+        if (filtered.length === 0) {
+          matchingDaysHtml += '<div class="empty-box">呢日冇符合篩選嘅任務。</div>';
+        } else {
+          filtered.forEach(function (t) {
+            matchingDaysHtml += renderTaskCard(t, { showLate: d.date < todayStr });
+          });
+        }
+        matchingDaysHtml += '<button class="ghost-add-btn" data-act="open-custom" data-date="' + d.date + '">＋ 加一件</button>';
+        matchingDaysHtml += '</div></div></div></div>';
+      });
+
+      const stageOpen = openStages[st.id] !== undefined ? openStages[st.id] : false;
+      h += '<section class="card stage-card stagger' + (stageOpen ? ' open' : '') + '" style="--si:' + Math.min(5, si + 2) + '">';
+      h += '<button class="stage-head" data-act="toggle-stage" data-stage="' + st.id + '">' +
+        '<div>' +
+          '<h2 class="stage-name">' + esc(st.name) + '</h2>' +
+          '<div class="stage-dates">' + fmtMD(st.from) + ' → ' + fmtMD(st.to) + ' · ' + stageDays.length + ' 日</div>' +
+          '<div class="stage-note">' + esc(st.note) + '</div>' +
+        '</div>' +
+        '<div class="stage-right">' +
+          '<span class="stage-count">' + stDone + '/' + stTotal + '</span>' +
+          '<svg class="ico ico-sm chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>' +
+        '</div></button>';
+
+      h += '<div class="acc-panel"><div class="acc-inner"><div class="stage-days">';
+      if (visibleDayCount === 0) {
+        h += '<div class="empty-box">呢個階段暫時冇符合條件嘅任務。</div>';
+      } else {
+        h += matchingDaysHtml;
+      }
+      h += '</div></div></div></section>';
+    });
+
+    // Extra custom tasks outside plan range
+    const filteredExtra = extraCustom.filter(matchPlanFilter);
+    if (filteredExtra.length > 0) {
+      h += '<section class="card prog-card stagger" style="--si:5">';
+      h += '<h2 class="prog-title">計劃外日期（自訂）</h2>';
+      filteredExtra.forEach(function (t) {
+        h += renderTaskCard(t, { showLate: t.date < todayStr });
+      });
+      h += '</section>';
+    }
+
+    return h;
+  }
+
+  /* ── Screen 3: 進度 ── */
+  function renderBarChart14(todayStr, goal) {
+    const days = [];
+    for (let i = 13; i >= 0; i--) {
+      const ds = addDays(todayStr, -i);
+      days.push({ date: ds, pts: pointsOnDate(ds), isToday: ds === todayStr });
+    }
+    const maxPts = Math.max(goal, days.reduce(function (m, x) { return Math.max(m, x.pts); }, 0), 60);
+    const niceMax = Math.ceil(maxPts / 20) * 20;
+    const W = 500;
+    const H = 158;
+    const padL = 28;
+    const padR = 8;
+    const padT = 12;
+    const padB = 26;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const slotW = plotW / 14;
+    const barW = Math.min(20, slotW * 0.66);
+
+    const goalY = padT + plotH * (1 - goal / niceMax);
+
+    let svg = '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="14 日積分柱狀圖">';
+    // Baseline & mid guide
+    svg += '<line x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (W - padR) + '" y2="' + (padT + plotH) + '" stroke="var(--rule)" stroke-width="1"/>';
+    svg += '<line x1="' + padL + '" y1="' + goalY.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + goalY.toFixed(1) + '" stroke="var(--ink-3)" stroke-width="1" stroke-dasharray="4 3"/>';
+    svg += '<text x="' + (padL - 4) + '" y="' + (goalY + 3.5).toFixed(1) + '" text-anchor="end" font-size="11" fill="var(--ink-3)" font-family="var(--font-serif)">' + goal + '</text>';
+    svg += '<text x="' + (padL - 4) + '" y="' + (padT + plotH + 3) + '" text-anchor="end" font-size="11" fill="var(--ink-3)" font-family="var(--font-serif)">0</text>';
+
+    days.forEach(function (d, i) {
+      const x = padL + i * slotW + (slotW - barW) / 2;
+      const bh = d.pts > 0 ? Math.max(3, (d.pts / niceMax) * plotH) : 1.5;
+      const y = padT + plotH - bh;
+      const fill = d.isToday ? "var(--red)" : (d.pts > 0 ? "var(--green)" : "var(--paper-3)");
+      svg += '<rect class="chart-bar" style="--bi:' + i + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="2" fill="' + fill + '"/>';
+      if (d.pts > 0 && d.isToday) {
+        svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (y - 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--red)" font-family="var(--font-serif)">' + d.pts + '</text>';
+      }
+      if (i % 2 === 1) {
+        svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle" font-size="11" fill="' + (d.isToday ? "var(--red)" : "var(--ink-3)") + '" font-family="var(--font-serif)">' + fmtMD(d.date) + '</text>';
+      }
+    });
+
+    svg += '</svg>';
+    return svg;
+  }
+
+  function renderProgressScreen() {
+    const todayStr = getTodayYmd();
+    const totPts = totalPoints();
+    const lvlInfo = getLevel(totPts);
+    const goal = state.settings.goal;
+
+    let h = '<header class="page-head stagger" style="--si:0">';
+    h += '<h1 class="page-title">進度手帳</h1>';
+    h += '<div class="page-stat">所有分數、複習與設定都只儲存於此裝置</div>';
+    h += '</header>';
+
+    // 1. 等級
+    let segRatio = 1;
+    let nextTxt = "已達最高等級！";
+    if (lvlInfo.next) {
+      const span = lvlInfo.next.min - lvlInfo.cur.min;
+      segRatio = clamp((totPts - lvlInfo.cur.min) / Math.max(1, span), 0, 1);
+      nextTxt = "距「" + lvlInfo.next.name + "」仲差 " + (lvlInfo.next.min - totPts) + " 分";
+    }
+    const litSegs = Math.round(segRatio * 10);
+    let segHtml = "";
+    for (let s = 0; s < 10; s++) {
+      segHtml += '<span class="seg-cell' + (s < litSegs ? ' on' : '') + '"></span>';
+    }
+    h += '<section class="card prog-card stagger" style="--si:1">' +
+      '<h2 class="prog-title">等級</h2>' +
+      '<div class="level-row">' +
+        '<div class="level-pts">' + totPts + '</div>' +
+        '<div class="level-info"><div class="level-name">' + esc(lvlInfo.cur.name) + '</div><div class="level-next">' + esc(nextTxt) + '</div></div>' +
+      '</div>' +
+      '<div class="seg-bar">' + segHtml + '</div>' +
+    '</section>';
+
+    // 2. 連續 & 34-cell Heat Calendar
+    const curStreak = calcCurrentStreak(todayStr);
+    const bestStreak = calcBestStreak();
+    let daysCompleted = 0;
+    PLAN.days.forEach(function (d) {
+      if (d.tasks.length > 0 && d.tasks.every(function (t) { return Boolean(state.done[t.id]); })) {
+        daysCompleted++;
+      }
+    });
+
+    h += '<section class="card prog-card stagger" style="--si:2">';
+    h += '<h2 class="prog-title">連續 <span class="prog-title-sub">34 日熱力圖 · 按日子跳轉</span></h2>';
+    h += '<div class="streak-stats">' +
+      '<div class="st-box"><div class="st-val">' + curStreak + '</div><div class="st-lbl">目前連續</div></div>' +
+      '<div class="st-box"><div class="st-val">' + bestStreak + '</div><div class="st-lbl">最佳紀錄</div></div>' +
+      '<div class="st-box"><div class="st-val">' + daysCompleted + '</div><div class="st-lbl">全清日數</div></div>' +
+    '</div>';
+    h += '<div class="heat-dow">' + WD_MON.map(function (w) { return '<span>' + w + '</span>'; }).join("") + '</div>';
+    h += '<div class="heat-grid">';
+    const firstDowMon = (parseYmd(FIRST_DAY).getDay() + 6) % 7;
+    for (let sp = 0; sp < firstDowMon; sp++) {
+      h += '<span class="heat-spacer"></span>';
+    }
+    PLAN.days.forEach(function (d, idx) {
+      const ts = getTasksForDate(d.date);
+      const dn = ts.filter(function (t) { return Boolean(state.done[t.id]); }).length;
+      const ratio = ts.length ? dn / ts.length : 0;
+      let lvl = 0;
+      if (ratio >= 1 && ts.length > 0) lvl = 4;
+      else if (ratio >= 0.66) lvl = 3;
+      else if (ratio >= 0.33) lvl = 2;
+      else if (ratio > 0) lvl = 1;
+      const cls = ["heat-cell", "lvl-" + lvl];
+      if (d.date === todayStr) cls.push("is-today");
+      if (EXAM_MAP[d.date]) cls.push("is-exam");
+      h += '<button class="' + cls.join(" ") + '" style="--hi:' + idx + '" data-act="jump-day" data-date="' + d.date + '" aria-label="' + fmtMD(d.date) + ' 完成 ' + dn + '/' + ts.length + '">' +
+        parseYmd(d.date).getDate() +
+      '</button>';
+    });
+    h += '</div>';
+    h += '<div class="heat-legend"><span>少</span>' +
+      '<span class="heat-sw" style="background:var(--heat-0)"></span>' +
+      '<span class="heat-sw" style="background:var(--heat-1)"></span>' +
+      '<span class="heat-sw" style="background:var(--heat-2)"></span>' +
+      '<span class="heat-sw" style="background:var(--heat-3)"></span>' +
+      '<span class="heat-sw" style="background:var(--heat-4)"></span>' +
+      '<span>滿</span></div>';
+    h += '</section>';
+
+    // 3. 14-day Bar Chart
+    h += '<section class="card prog-card stagger" style="--si:3">' +
+      '<h2 class="prog-title">14 日積分 <span class="prog-title-sub">虛線 = 每日目標 ' + goal + '</span></h2>' +
+      renderBarChart14(todayStr, goal) +
+    '</section>';
+
+    // 4. 各科完成度
+    const subStats = {};
+    PLAN.days.forEach(function (d) {
+      d.tasks.forEach(function (t) {
+        if (!subStats[t.sub]) subStats[t.sub] = { sub: t.sub, total: 0, done: 0, weak: 0 };
+        subStats[t.sub].total++;
+        const info = state.done[t.id];
+        if (info) {
+          subStats[t.sub].done++;
+          if (info.rating === 1) subStats[t.sub].weak++;
+        }
+      });
+    });
+    const subArr = Object.keys(subStats).map(function (k) { return subStats[k]; })
+      .sort(function (a, b) { return b.total - a.total; });
+
+    h += '<section class="card prog-card stagger" style="--si:4"><h2 class="prog-title">各科完成度</h2>';
+    subArr.forEach(function (st) {
+      const sub = SUBJECTS[st.sub] || SUBJECTS.other;
+      const pct = st.total ? Math.round((st.done / st.total) * 100) : 0;
+      h += '<div class="sub-prog-row">' +
+        '<div class="sub-prog-top">' +
+          '<div class="sub-prog-left">' +
+            '<span class="sub-tag plain" style="--sub-color:var(' + sub.colorVar + ')">' + esc(sub.name) + '</span>' +
+            (st.weak > 0 ? '<span class="sub-weak-pill">生疏 ' + st.weak + '</span>' : '') +
+          '</div>' +
+          '<span class="sub-prog-num">' + st.done + ' / ' + st.total + ' · ' + pct + '%</span>' +
+        '</div>' +
+        '<div class="sub-bar-track"><div class="sub-bar-fill" style="width:' + pct + '%;background:var(' + sub.colorVar + ')"></div></div>' +
+      '</div>';
+    });
+    h += '</section>';
+
+    // 5. 複習隊列
+    const dueRevs = getDueReviews(todayStr);
+    h += '<section class="card prog-card stagger" id="sec-reviews" style="--si:5">';
+    h += '<h2 class="prog-title">複習隊列 <span class="prog-title-sub">到期 ' + dueRevs.length + ' 項</span></h2>';
+    if (dueRevs.length === 0) {
+      h += '<div class="empty-box">冇到期複習。做完任務記得評『生疏 / 普通』，呢度會自動排。</div>';
+    } else {
+      dueRevs.forEach(function (rv) {
+        const sub = SUBJECTS[rv.sub] || SUBJECTS.other;
+        const ago = Math.max(0, diffDays(rv.added, todayStr));
+        const lbl = ago === 0 ? "今日標記" : ago + " 日前標記";
+        h += '<div class="rev-row">' +
+          '<div class="rev-main">' +
+            '<div class="rev-title">' + esc(rv.title) + '</div>' +
+            '<div class="rev-meta">' +
+              '<span class="sub-tag plain" style="--sub-color:var(' + sub.colorVar + ')">' + esc(sub.name) + '</span>' +
+              '<span>第 ' + (rv.stage + 1) + ' 次回想 · ' + lbl + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="rev-acts">' +
+            '<button class="btn-text" data-act="skip-rev" data-id="' + esc(rv.id) + '">跳過</button>' +
+            '<button class="rev-ok-btn" data-act="done-rev" data-id="' + esc(rv.id) + '" aria-label="完成複習 +10 分">' +
+              '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' +
+            '</button>' +
+          '</div></div>';
+      });
+    }
+    h += '</section>';
+
+    // 6. 弱項
+    const weakItems = getWeakTasks();
+    h += '<section class="card prog-card stagger" style="--si:5">';
+    h += '<h2 class="prog-title">弱項 <span class="prog-title-sub">共 ' + weakItems.length + ' 項</span></h2>';
+    h += '<p class="weak-hint">考前 3 日只睇呢啲同錯題簿。</p>';
+    if (weakItems.length === 0) {
+      h += '<div class="empty-box">暫時未有標為「生疏」嘅任務。</div>';
+    } else {
+      weakItems.forEach(function (w) {
+        const sub = SUBJECTS[w.task.sub] || SUBJECTS.other;
+        h += '<div class="weak-row">' +
+          '<div>' +
+            '<div class="rev-title">' + esc(w.task.title) + '</div>' +
+            '<div class="rev-meta">' +
+              '<span class="sub-tag plain" style="--sub-color:var(' + sub.colorVar + ')">' + esc(sub.name) + '</span>' +
+              '<span class="tabular">' + fmtMD(w.task.date) + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      });
+    }
+    h += '</section>';
+
+    // 7. 溫習時間
+    let totalFocusMin = 0;
+    let todayFocusMin = 0;
+    state.focus.forEach(function (f) {
+      totalFocusMin += Number(f.min) || 0;
+      if (f.at && ymd(new Date(f.at)) === todayStr) todayFocusMin += Number(f.min) || 0;
+    });
+    h += '<section class="card prog-card">' +
+      '<h2 class="prog-title">溫習時間</h2>' +
+      '<div class="focus-summary">' +
+        '<div class="st-box"><div class="st-val">' + totalFocusMin + '</div><div class="st-lbl">總分鐘</div></div>' +
+        '<div class="st-box"><div class="st-val">' + state.focus.length + '</div><div class="st-lbl">番茄次數</div></div>' +
+        '<div class="st-box"><div class="st-val">' + todayFocusMin + '</div><div class="st-lbl">今日分鐘</div></div>' +
+      '</div></section>';
+
+    // 8. 溫習法寶典
+    h += '<section class="card prog-card" id="sec-tips">';
+    h += '<h2 class="prog-title">溫習法寶典</h2>';
+    (PLAN.tips || []).forEach(function (tip, idx) {
+      const open = openTipIdx === idx;
+      h += '<div class="acc-item' + (open ? ' open' : '') + '">' +
+        '<button class="acc-head" data-act="toggle-tip" data-idx="' + idx + '">' +
+          '<div class="acc-head-left"><span class="acc-seal">' + esc(tip.k) + '</span><span class="acc-title">' + esc(tip.t) + '</span></div>' +
+          '<svg class="ico ico-xs chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>' +
+        '</button>' +
+        '<div class="acc-panel"><div class="acc-inner"><div class="acc-body">' + esc(tip.b) + '</div></div></div>' +
+      '</div>';
+    });
+    h += '</section>';
+
+    // 9. 設定
+    h += '<section class="card prog-card">';
+    h += '<h2 class="prog-title">設定</h2>';
+
+    h += '<div class="set-row"><div><div class="set-lbl">每日目標</div><div class="set-sub">分數進度環上限（40–300）</div></div>' +
+      '<div class="stepper">' +
+        '<button data-act="goal-step" data-delta="-20" aria-label="減少目標">−</button>' +
+        '<span class="stepper-val">' + goal + '</span>' +
+        '<button data-act="goal-step" data-delta="20" aria-label="增加目標">＋</button>' +
+      '</div></div>';
+
+    h += '<div class="set-row"><div><div class="set-lbl">主題</div><div class="set-sub">深色模式適合夜晚溫習</div></div>' +
+      '<div class="seg-btns">' +
+        '<button class="' + (state.settings.theme === "auto" ? "active" : "") + '" data-act="set-theme" data-theme="auto">跟系統</button>' +
+        '<button class="' + (state.settings.theme === "light" ? "active" : "") + '" data-act="set-theme" data-theme="light">淺色</button>' +
+        '<button class="' + (state.settings.theme === "dark" ? "active" : "") + '" data-act="set-theme" data-theme="dark">深色</button>' +
+      '</div></div>';
+
+    h += '<div class="set-row"><div><div class="set-lbl">音效</div><div class="set-sub">打勾同番茄鐘提示音</div></div>' +
+      '<div class="seg-btns">' +
+        '<button class="' + (state.settings.sound ? "active" : "") + '" data-act="set-sound" data-on="1">開</button>' +
+        '<button class="' + (!state.settings.sound ? "active" : "") + '" data-act="set-sound" data-on="0">關</button>' +
+      '</div></div>';
+
+    h += '<div class="set-row"><div class="set-lbl">備份與資料</div>' +
+      '<div class="set-actions">' +
+        '<button class="btn-outline ink" data-act="export-json">匯出備份</button>' +
+        '<button class="btn-outline" data-act="open-import">匯入備份</button>' +
+        (!confirmReset
+          ? '<button class="btn-outline danger" data-act="ask-reset">重設</button>'
+          : '<button class="btn-outline danger" data-act="confirm-reset">確定重設？</button>' +
+            '<button class="btn-outline" data-act="cancel-reset">取消</button>') +
+      '</div></div>';
+
+    h += '</section>';
+    return h;
+  }
+
+  /* ── Main Render ── */
+  function render() {
+    const main = document.getElementById("main-view");
+    const fab = document.getElementById("fab-add");
+    const badge = document.getElementById("nav-rev-badge");
+    const tabBtns = document.querySelectorAll("#tabbar .tab-btn");
+
+    applyTheme();
+
+    const todayStr = getTodayYmd();
+    const dueCount = getDueReviews(todayStr).length;
+    if (badge) {
+      if (dueCount > 0) {
+        badge.textContent = String(dueCount);
+        badge.hidden = false;
+      } else {
+        badge.hidden = true;
+      }
+    }
+
+    tabBtns.forEach(function (btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-tab") === activeTab);
+    });
+
+    if (fab) {
+      fab.hidden = activeTab !== "plan";
+    }
+
+    if (activeTab === "today") {
+      main.innerHTML = renderTodayScreen();
+    } else if (activeTab === "plan") {
+      main.innerHTML = renderPlanScreen();
+    } else {
+      main.innerHTML = renderProgressScreen();
+    }
+
+    if (lastRenderedTab !== activeTab) {
+      main.classList.remove("view-enter");
+      void main.offsetWidth;
+      main.classList.add("view-enter");
+      lastRenderedTab = activeTab;
+    }
+
+    // Animate score numbers if on 今日
+    if (activeTab === "today") {
+      const dayScore = pointsOnDate(selectedDay);
+      const totScore = totalPoints();
+      const dEl = document.getElementById("score-day-num");
+      const tEl = document.getElementById("score-tot-num");
+      if (lastRenderedScore !== null && lastRenderedScore !== dayScore) {
+        tweenNumber(dEl, lastRenderedScore, dayScore, 500);
+      }
+      if (lastRenderedTotal !== null && lastRenderedTotal !== totScore) {
+        tweenNumber(tEl, lastRenderedTotal, totScore, 500);
+      }
+      lastRenderedScore = dayScore;
+      lastRenderedTotal = totScore;
+    }
+
+    // Clear one-shot animation flags after DOM painted
+    if (recSwapAnim) recSwapAnim = false;
+    if (lastAllClearDay) {
+      setTimeout(function () { lastAllClearDay = null; }, 500);
+    }
+  }
+
+  /* ── Bottom Sheet Helpers ── */
+  let sheetClosingTimer = null;
+  function openSheet(html) {
+    const bd = document.getElementById("sheet-backdrop");
+    const panel = document.getElementById("sheet-panel");
+    clearTimeout(sheetClosingTimer);
+    panel.innerHTML = html;
+    bd.classList.remove("closing");
+    bd.setAttribute("aria-hidden", "false");
+    requestAnimationFrame(function () {
+      bd.classList.add("open");
+    });
+  }
+
+  function closeSheet() {
+    const bd = document.getElementById("sheet-backdrop");
+    if (!bd.classList.contains("open")) return;
+    bd.classList.add("closing");
+    bd.classList.remove("open");
+    bd.setAttribute("aria-hidden", "true");
+    clearTimeout(sheetClosingTimer);
+    sheetClosingTimer = setTimeout(function () {
+      bd.classList.remove("closing");
+      document.getElementById("sheet-panel").innerHTML = "";
+    }, 230);
+  }
+
+  let customDraft = { date: selectedDay, sub: "chi", min: 30, title: "" };
+
+  function openCustomSheet(prefillDate) {
+    customDraft = {
+      date: prefillDate || selectedDay || getTodayYmd(),
+      sub: "chi",
+      min: 30,
+      title: ""
+    };
+    const subChips = Object.keys(SUBJECTS).map(function (k) {
+      const s = SUBJECTS[k];
+      return '<button type="button" class="sub-pick-chip' + (customDraft.sub === k ? ' active' : '') + '" ' +
+        'style="--sub-color:var(' + s.colorVar + ')" data-act="pick-custom-sub" data-sub="' + k + '">' + esc(s.name) + '</button>';
+    }).join("");
+
+    openSheet(
+      '<div class="drag-handle"></div>' +
+      '<div class="sheet-head"><h2 class="sheet-title">加自訂任務</h2>' +
+        '<button class="btn-text" data-act="close-sheet">關閉</button></div>' +
+      '<div class="field"><label for="ct-title">標題</label>' +
+        '<input id="ct-title" type="text" placeholder="例如：背 《岳陽樓記》 第 2 段" autocomplete="off"></div>' +
+      '<div class="field"><label for="ct-date">日期</label>' +
+        '<input id="ct-date" type="date" value="' + esc(customDraft.date) + '"></div>' +
+      '<div class="field"><label>科目</label><div class="chip-grid" id="ct-subs">' + subChips + '</div></div>' +
+      '<div class="field"><label for="ct-min">預計分鐘（5–180）</label>' +
+        '<div class="min-pts-row">' +
+          '<div class="stepper">' +
+            '<button type="button" data-act="ct-min-step" data-delta="-5" aria-label="減少分鐘">−</button>' +
+            '<span class="stepper-val" id="ct-min-val">' + customDraft.min + '</span>' +
+            '<button type="button" data-act="ct-min-step" data-delta="5" aria-label="增加分鐘">＋</button>' +
+          '</div>' +
+          '<div class="pts-preview" id="ct-pts-prev">+' + calcCustomPts(customDraft.min) + ' 分</div>' +
+        '</div></div>' +
+      '<button type="button" class="btn-primary full-btn" data-act="save-custom">儲存任務</button>'
+    );
+    setTimeout(function () {
+      const inp = document.getElementById("ct-title");
+      if (inp) inp.focus();
+    }, 260);
+  }
+
+  function syncCustomMinUI(val) {
+    const m = clamp(Math.round((Number(val) || 30) / 5) * 5, 5, 180);
+    customDraft.min = m;
+    const vEl = document.getElementById("ct-min-val");
+    const iEl = document.getElementById("ct-min");
+    const pEl = document.getElementById("ct-pts-prev");
+    if (vEl) vEl.textContent = String(m);
+    if (iEl && Number(iEl.value) !== m) iEl.value = String(m);
+    if (pEl) pEl.textContent = "+" + calcCustomPts(m) + " 分";
+  }
+
+  function saveCustomTask() {
+    const titleEl = document.getElementById("ct-title");
+    const dateEl = document.getElementById("ct-date");
+    const minEl = document.getElementById("ct-min");
+    const title = titleEl ? titleEl.value.trim() : "";
+    if (!title) {
+      showToast("請輸入任務標題");
+      if (titleEl) titleEl.focus();
+      return;
+    }
+    const date = (dateEl && dateEl.value) ? dateEl.value : selectedDay;
+    const min = clamp(Math.round((customDraft.min || 30) / 5) * 5, 5, 180);
+    const pts = calcCustomPts(min);
+
+    state.custom.push({
+      id: "c_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+      date: date,
+      slot: "custom",
+      sub: customDraft.sub,
+      title: title,
+      min: min,
+      pts: pts,
+      detail: ""
+    });
+    openStages[getStageForDate(date).id] = true;
+    openPlanDays[date] = true;
+    saveState();
+    closeSheet();
+    render();
+    showToast("已加入 +" + pts + " 分");
+  }
+
+  function exportBackup() {
+    const json = JSON.stringify(state, null, 2);
+    const d = new Date();
+    const fname = "衝刺備份-" + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + ".json";
+
+    if (window.AndroidBridge && typeof window.AndroidBridge.saveFile === "function") {
+      try {
+        const b64 = btoa(unescape(encodeURIComponent(json)));
+        window.AndroidBridge.saveFile(fname, "application/json", b64);
+        showToast("已匯出 " + fname);
+        return;
+      } catch (_) {}
+    }
+
+    try {
+      const blob = new Blob([json], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      showToast("已下載 " + fname);
+    } catch (_) {
+      openExportTextSheet(json, fname);
+    }
+  }
+
+  function openExportTextSheet(json, fname) {
+    openSheet(
+      '<div class="drag-handle"></div>' +
+      '<div class="sheet-head"><h2 class="sheet-title">備份 JSON</h2>' +
+        '<button class="btn-text" data-act="close-sheet">關閉</button></div>' +
+      '<p class="set-sub" style="margin:0 0 8px">' + esc(fname) + ' — 全選複製保存。</p>' +
+      '<div class="field"><textarea readonly id="export-box">' + esc(json) + '</textarea></div>' +
+      '<button type="button" class="btn-primary full-btn" data-act="copy-export">複製全部</button>'
+    );
+  }
+
+  function openImportSheet() {
+    openSheet(
+      '<div class="drag-handle"></div>' +
+      '<div class="sheet-head"><h2 class="sheet-title">匯入備份</h2>' +
+        '<button class="btn-text" data-act="close-sheet">關閉</button></div>' +
+      '<div class="warn-banner">匯入會覆蓋現有記錄，建議先匯出備份。</div>' +
+      '<div class="field"><label for="import-box">貼上 JSON 備份內容</label>' +
+        '<textarea id="import-box" placeholder="{&quot;v&quot;:1,&quot;done&quot;:{},...}"></textarea></div>' +
+      '<button type="button" class="btn-primary full-btn" data-act="confirm-import">確認匯入</button>'
+    );
+  }
+
+  function handleImport() {
+    const box = document.getElementById("import-box");
+    const txt = box ? box.value.trim() : "";
+    if (!txt) {
+      showToast("請貼上 JSON 內容");
+      return;
+    }
+    try {
+      const parsed = JSON.parse(txt);
+      const hasShape = parsed && typeof parsed === "object" && !Array.isArray(parsed) &&
+        (parsed.done || parsed.ledger || parsed.custom || parsed.v === 1);
+      if (!hasShape) {
+        showToast("備份格式唔正確");
+        return;
+      }
+      const clean = sanitizeState(parsed);
+      if (!clean) {
+        showToast("備份內容無效");
+        return;
+      }
+      replaceStateInPlace(clean);
+      closeSheet();
+      render();
+      showToast("已匯入備份");
+    } catch (_) {
+      showToast("JSON 解析失敗，請檢查內容");
+    }
+  }
+
+  /* ── Focus Timer Overlay (Timestamp-based) ── */
+  let focusInterval = null;
+  let wakeLock = null;
+  let focusFinishedInfo = null;
+  let focusAutoCloseTimer = null;
+  const FOCUS_R = 92;
+  const FOCUS_C = 2 * Math.PI * FOCUS_R;
+
+  function acquireWakeLock() {
+    try {
+      if (navigator.wakeLock && navigator.wakeLock.request) {
+        navigator.wakeLock.request("screen").then(function (lock) {
+          wakeLock = lock;
+        }).catch(function () {});
+      }
+    } catch (_) {}
+  }
+
+  function releaseWakeLock() {
+    try {
+      if (wakeLock && wakeLock.release) {
+        wakeLock.release().catch(function () {});
+        wakeLock = null;
+      }
+    } catch (_) {}
+  }
+
+  function fmtMMSS(ms) {
+    const totalSec = Math.max(0, Math.ceil(ms / 1000));
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    return pad2(m) + ":" + pad2(s);
+  }
+
+  function getFocusRemainingMs() {
+    const ft = state.focusTimer;
+    if (!ft) return 25 * 60000;
+    if (ft.running) {
+      return Math.max(0, ft.endAt - Date.now());
+    }
+    return Math.max(0, ft.remainingMs);
+  }
+
+  function renderFocusBoard() {
+    const board = document.getElementById("focus-board");
+    if (!board) return;
+
+    if (focusFinishedInfo) {
+      const fi = focusFinishedInfo;
+      const canTick = fi.taskId && !state.done[fi.taskId] && Boolean(findTaskById(fi.taskId));
+      board.innerHTML =
+        '<div class="focus-kicker">番茄鐘</div>' +
+        '<div class="focus-task-title">' + esc(fi.taskTitle || "自由專注") + '</div>' +
+        '<div class="focus-ring-wrap flash">' +
+          '<svg class="focus-ring-svg" viewBox="0 0 210 210">' +
+            '<circle class="focus-ring-track" cx="105" cy="105" r="' + FOCUS_R + '"/>' +
+            '<circle class="focus-ring-fill" cx="105" cy="105" r="' + FOCUS_R + '" stroke-dasharray="' + FOCUS_C.toFixed(2) + '" stroke-dashoffset="0"/>' +
+          '</svg>' +
+          '<div class="focus-digits"><span class="focus-done-stamp">專注完成</span><div class="focus-pts-hint">+' + fi.pts + ' 分</div></div>' +
+        '</div>' +
+        '<div class="focus-btns">' +
+          (canTick ? '<button class="focus-btn primary" data-act="focus-tick-task" data-id="' + esc(fi.taskId) + '">順手打勾</button>' : '') +
+          '<button class="focus-btn" data-act="focus-close">關閉</button>' +
+        '</div>';
+      return;
+    }
+
+    const ft = state.focusTimer;
+    if (!ft) return;
+    const remMs = getFocusRemainingMs();
+    const totalMs = ft.min * 60000;
+    const frac = clamp(remMs / Math.max(1, totalMs), 0, 1);
+    const offset = FOCUS_C * (1 - frac);
+    const rewardPts = Math.round(ft.min / 5);
+
+    board.innerHTML =
+      '<div class="focus-kicker">專注模式 · 黑板計時</div>' +
+      '<div class="focus-task-title">' + esc(ft.taskTitle || "自由專注") + '</div>' +
+      '<div class="focus-modes">' +
+        [25, 45, 60].map(function (m) {
+          return '<button class="focus-mode-chip' + (ft.min === m ? ' active' : '') + '" data-act="focus-mode" data-min="' + m + '">' + m + ' 分</button>';
+        }).join("") +
+      '</div>' +
+      '<div class="focus-ring-wrap">' +
+        '<svg class="focus-ring-svg" viewBox="0 0 210 210">' +
+          '<circle class="focus-ring-track" cx="105" cy="105" r="' + FOCUS_R + '"/>' +
+          '<circle class="focus-ring-fill" id="focus-ring-fill" cx="105" cy="105" r="' + FOCUS_R + '" stroke-dasharray="' + FOCUS_C.toFixed(2) + '" stroke-dashoffset="' + offset.toFixed(2) + '"/>' +
+        '</svg>' +
+        '<div class="focus-digits">' +
+          '<div class="focus-time" id="focus-time">' + fmtMMSS(remMs) + '</div>' +
+          '<div class="focus-pts-hint">完成 +' + rewardPts + ' 分</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="focus-btns">' +
+        '<button class="focus-btn primary" data-act="focus-toggle">' + (ft.running ? "暫停" : "繼續") + '</button>' +
+        '<button class="focus-btn" data-act="focus-finish">完成</button>' +
+        '<button class="focus-btn" data-act="focus-abort">放棄</button>' +
+      '</div>';
+  }
+
+  function tickFocusUI() {
+    const ft = state.focusTimer;
+    if (!ft) return;
+    const remMs = getFocusRemainingMs();
+    if (ft.running && remMs <= 0) {
+      completeFocusSession();
+      return;
+    }
+    const tEl = document.getElementById("focus-time");
+    const rEl = document.getElementById("focus-ring-fill");
+    if (tEl) tEl.textContent = fmtMMSS(remMs);
+    if (rEl) {
+      const frac = clamp(remMs / Math.max(1, ft.min * 60000), 0, 1);
+      rEl.setAttribute("stroke-dashoffset", (FOCUS_C * (1 - frac)).toFixed(2));
+    }
+  }
+
+  function startFocusLoop() {
+    clearInterval(focusInterval);
+    focusInterval = setInterval(tickFocusUI, 250);
+  }
+
+  function stopFocusLoop() {
+    clearInterval(focusInterval);
+    focusInterval = null;
+  }
+
+  function openFocusOverlay(task) {
+    clearTimeout(focusAutoCloseTimer);
+    focusFinishedInfo = null;
+    if (state.focusTimer && (!task || state.focusTimer.taskId === task.id)) {
+      // Restore existing persisted timer
+      if (state.focusTimer.running && getFocusRemainingMs() <= 0) {
+        document.getElementById("focus-overlay").classList.add("open");
+        document.getElementById("focus-overlay").setAttribute("aria-hidden", "false");
+        completeFocusSession();
+        return;
+      }
+    } else {
+      const min = 25;
+      state.focusTimer = {
+        running: true,
+        endAt: Date.now() + min * 60000,
+        remainingMs: min * 60000,
+        min: min,
+        taskId: task ? task.id : "",
+        taskTitle: task ? task.title : ""
+      };
+      saveState();
+    }
+
+    const ov = document.getElementById("focus-overlay");
+    ov.classList.add("open");
+    ov.setAttribute("aria-hidden", "false");
+    renderFocusBoard();
+    if (state.focusTimer.running) acquireWakeLock();
+    startFocusLoop();
+  }
+
+  function closeFocusOverlay() {
+    clearTimeout(focusAutoCloseTimer);
+    stopFocusLoop();
+    releaseWakeLock();
+    focusFinishedInfo = null;
+    const ov = document.getElementById("focus-overlay");
+    ov.classList.remove("open");
+    ov.setAttribute("aria-hidden", "true");
+    render();
+  }
+
+  function completeFocusSession() {
+    const ft = state.focusTimer;
+    if (!ft) return;
+    stopFocusLoop();
+    releaseWakeLock();
+    const pts = Math.round(ft.min / 5);
+    const taskId = ft.taskId || "";
+    const taskTitle = ft.taskTitle || "";
+
+    state.focus.push({
+      at: new Date().toISOString(),
+      min: ft.min,
+      taskId: taskId
+    });
+    appendLedger(pts, "focus", taskId, "專注 " + ft.min + " 分鐘");
+    state.focusTimer = null;
+    saveState();
+
+    playChime();
+    buzz([15, 60, 15]);
+    focusFinishedInfo = { pts: pts, taskId: taskId, taskTitle: taskTitle };
+    renderFocusBoard();
+    showToast("專注完成 +" + pts + " 分");
+
+    const canTick = taskId && !state.done[taskId] && Boolean(findTaskById(taskId));
+    clearTimeout(focusAutoCloseTimer);
+    focusAutoCloseTimer = setTimeout(function () {
+      closeFocusOverlay();
+    }, canTick ? 2800 : 1600);
+  }
+
+  /* ── Global Event Delegation ── */
+  document.addEventListener("click", function (e) {
+    // Backdrop click closes sheet
+    if (e.target.id === "sheet-backdrop") {
+      closeSheet();
+      return;
+    }
+
+    const btn = e.target.closest("[data-act]");
+    if (!btn) return;
+    const act = btn.getAttribute("data-act");
+
+    switch (act) {
+      case "tab": {
+        const t = btn.getAttribute("data-tab");
+        if (t && t !== activeTab) {
+          activeTab = t;
+          window.scrollTo({ top: 0, behavior: "auto" });
+          render();
+        }
+        break;
+      }
+      case "toggle-theme": {
+        const eff = effectiveTheme();
+        state.settings.theme = eff === "dark" ? "light" : "dark";
+        saveState();
+        render();
+        break;
+      }
+      case "pick-day": {
+        const ds = btn.getAttribute("data-date");
+        if (ds) {
+          selectedDay = ds;
+          recIndex = 0;
+          render();
+        }
+        break;
+      }
+      case "go-today": {
+        selectedDay = defaultSelectedDay(getTodayYmd());
+        activeTab = "today";
+        recIndex = 0;
+        render();
+        break;
+      }
+      case "go-tomorrow": {
+        const next = addDays(getTodayYmd(), 1);
+        selectedDay = DAY_MAP[next] ? next : LAST_DAY;
+        activeTab = "today";
+        recIndex = 0;
+        render();
+        break;
+      }
+      case "go-progress": {
+        activeTab = "progress";
+        window.scrollTo({ top: 0, behavior: "auto" });
+        render();
+        break;
+      }
+      case "jump-day": {
+        const ds = btn.getAttribute("data-date");
+        if (ds) {
+          selectedDay = ds;
+          activeTab = "today";
+          recIndex = 0;
+          window.scrollTo({ top: 0, behavior: "auto" });
+          render();
+        }
+        break;
+      }
+      case "jump-past-todo": {
+        activeTab = "plan";
+        planFilter = "todo";
+        PLAN.stages.forEach(function (st) { openStages[st.id] = true; });
+        window.scrollTo({ top: 0, behavior: "auto" });
+        render();
+        break;
+      }
+      case "jump-reviews": {
+        activeTab = "progress";
+        render();
+        setTimeout(function () {
+          const el = document.getElementById("sec-reviews");
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 80);
+        break;
+      }
+      case "jump-tips": {
+        activeTab = "progress";
+        openTipIdx = 0;
+        render();
+        setTimeout(function () {
+          const el = document.getElementById("sec-tips");
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 80);
+        break;
+      }
+      case "next-rec": {
+        if (window.__currentRecCount > 1) {
+          recIndex = (recIndex + 1) % window.__currentRecCount;
+          recSwapAnim = true;
+          render();
+        }
+        break;
+      }
+      case "rec-start-task": {
+        const r = window.__currentRec;
+        if (r && r.task) openFocusOverlay(r.task);
+        break;
+      }
+      case "rec-tick-task": {
+        const r = window.__currentRec;
+        if (r && r.task) {
+          const tb = document.querySelector('[data-act="toggle-task"][data-id="' + r.task.id + '"]');
+          if (tb) tb.click(); else toggleTask(r.task.id, null);
+        }
+        break;
+      }
+      case "jump-exam": {
+        const exEl = document.querySelector(".exam-strip");
+        if (exEl) exEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        break;
+      }
+      case "noop": {
+        break;
+      }
+      case "rec-review-done": {
+        const r = window.__currentRec;
+        if (r && r.review) completeReview(r.review.id, btn);
+        break;
+      }
+      case "toggle-task": {
+        toggleTask(btn.getAttribute("data-id"), btn);
+        break;
+      }
+      case "rate": {
+        setTaskRating(btn.getAttribute("data-id"), Number(btn.getAttribute("data-rating")));
+        break;
+      }
+      case "toggle-note": {
+        const id = btn.getAttribute("data-id");
+        openNotes[id] = !openNotes[id];
+        render();
+        if (openNotes[id]) {
+          const ta = document.querySelector('textarea[data-note-id="' + id + '"]');
+          if (ta) ta.focus();
+        }
+        break;
+      }
+      case "ask-del": {
+        const id = btn.getAttribute("data-id");
+        confirmDeleteId = confirmDeleteId === id ? null : id;
+        render();
+        break;
+      }
+      case "cancel-del": {
+        confirmDeleteId = null;
+        render();
+        break;
+      }
+      case "confirm-del": {
+        deleteCustomTask(btn.getAttribute("data-id"));
+        break;
+      }
+      case "plan-filter": {
+        planFilter = btn.getAttribute("data-filter") || "all";
+        render();
+        break;
+      }
+      case "toggle-stage": {
+        const sid = Number(btn.getAttribute("data-stage"));
+        openStages[sid] = !openStages[sid];
+        render();
+        break;
+      }
+      case "toggle-plan-day": {
+        const ds = btn.getAttribute("data-date");
+        const isCurrentlyOpen = Boolean(openPlanDays[ds]) || (planFilter !== "all" && openPlanDays[ds] !== false);
+        openPlanDays[ds] = !isCurrentlyOpen;
+        render();
+        break;
+      }
+      case "open-custom": {
+        openCustomSheet(btn.getAttribute("data-date"));
+        break;
+      }
+      case "close-sheet": {
+        closeSheet();
+        break;
+      }
+      case "pick-custom-sub": {
+        customDraft.sub = btn.getAttribute("data-sub") || "other";
+        document.querySelectorAll("#ct-subs .sub-pick-chip").forEach(function (c) {
+          c.classList.toggle("active", c.getAttribute("data-sub") === customDraft.sub);
+        });
+        break;
+      }
+      case "ct-min-step": {
+        const delta = Number(btn.getAttribute("data-delta")) || 0;
+        syncCustomMinUI(customDraft.min + delta);
+        break;
+      }
+      case "save-custom": {
+        saveCustomTask();
+        break;
+      }
+      case "done-rev": {
+        completeReview(btn.getAttribute("data-id"), btn);
+        break;
+      }
+      case "skip-rev": {
+        skipReview(btn.getAttribute("data-id"));
+        break;
+      }
+      case "toggle-tip": {
+        const idx = Number(btn.getAttribute("data-idx"));
+        openTipIdx = openTipIdx === idx ? -1 : idx;
+        render();
+        break;
+      }
+      case "goal-step": {
+        const delta = Number(btn.getAttribute("data-delta")) || 0;
+        state.settings.goal = clamp(state.settings.goal + delta, 40, 300);
+        saveState();
+        render();
+        break;
+      }
+      case "set-theme": {
+        const th = btn.getAttribute("data-theme");
+        if (th === "auto" || th === "light" || th === "dark") {
+          state.settings.theme = th;
+          saveState();
+          render();
+        }
+        break;
+      }
+      case "set-sound": {
+        state.settings.sound = btn.getAttribute("data-on") === "1";
+        saveState();
+        render();
+        if (state.settings.sound) playTick();
+        break;
+      }
+      case "export-json": {
+        exportBackup();
+        break;
+      }
+      case "copy-export": {
+        const box = document.getElementById("export-box");
+        if (box) {
+          box.select();
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(box.value);
+            } else {
+              document.execCommand("copy");
+            }
+            showToast("已複製 JSON");
+          } catch (_) {
+            showToast("請長按全選複製");
+          }
+        }
+        break;
+      }
+      case "open-import": {
+        openImportSheet();
+        break;
+      }
+      case "confirm-import": {
+        handleImport();
+        break;
+      }
+      case "ask-reset": {
+        confirmReset = true;
+        render();
+        break;
+      }
+      case "cancel-reset": {
+        confirmReset = false;
+        render();
+        break;
+      }
+      case "confirm-reset": {
+        confirmReset = false;
+        resetApp();
+        showToast("已重設所有記錄");
+        break;
+      }
+      case "open-focus-free": {
+        openFocusOverlay(null);
+        break;
+      }
+      case "focus-mode": {
+        const m = Number(btn.getAttribute("data-min")) || 25;
+        if (state.focusTimer) {
+          state.focusTimer.min = m;
+          state.focusTimer.remainingMs = m * 60000;
+          if (state.focusTimer.running) {
+            state.focusTimer.endAt = Date.now() + m * 60000;
+          }
+          saveState();
+          renderFocusBoard();
+        }
+        break;
+      }
+      case "focus-toggle": {
+        const ft = state.focusTimer;
+        if (!ft) break;
+        if (ft.running) {
+          ft.remainingMs = getFocusRemainingMs();
+          ft.running = false;
+          releaseWakeLock();
+        } else {
+          ft.endAt = Date.now() + Math.max(1000, ft.remainingMs);
+          ft.running = true;
+          acquireWakeLock();
+        }
+        saveState();
+        renderFocusBoard();
+        break;
+      }
+      case "focus-finish": {
+        completeFocusSession();
+        break;
+      }
+      case "focus-abort": {
+        state.focusTimer = null;
+        saveState();
+        closeFocusOverlay();
+        break;
+      }
+      case "focus-close": {
+        closeFocusOverlay();
+        break;
+      }
+      case "focus-tick-task": {
+        const tid = btn.getAttribute("data-id");
+        clearTimeout(focusAutoCloseTimer);
+        closeFocusOverlay();
+        if (tid && !state.done[tid]) {
+          toggleTask(tid, null);
+        }
+        break;
+      }
+    }
+  });
+
+  // Note textarea input persistence
+  document.addEventListener("input", function (e) {
+    const t = e.target;
+    if (t.matches && t.matches("textarea[data-note-id]")) {
+      const id = t.getAttribute("data-note-id");
+      if (state.done[id]) {
+        state.done[id].note = t.value;
+        saveState();
+      }
+    } else if (t.id === "ct-min") {
+      const v = Number(t.value);
+      if (isFinite(v) && v >= 5) {
+        const m = clamp(Math.round(v / 5) * 5, 5, 180);
+        customDraft.min = m;
+        const vEl = document.getElementById("ct-min-val");
+        const pEl = document.getElementById("ct-pts-prev");
+        if (vEl) vEl.textContent = String(m);
+        if (pEl) pEl.textContent = "+" + calcCustomPts(m) + " 分";
+      }
+    }
+  });
+
+  // Long-press on custom task card opens inline delete confirm
+  let lpTimer = null;
+  document.addEventListener("touchstart", function (e) {
+    const card = e.target.closest(".task-card.is-custom");
+    if (!card || e.target.closest("button, textarea, input")) return;
+    const id = card.getAttribute("data-task-id");
+    lpTimer = setTimeout(function () {
+      confirmDeleteId = id;
+      buzz(12);
+      render();
+    }, 520);
+  }, { passive: true });
+  document.addEventListener("touchend", function () { clearTimeout(lpTimer); }, { passive: true });
+  document.addEventListener("touchmove", function () { clearTimeout(lpTimer); }, { passive: true });
+
+  /* ── Reset & Test Hook ── */
+  function resetApp() {
+    replaceStateInPlace(createEmptyState());
+    currentToday = getTodayYmd();
+    selectedDay = defaultSelectedDay(currentToday);
+    openNotes = {};
+    confirmDeleteId = null;
+    recIndex = 0;
+    lastRenderedScore = null;
+    lastRenderedTotal = null;
+    lastJustDoneId = null;
+    lastAllClearDay = null;
+    render();
+  }
+
+  window.__app = {
+    state: state,
+    PLAN: PLAN,
+    render: render,
+    reset: resetApp
+  };
+
+  /* ── Boot ── */
+  applyTheme();
+  render();
+
+  // Resume a running focus session after the app was closed / reloaded
+  if (state.focusTimer && state.focusTimer.running) {
+    setTimeout(function () { openFocusOverlay(null); }, 400);
+  }
+
+  if (corruptLoaded) {
+    showToast("舊記錄損壞，已安全重置", 2600);
+  }
+
+  // Live countdown ticker (1s) — does not re-render whole page
+  setInterval(updateCountdownDigits, 1000);
+
+  // Day rollover check (30s)
+  setInterval(function () {
+    const nowDay = getTodayYmd();
+    if (nowDay !== currentToday) {
+      const wasOnToday = selectedDay === currentToday;
+      currentToday = nowDay;
+      if (wasOnToday) selectedDay = defaultSelectedDay(nowDay);
+      render();
+    }
+  }, 30000);
+
+  // Register Service Worker if supported over http(s)
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    });
+  }
+})();
+</script>
+</body>
+</html>

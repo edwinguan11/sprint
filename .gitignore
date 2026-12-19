@@ -1,0 +1,4 @@
+android/build/
+android/assets/
+android/res/drawable/*.png
+__pycache__/

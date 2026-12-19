@@ -1,7 +1,7 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
-  "apk": "https://edwinguan11.github.io/sprint/sprint-1.0.1.apk",
+  "versionCode": 4,
+  "versionName": "1.1.1",
+  "apk": "https://edwinguan11.github.io/sprint/sprint-1.1.1.apk",
   "web": "https://edwinguan11.github.io/sprint/",
-  "notes": "1.0.1：中五第一學期考試溫習手帳（12/18–1/20 全程 34 日 79 項任務）、積分與等級、連續打卡、間隔複習、番茄鐘、自訂任務、離線可用。"
+  "notes": "1.1.1：新增「專注守衛」— 打開 Instagram（可選 Threads / YouTube / TikTok / 小紅書）即跳返嚟攔截畫面；番茄鐘全屏黑板大計時；自訂任務可設「每天／每星期」重複到指定日期。"
 }

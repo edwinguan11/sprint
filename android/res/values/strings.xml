@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">衝刺</string>
+    <string name="guard_desc">專注守衛：偵測你打開已被攔截嘅 App（例如 Instagram），即刻帶你返 「衝刺」 溫習。只會讀取 App 套件名，唔會讀取畫面內容。</string>
 </resources>

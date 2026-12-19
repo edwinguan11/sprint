@@ -12,6 +12,10 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>衝刺 — 溫習手帳</title>
 <style>
+[hidden] {
+  display: none !important;
+}
+
 :root {
   --paper: #f4eee1;
   --paper-2: #fbf7ec;
@@ -2424,6 +2428,91 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   font-weight: 600;
 }
 
+.wd-row {
+  margin-top: 8px;
+}
+
+.wd-chip {
+  min-width: 38px;
+  padding: 5px 0;
+  text-align: center;
+}
+
+.until-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.until-row input {
+  flex: 1;
+  min-height: 38px;
+}
+
+.ct-summary {
+  font-size: 12px;
+  color: var(--ink-2);
+  background: var(--paper);
+  border: 1px dashed var(--rule);
+  border-radius: 3px;
+  padding: 8px 10px;
+  margin: 4px 0 12px;
+  line-height: 1.5;
+}
+
+.guard-box {
+  border: 1px dashed var(--rule);
+  border-radius: 3px;
+  padding: 4px 10px 10px;
+  margin: 8px 0 10px;
+  background: var(--paper);
+}
+
+.guard-box .set-row {
+  border-bottom: none;
+  padding: 10px 0 4px;
+}
+
+.guard-apps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 0 8px;
+}
+
+.guard-chip {
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.guard-chip.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fbf7ec;
+  font-weight: 600;
+}
+
+.guard-ok {
+  font-size: 11.5px;
+  color: var(--green);
+  padding: 2px 0 4px;
+}
+
+.repeat-tag {
+  border-style: solid;
+  border-color: var(--green);
+  color: var(--green);
+  opacity: .95;
+}
+
 .min-pts-row {
   display: flex;
   align-items: center;
@@ -2456,16 +2545,14 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   font-size: 14px;
 }
 
-/* ── Focus Overlay (Chalkboard) ── */
+/* ── Focus Overlay (full-screen chalkboard) ── */
 .focus-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(14,18,19,.82);
+  background: var(--board-bg);
   z-index: 800;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
+  padding: 0;
   opacity: 0;
   pointer-events: none;
   transition: opacity 220ms ease;
@@ -2478,42 +2565,45 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 
 .focus-board {
   width: 100%;
-  max-width: 400px;
-  background: linear-gradient(180deg, var(--board-bg) 0%, var(--board-bg-2) 100%);
+  height: 100%;
+  background: radial-gradient(120% 75% at 50% 28%, var(--board-bg) 0%, var(--board-bg-2) 100%);
   color: var(--board-ink);
-  border: 1px solid var(--board-rule);
-  border-radius: 6px;
-  padding: 20px 18px 18px;
+  padding: calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));
   text-align: center;
-  box-shadow: 0 20px 50px -15px rgba(0,0,0,.65);
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  overflow-y: auto;
 }
 
 .focus-kicker {
-  font-size: 11px;
-  letter-spacing: .16em;
+  font-size: 11.5px;
+  letter-spacing: .18em;
   color: var(--board-ink-dim);
-  margin-bottom: 6px;
+  margin-bottom: 2px;
 }
 
 .focus-task-title {
   font-family: var(--font-serif);
-  font-size: 16px;
+  font-size: clamp(15px, 2.8vmin, 20px);
   font-weight: 700;
   line-height: 1.35;
-  margin: 0 0 12px;
-  min-height: 24px;
+  margin: 0 0 6px;
+  max-width: 96vw;
+  min-height: 22px;
 }
 
 .focus-modes {
   display: inline-flex;
   gap: 6px;
-  margin-bottom: 14px;
+  margin-bottom: 4px;
 }
 
 .focus-mode-chip {
-  min-width: 56px;
-  min-height: 36px;
+  min-width: 58px;
+  min-height: 38px;
   padding: 4px 10px;
   border: 1px solid var(--board-rule);
   border-radius: 3px;
@@ -2532,27 +2622,28 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 
 .focus-ring-wrap {
   position: relative;
-  width: 210px;
-  height: 210px;
-  margin: 0 auto 14px;
+  width: min(72vmin, 380px);
+  height: min(72vmin, 380px);
+  margin: auto 0;
+  flex: 0 1 auto;
 }
 
 .focus-ring-svg {
-  width: 210px;
-  height: 210px;
+  width: 100%;
+  height: 100%;
   transform: rotate(-90deg);
 }
 
 .focus-ring-track {
   fill: none;
-  stroke: rgba(244,238,225,.16);
-  stroke-width: 7;
+  stroke: rgba(244,238,225,.14);
+  stroke-width: 5;
 }
 
 .focus-ring-fill {
   fill: none;
   stroke: #f4eee1;
-  stroke-width: 7;
+  stroke-width: 5;
   stroke-linecap: round;
   transition: stroke-dashoffset 180ms linear;
 }
@@ -2573,16 +2664,17 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .focus-time {
   font-family: var(--font-serif);
   font-variant-numeric: tabular-nums;
-  font-size: 46px;
+  font-size: clamp(54px, 17vmin, 100px);
   font-weight: 700;
   line-height: 1;
-  letter-spacing: .03em;
+  letter-spacing: .01em;
 }
 
 .focus-pts-hint {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--board-ink-dim);
-  margin-top: 6px;
+  margin-top: 8px;
+  letter-spacing: .06em;
 }
 
 .focus-done-stamp {
@@ -2591,35 +2683,162 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   border-radius: 3px;
   padding: 5px 12px;
   font-family: var(--font-serif);
-  font-size: 20px;
+  font-size: clamp(20px, 5.6vmin, 30px);
   font-weight: 700;
   letter-spacing: .12em;
   transform: rotate(-6deg);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   animation: stampSlam 340ms cubic-bezier(.34,1.56,.64,1) both;
 }
 
 .focus-btns {
   display: flex;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
+  margin-top: 4px;
 }
 
 .focus-btn {
-  min-height: 42px;
-  padding: 8px 16px;
+  min-height: 48px;
+  min-width: 88px;
+  padding: 10px 20px;
   border-radius: 3px;
   border: 1px solid var(--board-rule);
   color: var(--board-ink);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
+  background: transparent;
 }
 
 .focus-btn.primary {
   background: var(--board-ink);
   color: #17493f;
   border-color: var(--board-ink);
+}
+
+/* ── Guard Overlay (native IG blocker) ── */
+.guard-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 960;
+  background: #14171a;
+  color: #f4eee1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 22px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.guard-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.guard-board {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.guard-kicker {
+  font-size: 11.5px;
+  letter-spacing: .24em;
+  color: rgba(244,238,225,.5);
+}
+
+.guard-stamp {
+  display: inline-block;
+  border: 3px double #d6513b;
+  color: #d6513b;
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  padding: 4px 14px 4px 18px;
+  transform: rotate(-6deg);
+  margin: 16px 0 12px;
+  animation: stampSlam 420ms cubic-bezier(.34,1.56,.64,1) both;
+}
+
+.guard-title {
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 7.6vw, 34px);
+  margin: 6px 0 10px;
+  letter-spacing: .02em;
+}
+
+.guard-reason {
+  font-size: 14px;
+  line-height: 1.75;
+  color: rgba(244,238,225,.78);
+  margin: 0 0 20px;
+}
+
+.guard-stats {
+  display: flex;
+  border-top: 1px solid rgba(244,238,225,.16);
+  border-bottom: 1px solid rgba(244,238,225,.16);
+  margin-bottom: 22px;
+}
+
+.guard-stats > div {
+  flex: 1;
+  padding: 12px 4px;
+}
+
+.guard-stats > div + div {
+  border-left: 1px solid rgba(244,238,225,.16);
+}
+
+.guard-stats b {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+}
+
+.guard-stats span {
+  font-size: 11px;
+  color: rgba(244,238,225,.5);
+  letter-spacing: .08em;
+}
+
+.guard-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guard-btn {
+  min-height: 52px;
+  border: 1px solid rgba(244,238,225,.34);
+  border-radius: 3px;
+  color: #f4eee1;
+  font-size: 15px;
+  font-weight: 600;
+  background: transparent;
+  letter-spacing: .04em;
+}
+
+.guard-btn.primary {
+  background: #f4eee1;
+  color: #14171a;
+  border-color: #f4eee1;
+}
+
+.guard-btn:disabled {
+  opacity: .38;
+}
+
+.guard-foot {
+  margin-top: 18px;
+  font-size: 11px;
+  color: rgba(244,238,225,.38);
+  line-height: 1.6;
 }
 
 /* ── Toast ── */
@@ -2793,6 +3012,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   <div class="focus-board" id="focus-board"></div>
 </div>
 
+<div class="guard-overlay" id="guard-overlay" aria-hidden="true">
+  <div class="guard-board" id="guard-board"></div>
+</div>
+
 <div class="levelup-overlay" id="levelup-overlay" aria-hidden="true">
   <div class="levelup-seal">
     <div class="levelup-kicker">升級</div>
@@ -2961,15 +3184,34 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         if (!c || typeof c !== "object" || !c.id || !c.title || !c.date) return;
         const m = clamp(Math.round((Number(c.min) || 30) / 5) * 5, 5, 180);
         const sub = SUBJECTS[c.sub] ? c.sub : "other";
+        const rep = (c.repeat === "daily" || c.repeat === "weekly") ? c.repeat : "none";
+        let wds = [];
+        if (rep === "weekly" && Array.isArray(c.weekdays)) {
+          c.weekdays.forEach(function (w) {
+            const n = Number(w);
+            if (n >= 0 && n <= 6 && wds.indexOf(n) === -1) wds.push(n);
+          });
+        }
+        let until = (typeof c.until === "string" && /^\d{4}-\d{2}-\d{2}$/.test(c.until)) ? c.until : "";
+        if (rep !== "none") {
+          if (!until) until = LAST_DAY;
+          if (until < c.date) until = c.date;
+          if (until > LAST_DAY) until = LAST_DAY;
+        } else {
+          until = "";
+        }
         s.custom.push({
           id: String(c.id),
           date: String(c.date),
-          slot: typeof c.slot === "string" && c.slot ? c.slot : "after",
+          slot: typeof c.slot === "string" && c.slot ? c.slot : "custom",
           sub: sub,
           title: String(c.title).trim(),
           min: m,
           pts: typeof c.pts === "number" && isFinite(c.pts) ? c.pts : calcCustomPts(m),
-          detail: typeof c.detail === "string" ? c.detail : ""
+          detail: typeof c.detail === "string" ? c.detail : "",
+          repeat: rep,
+          weekdays: wds,
+          until: until
         });
       });
     }
@@ -3142,11 +3384,52 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       });
     }
     state.custom.forEach(function (c) {
-      if (c.date === dateStr) {
-        list.push(Object.assign({}, c, { isCustom: true }));
+      if (customOccursOn(c, dateStr)) {
+        list.push(Object.assign({}, c, {
+          id: customInstanceId(c, dateStr),
+          date: dateStr,
+          isCustom: true,
+          isRepeat: (c.repeat || "none") !== "none",
+          baseId: c.id
+        }));
       }
     });
     return list;
+  }
+
+  function customInstanceId(c, dateStr) {
+    return c.id + "@" + dateStr;
+  }
+
+  /* A custom task may repeat every day / on chosen weekdays between its start date and `until`
+     (repeats are clipped to the plan window so every occurrence sits on a day the app renders). */
+  function customOccursOn(c, dateStr) {
+    const rep = c.repeat || "none";
+    if (rep === "none") return c.date === dateStr;
+    if (dateStr < FIRST_DAY || dateStr > LAST_DAY) return false;
+    if (dateStr < c.date) return false;
+    const until = c.until || LAST_DAY;
+    if (dateStr > until) return false;
+    if (rep === "daily") return true;
+    if (rep === "weekly") {
+      const wd = parseYmd(dateStr).getDay();
+      return Array.isArray(c.weekdays) && c.weekdays.indexOf(wd) !== -1;
+    }
+    return false;
+  }
+
+  function countCustomOccurrences(c) {
+    if ((c.repeat || "none") === "none") return 1;
+    let n = 0;
+    let d = c.date < FIRST_DAY ? FIRST_DAY : c.date;
+    const until = c.until || LAST_DAY;
+    let guard = 0;
+    while (d <= until && d <= LAST_DAY && guard < 400) {
+      if (customOccursOn(c, d)) n++;
+      d = addDays(d, 1);
+      guard++;
+    }
+    return n;
   }
 
   function findTaskById(taskId) {
@@ -3158,9 +3441,27 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         }
       }
     }
-    for (let k = 0; k < state.custom.length; k++) {
-      if (state.custom[k].id === taskId) {
-        return Object.assign({}, state.custom[k], { isCustom: true });
+    const at = String(taskId).indexOf("@");
+    if (at !== -1) {
+      const baseId = taskId.slice(0, at);
+      const dStr = taskId.slice(at + 1);
+      for (let k = 0; k < state.custom.length; k++) {
+        const c = state.custom[k];
+        if (c.id === baseId && customOccursOn(c, dStr)) {
+          return Object.assign({}, c, {
+            id: taskId,
+            date: dStr,
+            isCustom: true,
+            isRepeat: (c.repeat || "none") !== "none",
+            baseId: c.id
+          });
+        }
+      }
+      return null;
+    }
+    for (let m = 0; m < state.custom.length; m++) {
+      if (state.custom[m].id === taskId && (state.custom[m].repeat || "none") === "none") {
+        return Object.assign({}, state.custom[m], { isCustom: true, isRepeat: false, baseId: state.custom[m].id });
       }
     }
     return null;
@@ -3313,8 +3614,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         });
       }
     });
+    // Recurring custom tasks are daily habits, not debts: only one-off custom tasks show up here.
     state.custom.forEach(function (c) {
-      if (c.date < todayStr && !state.done[c.id]) {
+      if ((c.repeat || "none") === "none" && c.date < todayStr && !state.done[c.id]) {
         list.push({ date: c.date, task: c });
       }
     });
@@ -3658,13 +3960,19 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   }
 
   function deleteCustomTask(taskId) {
-    state.custom = state.custom.filter(function (c) { return c.id !== taskId; });
-    delete state.done[taskId];
+    const baseId = String(taskId).split("@")[0];
+    const before = state.custom.length;
+    state.custom = state.custom.filter(function (c) { return c.id !== baseId; });
+    if (state.custom.length === before) return;
+    Object.keys(state.done).forEach(function (k) {
+      if (k === baseId || k.indexOf(baseId + "@") === 0) delete state.done[k];
+    });
     state.ledger = state.ledger.filter(function (r) {
-      return !(r.kind === "task" && r.ref === taskId);
+      if (r.kind !== "task") return true;
+      return !(r.ref === baseId || String(r.ref).indexOf(baseId + "@") === 0);
     });
     state.reviews = state.reviews.filter(function (rv) {
-      return rv.taskId !== taskId;
+      return !(rv.taskId === baseId || String(rv.taskId).indexOf(baseId + "@") === 0);
     });
     confirmDeleteId = null;
     saveState();
@@ -4067,6 +4375,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     html += '<div class="task-meta">';
     html += '<span class="sub-tag">' + esc(sub.name) + '</span>';
     if (task.isCustom) html += '<span class="custom-tag">自訂</span>';
+    if (task.isRepeat) html += '<span class="custom-tag repeat-tag">' + (task.repeat === "weekly" ? "每星期" : "每天") + '</span>';
     if (isPastUndone && opts.showLate) html += '<span class="late-tag">補做</span>';
     html += '<span>' + esc(minLabel) + '</span>';
     html += '<span class="pts-val">+' + esc(task.pts) + ' 分</span>';
@@ -4079,7 +4388,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 
     if (task.isCustom && confirmDeleteId === task.id) {
       html += '<div class="inline-confirm">' +
-        '<span>確定刪除呢件自訂任務？</span>' +
+        '<span>' + (task.isRepeat ? '確定刪除此重複任務？（所有日子都會刪）' : '確定刪除呢件自訂任務？') + '</span>' +
         '<div class="inline-confirm-btns">' +
           '<button class="btn-outline danger" data-act="confirm-del" data-id="' + esc(task.id) + '">刪除</button>' +
           '<button class="btn-outline" data-act="cancel-del">取消</button>' +
@@ -4453,8 +4762,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       totalAll += ts.length;
       ts.forEach(function (t) { if (state.done[t.id]) doneAll++; });
     });
-    // Include custom tasks outside plan range
-    const extraCustom = state.custom.filter(function (c) { return !DAY_MAP[c.date]; });
+    // Include custom tasks outside plan range (one-off only; repeats live inside the plan window)
+    const extraCustom = state.custom.filter(function (c) { return (c.repeat || "none") === "none" && !DAY_MAP[c.date]; });
     extraCustom.forEach(function (c) {
       totalAll++;
       if (state.done[c.id]) doneAll++;
@@ -4701,7 +5010,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     // 4. 各科完成度
     const subStats = {};
     PLAN.days.forEach(function (d) {
-      d.tasks.forEach(function (t) {
+      getTasksForDate(d.date).forEach(function (t) {
         if (!subStats[t.sub]) subStats[t.sub] = { sub: t.sub, total: 0, done: 0, weak: 0 };
         subStats[t.sub].total++;
         const info = state.done[t.id];
@@ -4837,6 +5146,36 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         '<button class="' + (!state.settings.sound ? "active" : "") + '" data-act="set-sound" data-on="0">關</button>' +
       '</div></div>';
 
+    // 專注守衛
+    const gs = readGuardState();
+    if (gs) {
+      const blockedNames = gs.blocked.map(guardName).join("、") || "未揀";
+      h += '<div class="guard-box">';
+      h += '<div class="set-row"><div><div class="set-lbl">專注守衛 · 攔截 IG</div>' +
+        '<div class="set-sub">' + (gs.enabled ? "已開啟：攔截 " + esc(blockedNames) : "開啟後，一打開 IG 就會被帶返嚟") + '</div></div>' +
+        '<div class="seg-btns">' +
+          '<button class="' + (gs.enabled ? "active" : "") + '" data-act="guard-toggle" data-on="1">開</button>' +
+          '<button class="' + (!gs.enabled ? "active" : "") + '" data-act="guard-toggle" data-on="0">關</button>' +
+        '</div></div>';
+      h += '<div class="guard-apps">';
+      GUARD_APPS.forEach(function (a) {
+        const on = gs.blocked.indexOf(a.pkg) !== -1;
+        h += '<button class="guard-chip' + (on ? ' active' : '') + '" data-act="guard-app" data-pkg="' + esc(a.pkg) + '">' + esc(a.name) + '</button>';
+      });
+      h += '</div>';
+      if (!gs.service) {
+        h += '<div class="set-row"><div><div class="set-lbl">無障礙服務未開啟</div>' +
+          '<div class="set-sub">系統設定 → 無障礙 → 已下載的服務 → 開啟「衝刺守衛」</div></div>' +
+          '<button class="btn-outline ink" data-act="guard-open-settings">去開啟</button></div>';
+      } else {
+        h += '<div class="guard-ok">守衛運作中 · 只讀 App 套件名，唔會睇畫面內容</div>';
+      }
+      h += '</div>';
+    } else {
+      h += '<div class="set-row"><div><div class="set-lbl">專注守衛 · 攔截 IG</div>' +
+        '<div class="set-sub">只喺 Android App 版本生效（要用 APK）</div></div></div>';
+    }
+
     h += '<div class="set-row"><div class="set-lbl">備份與資料</div>' +
       '<div class="set-actions">' +
         '<button class="btn-outline ink" data-act="export-json">匯出備份</button>' +
@@ -4944,19 +5283,76 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     }, 230);
   }
 
-  let customDraft = { date: selectedDay, sub: "chi", min: 30, title: "" };
+  let customDraft = { date: selectedDay, sub: "chi", min: 30, title: "", repeat: "none", weekdays: [], until: LAST_DAY };
+
+  function customDraftUntil() {
+    let u = customDraft.until || LAST_DAY;
+    if (u < customDraft.date) u = customDraft.date;
+    if (u > LAST_DAY) u = LAST_DAY;
+    return u;
+  }
+
+  function customDraftOccurrences() {
+    let d = customDraft.date;
+    if (d < FIRST_DAY) d = FIRST_DAY;
+    return countCustomOccurrences({
+      date: d,
+      repeat: customDraft.repeat,
+      weekdays: customDraft.weekdays,
+      until: customDraftUntil()
+    });
+  }
+
+  function syncCustomSheetSummary() {
+    const rep = customDraft.repeat;
+    const untilEl = document.getElementById("ct-until");
+    const untilWrap = document.getElementById("ct-until-wrap");
+    const wdWrap = document.getElementById("ct-weekdays");
+    const dateLbl = document.getElementById("ct-date-lbl");
+    if (untilWrap) untilWrap.hidden = rep === "none";
+    if (wdWrap) wdWrap.hidden = rep !== "weekly";
+    if (dateLbl) dateLbl.textContent = rep === "none" ? "日期" : "由邊日開始";
+    if (untilEl) {
+      untilEl.min = customDraft.date || FIRST_DAY;
+      untilEl.max = LAST_DAY;
+      untilEl.value = customDraftUntil();
+    }
+    const sum = document.getElementById("ct-summary");
+    if (sum) {
+      if (rep === "none") {
+        sum.textContent = "只做一次 · " + fmtMD(customDraft.date) + " · +" + calcCustomPts(customDraft.min) + " 分";
+      } else {
+        const n = customDraftOccurrences();
+        const how = rep === "daily" ? "每天" : (customDraft.weekdays.length ? "每星期 " + customDraft.weekdays.slice().sort().map(function (w) { return WD_SHORT[w]; }).join("、") : "未揀星期");
+        sum.textContent = fmtMD(customDraft.date) + " 至 " + fmtMD(customDraftUntil()) + " · " + how + " · 共 " + n + " 次 · 每次 +" + calcCustomPts(customDraft.min) + " 分";
+      }
+    }
+  }
 
   function openCustomSheet(prefillDate) {
+    const start = prefillDate || selectedDay || getTodayYmd();
     customDraft = {
-      date: prefillDate || selectedDay || getTodayYmd(),
+      date: start,
       sub: "chi",
       min: 30,
-      title: ""
+      title: "",
+      repeat: "none",
+      weekdays: [parseYmd(start).getDay()],
+      until: LAST_DAY
     };
     const subChips = Object.keys(SUBJECTS).map(function (k) {
       const s = SUBJECTS[k];
       return '<button type="button" class="sub-pick-chip' + (customDraft.sub === k ? ' active' : '') + '" ' +
         'style="--sub-color:var(' + s.colorVar + ')" data-act="pick-custom-sub" data-sub="' + k + '">' + esc(s.name) + '</button>';
+    }).join("");
+    const repChips = [["none", "只此一次"], ["daily", "每天"], ["weekly", "每星期"]].map(function (r) {
+      return '<button type="button" class="sub-pick-chip' + (customDraft.repeat === r[0] ? ' active' : '') + '" ' +
+        'style="--sub-color:var(--green)" data-act="ct-repeat" data-repeat="' + r[0] + '">' + r[1] + '</button>';
+    }).join("");
+    const wdChips = [0, 1, 2, 3, 4, 5, 6].map(function (w) {
+      const on = customDraft.weekdays.indexOf(w) !== -1;
+      return '<button type="button" class="sub-pick-chip wd-chip' + (on ? ' active' : '') + '" ' +
+        'style="--sub-color:var(--green)" data-act="ct-weekday" data-wd="' + w + '">' + WD_SHORT[w] + '</button>';
     }).join("");
 
     openSheet(
@@ -4964,9 +5360,15 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       '<div class="sheet-head"><h2 class="sheet-title">加自訂任務</h2>' +
         '<button class="btn-text" data-act="close-sheet">關閉</button></div>' +
       '<div class="field"><label for="ct-title">標題</label>' +
-        '<input id="ct-title" type="text" placeholder="例如：背 《岳陽樓記》 第 2 段" autocomplete="off"></div>' +
-      '<div class="field"><label for="ct-date">日期</label>' +
-        '<input id="ct-date" type="date" value="' + esc(customDraft.date) + '"></div>' +
+        '<input id="ct-title" type="text" placeholder="例如：刷單詞 30 分鐘" autocomplete="off"></div>' +
+      '<div class="field"><label>重複</label>' +
+        '<div class="chip-grid" id="ct-repeat">' + repChips + '</div>' +
+        '<div class="chip-grid wd-row" id="ct-weekdays" hidden>' + wdChips + '</div>' +
+        '<div class="until-row" id="ct-until-wrap" hidden><span>重複到</span>' +
+          '<input id="ct-until" type="date" value="' + esc(customDraft.until) + '" min="' + esc(start) + '" max="' + LAST_DAY + '"></div>' +
+      '</div>' +
+      '<div class="field"><label for="ct-date" id="ct-date-lbl">日期</label>' +
+        '<input id="ct-date" type="date" value="' + esc(start) + '"></div>' +
       '<div class="field"><label>科目</label><div class="chip-grid" id="ct-subs">' + subChips + '</div></div>' +
       '<div class="field"><label for="ct-min">預計分鐘（5–180）</label>' +
         '<div class="min-pts-row">' +
@@ -4977,8 +5379,22 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
           '</div>' +
           '<div class="pts-preview" id="ct-pts-prev">+' + calcCustomPts(customDraft.min) + ' 分</div>' +
         '</div></div>' +
+      '<div class="ct-summary" id="ct-summary"></div>' +
       '<button type="button" class="btn-primary full-btn" data-act="save-custom">儲存任務</button>'
     );
+    setTimeout(function () {
+      const dEl = document.getElementById("ct-date");
+      const uEl = document.getElementById("ct-until");
+      if (dEl) dEl.addEventListener("change", function () {
+        if (dEl.value) customDraft.date = dEl.value;
+        syncCustomSheetSummary();
+      });
+      if (uEl) uEl.addEventListener("change", function () {
+        customDraft.until = uEl.value || LAST_DAY;
+        syncCustomSheetSummary();
+      });
+      syncCustomSheetSummary();
+    }, 0);
     setTimeout(function () {
       const inp = document.getElementById("ct-title");
       if (inp) inp.focus();
@@ -4989,17 +5405,15 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     const m = clamp(Math.round((Number(val) || 30) / 5) * 5, 5, 180);
     customDraft.min = m;
     const vEl = document.getElementById("ct-min-val");
-    const iEl = document.getElementById("ct-min");
     const pEl = document.getElementById("ct-pts-prev");
     if (vEl) vEl.textContent = String(m);
-    if (iEl && Number(iEl.value) !== m) iEl.value = String(m);
     if (pEl) pEl.textContent = "+" + calcCustomPts(m) + " 分";
+    syncCustomSheetSummary();
   }
 
   function saveCustomTask() {
     const titleEl = document.getElementById("ct-title");
     const dateEl = document.getElementById("ct-date");
-    const minEl = document.getElementById("ct-min");
     const title = titleEl ? titleEl.value.trim() : "";
     if (!title) {
       showToast("請輸入任務標題");
@@ -5009,8 +5423,22 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     const date = (dateEl && dateEl.value) ? dateEl.value : selectedDay;
     const min = clamp(Math.round((customDraft.min || 30) / 5) * 5, 5, 180);
     const pts = calcCustomPts(min);
-
-    state.custom.push({
+    const repeat = customDraft.repeat || "none";
+    let weekdays = [];
+    let until = "";
+    if (repeat !== "none") {
+      until = customDraftUntil();
+      if (until < date) until = date;
+      if (repeat === "weekly") {
+        weekdays = customDraft.weekdays.slice().sort();
+        if (weekdays.length === 0) {
+          showToast("請揀最少一日（星期幾）");
+          return;
+        }
+      }
+      if (customDraft.date !== date) customDraft.date = date;
+    }
+    const newTask = {
       id: "c_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
       date: date,
       slot: "custom",
@@ -5018,14 +5446,22 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       title: title,
       min: min,
       pts: pts,
-      detail: ""
-    });
+      detail: "",
+      repeat: repeat,
+      weekdays: weekdays,
+      until: until
+    };
+    state.custom.push(newTask);
     openStages[getStageForDate(date).id] = true;
     openPlanDays[date] = true;
     saveState();
     closeSheet();
     render();
-    showToast("已加入 +" + pts + " 分");
+    if (repeat === "none") {
+      showToast("已加入 +" + pts + " 分");
+    } else {
+      showToast("已加入：" + (repeat === "daily" ? "每天" : "每星期") + " · 共 " + countCustomOccurrences(newTask) + " 次");
+    }
   }
 
   function exportBackup() {
@@ -5311,6 +5747,138 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     }, canTick ? 2800 : 1600);
   }
 
+  /* ── 專注守衛 (native AccessibilityService IG blocker) ── */
+  const GUARD_APPS = [
+    { pkg: "com.instagram.android", name: "Instagram" },
+    { pkg: "com.instagram.barcelona", name: "Threads" },
+    { pkg: "com.google.android.youtube", name: "YouTube" },
+    { pkg: "com.zhiliaoapp.musically", name: "TikTok" },
+    { pkg: "com.xingin.xhs", name: "小紅書" }
+  ];
+  let guardPkg = "";
+  let guardCountdownTimer = null;
+  let guardSecsLeft = 0;
+
+  function guardBridge() {
+    return (window.AndroidBridge && window.AndroidBridge.getGuardState) ? window.AndroidBridge : null;
+  }
+
+  function readGuardState() {
+    const b = guardBridge();
+    if (!b) return null;
+    try {
+      const g = JSON.parse(b.getGuardState());
+      return {
+        enabled: Boolean(g.enabled),
+        service: Boolean(g.service),
+        blocked: String(g.blocked || "").split(",").filter(Boolean)
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function guardName(pkg) {
+    for (let i = 0; i < GUARD_APPS.length; i++) {
+      if (GUARD_APPS[i].pkg === pkg) return GUARD_APPS[i].name;
+    }
+    return "呢個 App";
+  }
+
+  function todayRemainingSummary() {
+    const todayStr = getTodayYmd();
+    const ts = getTasksForDate(todayStr);
+    const rem = ts.filter(function (t) { return !state.done[t.id]; });
+    return {
+      total: ts.length,
+      count: rem.length,
+      mins: rem.reduce(function (a, t) { return a + (Number(t.min) || 0); }, 0),
+      points: state.ledger.reduce(function (a, r) { return a + (Number(r.pts) || 0); }, 0)
+    };
+  }
+
+  function renderGuardBoard() {
+    const board = document.getElementById("guard-board");
+    if (!board) return;
+    const appName = guardName(guardPkg);
+    const s = todayRemainingSummary();
+    const now = new Date();
+    let reason;
+    if (s.total === 0) {
+      reason = "今日冇任務，但 IG 唔會令你更接近目標。";
+    } else if (s.count > 0) {
+      reason = "而家 " + fmtHHMM(now) + "，今日仲有 " + s.count + " 項未做（約 " + s.mins + " 分鐘）。做完先開 " + appName + "。";
+    } else {
+      reason = "今日 " + s.total + " 項全清，你已經贏咗今日。真係要開，就過咗 10 秒冷靜期先。";
+    }
+    board.innerHTML =
+      '<div class="guard-kicker">專注守衛</div>' +
+      '<div class="guard-stamp">攔截</div>' +
+      '<h2 class="guard-title">' + esc(appName) + ' 攔咗你</h2>' +
+      '<p class="guard-reason">' + esc(reason) + '</p>' +
+      '<div class="guard-stats">' +
+        '<div><b>' + s.count + '</b><span>今日未做</span></div>' +
+        '<div><b>' + s.mins + '</b><span>仲有分鐘</span></div>' +
+        '<div><b>' + s.points + '</b><span>總分</span></div>' +
+      '</div>' +
+      '<div class="guard-btns">' +
+        '<button class="guard-btn primary" data-act="guard-back">返去溫習</button>' +
+        '<button class="guard-btn" id="guard-allow-btn" data-act="guard-allow" disabled>仍然要開（10）</button>' +
+      '</div>' +
+      '<div class="guard-foot">守衛只讀 App 套件名，唔會讀你畫面內容。</div>';
+    updateGuardAllowBtn();
+  }
+
+  function updateGuardAllowBtn() {
+    const b = document.getElementById("guard-allow-btn");
+    if (!b) return;
+    if (guardSecsLeft > 0) {
+      b.disabled = true;
+      b.textContent = "仍然要開（" + guardSecsLeft + "）";
+    } else {
+      b.disabled = false;
+      b.textContent = "仍然要開（5 分鐘）";
+    }
+  }
+
+  function closeGuardOverlay() {
+    clearInterval(guardCountdownTimer);
+    guardCountdownTimer = null;
+    const ov = document.getElementById("guard-overlay");
+    if (!ov) return;
+    ov.classList.remove("open");
+    ov.setAttribute("aria-hidden", "true");
+    try { if (window.AndroidBridge && window.AndroidBridge.setGuardVisible) window.AndroidBridge.setGuardVisible(false); } catch (_) {}
+  }
+
+  window.__guardClear = function () {
+    closeGuardOverlay();
+  };
+  window.__guardBack = function () {
+    closeGuardOverlay();
+  };
+
+  // Called from the native side (MainActivity) whenever a blocked app comes to the foreground.
+  window.__guard = function (pkg) {
+    guardPkg = pkg || "com.instagram.android";
+    renderGuardBoard();
+    const ov = document.getElementById("guard-overlay");
+    ov.classList.add("open");
+    ov.setAttribute("aria-hidden", "false");
+    try { if (window.AndroidBridge && window.AndroidBridge.setGuardVisible) window.AndroidBridge.setGuardVisible(true); } catch (_) {}
+    guardSecsLeft = 10;
+    updateGuardAllowBtn();
+    clearInterval(guardCountdownTimer);
+    guardCountdownTimer = setInterval(function () {
+      guardSecsLeft--;
+      updateGuardAllowBtn();
+      if (guardSecsLeft <= 0) {
+        clearInterval(guardCountdownTimer);
+        guardCountdownTimer = null;
+      }
+    }, 1000);
+  };
+
   /* ── Global Event Delegation ── */
   document.addEventListener("click", function (e) {
     // Backdrop click closes sheet
@@ -5513,6 +6081,22 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         syncCustomMinUI(customDraft.min + delta);
         break;
       }
+      case "ct-repeat": {
+        customDraft.repeat = btn.getAttribute("data-repeat") || "none";
+        document.querySelectorAll("#ct-repeat .sub-pick-chip").forEach(function (c) {
+          c.classList.toggle("active", c.getAttribute("data-repeat") === customDraft.repeat);
+        });
+        syncCustomSheetSummary();
+        break;
+      }
+      case "ct-weekday": {
+        const w = Number(btn.getAttribute("data-wd"));
+        const i = customDraft.weekdays.indexOf(w);
+        if (i === -1) customDraft.weekdays.push(w); else customDraft.weekdays.splice(i, 1);
+        btn.classList.toggle("active", i === -1);
+        syncCustomSheetSummary();
+        break;
+      }
       case "save-custom": {
         saveCustomTask();
         break;
@@ -5552,6 +6136,44 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         saveState();
         render();
         if (state.settings.sound) playTick();
+        break;
+      }
+      case "guard-toggle": {
+        const g0 = readGuardState();
+        if (!g0) break;
+        const on = btn.getAttribute("data-on") === "1";
+        try { window.AndroidBridge.setGuard(on ? "1" : "0", g0.blocked.join(",")); } catch (_) {}
+        if (on && !g0.service) showToast("記得去系統設定開啟「衝刺守衛」無障礙服務", 2600);
+        else showToast(on ? "專注守衛已開啟" : "專注守衛已關閉");
+        render();
+        break;
+      }
+      case "guard-app": {
+        const g1 = readGuardState();
+        if (!g1) break;
+        const pkg = btn.getAttribute("data-pkg");
+        const list = g1.blocked.slice();
+        const idx = list.indexOf(pkg);
+        if (idx === -1) list.push(pkg); else list.splice(idx, 1);
+        try { window.AndroidBridge.setGuard(g1.enabled ? "1" : "0", list.join(",")); } catch (_) {}
+        render();
+        break;
+      }
+      case "guard-open-settings": {
+        try { window.AndroidBridge.openAccessibilitySettings(); } catch (_) {}
+        break;
+      }
+      case "guard-back": {
+        closeGuardOverlay();
+        break;
+      }
+      case "guard-allow": {
+        if (guardSecsLeft > 0) break;
+        clearInterval(guardCountdownTimer);
+        guardCountdownTimer = null;
+        try { window.AndroidBridge.allowOnce(guardPkg, 5); } catch (_) {}
+        closeGuardOverlay();
+        try { window.AndroidBridge.openApp(guardPkg); } catch (_) {}
         break;
       }
       case "export-json": {

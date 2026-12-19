@@ -51,7 +51,10 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        if (getIntent() != null) pendingGuard = getIntent().getStringExtra("guard_pkg");
+        if (getIntent() != null) {
+            pendingGuard = getIntent().getStringExtra("guard_pkg");
+            getIntent().removeExtra("guard_pkg");
+        }
 
         web = new WebView(this);
         WebSettings s = web.getSettings();
@@ -137,12 +140,12 @@ public class MainActivity extends Activity {
     }
 
     private void deliverGuard(final String pkg) {
-        final String safe = pkg == null ? "" : pkg.replace("'", "");
+        final String quoted = JSONObject.quote(pkg == null ? "" : pkg);
         runOnUiThread(new Runnable() {
             @Override
             public void run() {
                 try {
-                    web.evaluateJavascript("window.__guard && window.__guard('" + safe + "')", null);
+                    web.evaluateJavascript("window.__guard && window.__guard(" + quoted + ")", null);
                 } catch (Exception ignored) {
                 }
             }
@@ -492,6 +495,31 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void setGuardVisible(final boolean visible) {
             guardVisible = visible;
+        }
+
+        @JavascriptInterface
+        public void setGuardSummary(final String json) {
+            if (json == null) return;
+            try {
+                getSharedPreferences(GUARD_PREFS, MODE_PRIVATE).edit().putString("summary", json).apply();
+            } catch (Exception ignored) {
+            }
+        }
+
+        @JavascriptInterface
+        public void openAppSettings() {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                Uri.parse("package:" + getPackageName()));
+                        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(i);
+                    } catch (Exception ignored) {
+                    }
+                }
+            });
         }
 
         @JavascriptInterface

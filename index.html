@@ -5365,6 +5365,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       } else {
         h += '<div class="guard-ok">守衛運作中 · 只讀 App 套件名，唔會睇畫面內容</div>';
       }
+      h += '<div class="set-row"><div><div class="set-lbl">成日彈唔到？</div>' +
+        '<div class="set-sub">vivo／iQOO：要喺應用程式設定開「自啟動」同「高耗電背景允許」</div></div>' +
+        '<button class="btn-outline" data-act="guard-app-settings">應用程式設定</button></div>';
       h += '</div>';
     } else {
       h += '<div class="set-row"><div><div class="set-lbl">專注守衛 · 攔截 IG</div>' +
@@ -5461,6 +5464,23 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     if (lastAllClearDay) {
       setTimeout(function () { lastAllClearDay = null; }, 500);
     }
+    pushGuardSummary();
+  }
+
+  /* Keeps the native guard overlay's stats in sync (it reads SharedPreferences instantly). */
+  function pushGuardSummary() {
+    if (!window.AndroidBridge || typeof window.AndroidBridge.setGuardSummary !== "function") return;
+    try {
+      const todayStr = getTodayYmd();
+      const ts = getTasksForDate(todayStr);
+      const rem = ts.filter(function (t) { return !state.done[t.id]; });
+      window.AndroidBridge.setGuardSummary(JSON.stringify({
+        d: todayStr,
+        c: rem.length,
+        m: rem.reduce(function (a, t) { return a + (Number(t.min) || 0); }, 0),
+        p: state.ledger.reduce(function (a, r) { return a + (Number(r.pts) || 0); }, 0)
+      }));
+    } catch (_) {}
   }
 
   /* ── Bottom Sheet Helpers ── */
@@ -6139,7 +6159,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     const now = new Date();
     let reason;
     if (s.total === 0) {
-      reason = "今日冇任務，但 IG 唔會令你更接近目標。";
+      reason = "今日冇任務，但開住 " + appName + " 唔會令你更接近目標。";
     } else if (s.count > 0) {
       reason = "而家 " + fmtHHMM(now) + "，今日仲有 " + s.count + " 項未做（約 " + s.mins + " 分鐘）。做完先開 " + appName + "。";
     } else {
@@ -6194,9 +6214,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 
   // Called from the native side (MainActivity) whenever a blocked app comes to the foreground.
   window.__guard = function (pkg) {
+    const gov = document.getElementById("guard-overlay");
+    if (!gov) return;
     guardPkg = pkg || "com.instagram.android";
     renderGuardBoard();
-    const ov = document.getElementById("guard-overlay");
+    const ov = gov;
     ov.classList.add("open");
     ov.setAttribute("aria-hidden", "false");
     try { if (window.AndroidBridge && window.AndroidBridge.setGuardVisible) window.AndroidBridge.setGuardVisible(true); } catch (_) {}
@@ -6519,6 +6541,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       }
       case "guard-open-settings": {
         try { window.AndroidBridge.openAccessibilitySettings(); } catch (_) {}
+        break;
+      }
+      case "guard-app-settings": {
+        try { window.AndroidBridge.openAppSettings(); } catch (_) {}
         break;
       }
       case "check-update": {

@@ -1,7 +1,7 @@
 {
-  "versionCode": 12,
-  "versionName": "1.5.3",
-  "apk": "https://edwinguan11.github.io/sprint/sprint-1.5.3.apk",
+  "versionCode": 13,
+  "versionName": "1.6.0",
+  "apk": "https://edwinguan11.github.io/sprint/sprint-1.6.0.apk",
   "web": "https://edwinguan11.github.io/sprint/",
-  "notes": "1.5.3：倒數牌「小時:分鐘:秒」放大到同「日子」一樣大細，同一行顯示"
+  "notes": "1.6.0：\n· 專注守衛可以「＋ 自選 App」：由你部機嘅 App 清單逐個揀（可搜尋），撳一下加入／移除\n· 預設名單加咗「抖音」（大陸版）、Bilibili、微博"
 }

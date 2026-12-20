@@ -10,6 +10,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
+import android.content.pm.ResolveInfo;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.net.Uri;
@@ -30,6 +31,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
@@ -38,6 +40,9 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import java.net.URL;
 
 public class MainActivity extends Activity {
@@ -548,6 +553,38 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void checkUpdate() {
             checkForUpdate(true);
+        }
+
+        /* ── 自選攔截 App：列出所有有桌面圖示嘅已安裝 App ── */
+        @JavascriptInterface
+        public String getInstalledApps() {
+            JSONArray arr = new JSONArray();
+            try {
+                PackageManager pm = getPackageManager();
+                Intent main = new Intent(Intent.ACTION_MAIN, null);
+                main.addCategory(Intent.CATEGORY_LAUNCHER);
+                List<ResolveInfo> list = pm.queryIntentActivities(main, 0);
+                Set<String> seen = new HashSet<String>();
+                for (int i = 0; i < list.size(); i++) {
+                    ResolveInfo ri = list.get(i);
+                    if (ri.activityInfo == null) continue;
+                    String pkg = ri.activityInfo.packageName;
+                    if (pkg == null || pkg.equals(getPackageName())) continue;
+                    if (!seen.add(pkg)) continue;
+                    String label = "";
+                    try {
+                        label = String.valueOf(ri.loadLabel(pm));
+                    } catch (Exception ignored) {
+                        label = pkg;
+                    }
+                    JSONObject o = new JSONObject();
+                    o.put("pkg", pkg);
+                    o.put("name", label);
+                    arr.put(o);
+                }
+            } catch (Exception ignored) {
+            }
+            return arr.toString();
         }
 
         /* ── 深度專注：番茄鐘期間攔截所有娛樂 App（時限由 JS 傳入 epoch ms，0 = 關） ── */

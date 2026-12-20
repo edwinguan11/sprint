@@ -309,7 +309,11 @@ public class SprintGuardService extends AccessibilityService {
             title.setGravity(Gravity.CENTER);
             col.addView(title);
 
-            TextView reason = makeText(deep ? buildDeepReason(appName) : buildReason(appName, fresh, c, m), 14, 0xFFC7C3B6, Typeface.NORMAL, 0f);
+            boolean lockStrict = sp != null && System.currentTimeMillis() < sp.getLong("lock_until", 0)
+                    && sp.getInt("lock_strict", 1) == 1;
+            TextView reason = makeText(deep ? buildDeepReason(appName)
+                    : (lockStrict ? buildLockReason(appName) : buildReason(appName, fresh, c, m)),
+                    14, 0xFFC7C3B6, Typeface.NORMAL, 0f);
             reason.setLineSpacing(dp(6), 1f);
             reason.setGravity(Gravity.CENTER);
             LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
@@ -358,7 +362,7 @@ public class SprintGuardService extends AccessibilityService {
             });
             LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, dp(52));
-            if (deep) {
+            if (deep || lockStrict) {
                 allowBtn.setVisibility(View.GONE);
                 allowBtn.setOnClickListener(null);
             }
@@ -415,6 +419,11 @@ public class SprintGuardService extends AccessibilityService {
     }
 
     private void allowFor(String pkg) {
+        if (sp != null && System.currentTimeMillis() < sp.getLong("lock_until", 0)
+                && sp.getInt("lock_strict", 1) == 1) {
+            dismissOverlay();
+            return;
+        }
         long until = System.currentTimeMillis() + ALLOW_MINUTES * 60000L;
         try {
             if (sp != null) sp.edit().putLong("allow_" + pkg, until).commit();
@@ -473,6 +482,18 @@ public class SprintGuardService extends AccessibilityService {
             return "而家 " + time + "，今日仲有 " + c + " 項未做（約 " + m + " 分鐘）。做完先開 " + appName + "。";
         }
         return "今日任務全清，你已經贏咗今日。真係要開就過咗 10 秒冷靜期先。";
+    }
+
+    private String buildLockReason(String appName) {
+        String until = "";
+        try {
+            if (sp != null) {
+                long lu = sp.getLong("lock_until", 0);
+                until = new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date(lu));
+            }
+        } catch (Exception ignored) {
+        }
+        return "你上咗鎖（到 " + until + "），放行掣已經封埋。返去溫習啦，做完先開 " + appName + "。";
     }
 
     private String buildDeepReason(String appName) {

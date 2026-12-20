@@ -652,6 +652,9 @@ public class MainActivity extends Activity {
                 o.put("enabled", sp.getBoolean("enabled", false));
                 o.put("blocked", sp.getString("blocked", "com.instagram.android"));
                 o.put("service", guardServiceEnabled());
+                long lu = sp.getLong("lock_until", 0);
+                o.put("lockUntil", lu > System.currentTimeMillis() ? lu : 0);
+                o.put("lockStrict", sp.getInt("lock_strict", 1) == 1);
             } catch (Exception ignored) {
             }
             return o.toString();
@@ -660,10 +663,30 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void setGuard(final String enabled, final String blocked) {
             SharedPreferences sp = getSharedPreferences(GUARD_PREFS, MODE_PRIVATE);
+            // While a lock is active the native side refuses every change (the app UI can't override it).
+            if (System.currentTimeMillis() < sp.getLong("lock_until", 0)) return;
             sp.edit()
                 .putBoolean("enabled", "1".equals(enabled) || "true".equals(enabled))
                 .putString("blocked", blocked == null ? "" : blocked)
                 .apply();
+        }
+
+        @JavascriptInterface
+        public void setGuardLock(final long untilMs, final boolean strict) {
+            SharedPreferences sp = getSharedPreferences(GUARD_PREFS, MODE_PRIVATE);
+            if (untilMs > System.currentTimeMillis()) {
+                // locking implies the guard is on with at least Instagram blocked
+                String blocked = sp.getString("blocked", "com.instagram.android");
+                if (blocked == null || blocked.isEmpty()) blocked = "com.instagram.android";
+                sp.edit()
+                    .putBoolean("enabled", true)
+                    .putString("blocked", blocked)
+                    .putLong("lock_until", untilMs)
+                    .putInt("lock_strict", strict ? 1 : 0)
+                    .apply();
+            } else {
+                sp.edit().putLong("lock_until", 0).apply();
+            }
         }
 
         @JavascriptInterface

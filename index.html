@@ -3308,6 +3308,32 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   border-style: dashed;
 }
 
+/* ── 守衛上鎖 ── */
+.guard-box.is-locked {
+  border-style: solid;
+  border-color: var(--red);
+}
+
+.lock-pill {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--red);
+  border: 1px solid var(--red);
+  border-radius: 3px;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+
+.guard-apps.locked .guard-chip {
+  opacity: .55;
+}
+
+.guard-lock-btn {
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+
 /* ── 自選攔截 App picker ── */
 .guard-add-btn {
   width: 100%;
@@ -5930,14 +5956,21 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     const gs = readGuardState();
     if (gs) {
       const blockedNames = gs.blocked.map(guardName).join("、") || "未揀";
-      h += '<div class="guard-box">';
-      h += '<div class="set-row"><div><div class="set-lbl">專注守衛 · 攔截 IG</div>' +
-        '<div class="set-sub">' + (gs.enabled ? "已開啟：攔截 " + esc(blockedNames) : "開啟後，一打開 IG 就會被帶返嚟") + '</div></div>' +
-        '<div class="seg-btns">' +
-          '<button class="' + (gs.enabled ? "active" : "") + '" data-act="guard-toggle" data-on="1">開</button>' +
-          '<button class="' + (!gs.enabled ? "active" : "") + '" data-act="guard-toggle" data-on="0">關</button>' +
-        '</div></div>';
-      h += '<div class="guard-apps">';
+      const locked = gs.lockUntil > Date.now();
+      const lockLeftTxt = locked ? fmtLeftTime(gs.lockUntil - Date.now()) : "";
+      const lockEndTxt = locked ? fmtHHMM(new Date(gs.lockUntil)) : "";
+      h += '<div class="guard-box' + (locked ? " is-locked" : "") + '">';
+      h += '<div class="set-row"><div><div class="set-lbl">' + (locked ? "🔒 專注守衛（已上鎖）" : "專注守衛 · 攔截 IG") + '</div>' +
+        '<div class="set-sub">' + (locked
+          ? "已上鎖到 " + lockEndTxt + "（仲有 " + lockLeftTxt + "）· 時間到自動解鎖"
+          : (gs.enabled ? "已開啟：攔截 " + esc(blockedNames) : "開啟後，一打開 IG 就會被帶返嚟")) + '</div></div>' +
+        (locked
+          ? '<span class="lock-pill">🔒 已鎖</span>'
+          : '<div class="seg-btns">' +
+              '<button class="' + (gs.enabled ? "active" : "") + '" data-act="guard-toggle" data-on="1">開</button>' +
+              '<button class="' + (!gs.enabled ? "active" : "") + '" data-act="guard-toggle" data-on="0">關</button>' +
+            '</div>') + '</div>';
+      h += '<div class="guard-apps' + (locked ? " locked" : "") + '">';
       GUARD_APPS.forEach(function (a) {
         const on = gs.blocked.indexOf(a.pkg) !== -1;
         h += '<button class="guard-chip' + (on ? ' active' : '') + '" data-act="guard-app" data-pkg="' + esc(a.pkg) + '">' + esc(a.name) + '</button>';
@@ -5947,8 +5980,13 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         h += '<button class="guard-chip active custom-chip" data-act="guard-app-remove" data-pkg="' + esc(p) + '">' + esc(guardName(p)) + ' ×</button>';
       });
       h += '</div>';
-      if (window.AndroidBridge && typeof window.AndroidBridge.getInstalledApps === "function") {
-        h += '<button class="btn-outline ink guard-add-btn" data-act="guard-add-app">＋ 自選 App（逐個揀）</button>';
+      if (locked) {
+        h += '<button class="btn-outline ink guard-add-btn guard-lock-btn" data-act="guard-lock-open">🔒 已上鎖（' + (gs.lockStrict ? "連「仍然要開」都封埋" : "可以「仍然要開」") + '）</button>';
+      } else {
+        if (window.AndroidBridge && typeof window.AndroidBridge.getInstalledApps === "function") {
+          h += '<button class="btn-outline ink guard-add-btn" data-act="guard-add-app">＋ 自選 App（逐個揀）</button>';
+        }
+        h += '<button class="btn-primary guard-add-btn guard-lock-btn" data-act="guard-lock-open">🔒 上鎖（唔俾自己熄）</button>';
       }
       if (!gs.service) {
         h += '<div class="set-row"><div><div class="set-lbl">無障礙服務未開啟</div>' +
@@ -6238,6 +6276,85 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     }
     h += '<p class="weak-hint">相片用 ' + mistakesSizeKB() + ' KB（上限約 4.5 MB）。備份 JSON 會連相片一齊匯出。</p>';
     return h;
+  }
+
+  function fmtLeftTime(ms) {
+    if (ms <= 0) return "0 分鐘";
+    const mins = Math.ceil(ms / 60000);
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    if (h <= 0) return m + " 分鐘";
+    if (m === 0) return h + " 小時";
+    return h + " 小時 " + m + " 分";
+  }
+
+  /* ── 上鎖：鎖住守衛設定（native 端也會拒絕改動），可選封埋「仍然要開」 ── */
+  let lockDraft = { until: 0, label: "", strict: true };
+
+  function lockOptions() {
+    const now = Date.now();
+    const opts = [];
+    opts.push({ key: "m30", label: "30 分鐘", until: now + 30 * 60000 });
+    opts.push({ key: "h1", label: "1 小時", until: now + 60 * 60000 });
+    opts.push({ key: "h2", label: "2 小時", until: now + 120 * 60000 });
+    const t = new Date();
+    const night = new Date(t.getFullYear(), t.getMonth(), t.getDate(), 23, 0, 0, 0);
+    if (night.getTime() > now + 10 * 60000) opts.push({ key: "n23", label: "到今晚 23:00", until: night.getTime() });
+    const morn = new Date(t.getFullYear(), t.getMonth(), t.getDate(), 7, 0, 0, 0);
+    if (morn.getTime() <= now + 10 * 60000) morn.setDate(morn.getDate() + 1);
+    opts.push({ key: "m7", label: "到聽朝 07:00", until: morn.getTime() });
+    return opts;
+  }
+
+  function openGuardLockSheet() {
+    const g = readGuardState();
+    if (!g) return;
+    if (g.lockUntil > Date.now()) {
+      showToast("已上鎖到 " + fmtHHMM(new Date(g.lockUntil)) + "，時間到先可以改", 2400);
+      return;
+    }
+    if (!g.enabled) {
+      showToast("先開咗守衛先可以上鎖", 2200);
+      return;
+    }
+    lockDraft = { until: 0, label: "", strict: true };
+    const opts = lockOptions();
+    lockDraft.until = opts[1].until;
+    lockDraft.label = opts[1].label;
+    const chips = opts.map(function (o, i) {
+      return '<button type="button" class="sub-pick-chip' + (i === 1 ? " active" : "") + '" style="--sub-color:var(--ink)" data-act="guard-lock-pick" data-until="' + o.until + '" data-label="' + esc(o.label) + '">' + esc(o.label) + '</button>';
+    }).join("");
+    openSheet(
+      '<div class="drag-handle"></div>' +
+      '<div class="sheet-head"><h2 class="sheet-title">上鎖攔截</h2>' +
+        '<button class="btn-text" data-act="close-sheet">關閉</button></div>' +
+      '<div class="menu-task"><span class="menu-task-title">鎖住之後，直到時間到：熄唔到守衛、改唔到攔截名單，App 內冇解鎖掣。</span></div>' +
+      '<div class="field"><label>鎖幾久</label><div class="chip-grid" id="lock-opts">' + chips + '</div></div>' +
+      '<div class="field"><label>封埋「仍然要開」？</label>' +
+        '<div class="chip-grid" id="lock-strict">' +
+          '<button type="button" class="sub-pick-chip active" style="--sub-color:var(--green)" data-act="guard-lock-strict" data-on="1">封埋（最狠）</button>' +
+          '<button type="button" class="sub-pick-chip" style="--sub-color:var(--green)" data-act="guard-lock-strict" data-on="0">留返 3 分鐘放行</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ct-summary" id="lock-summary"></div>' +
+      '<button type="button" class="btn-primary full-btn" data-act="guard-lock-confirm">確認上鎖</button>' +
+      '<p class="weak-hint">唯一繞過方法係去手機系統設定熄「衝刺守衛」無障礙服務——App 阻唔到系統設定，但咁樣守衛會完全停。</p>'
+    );
+    setTimeout(syncLockSheet, 0);
+  }
+
+  function syncLockSheet() {
+    const sum = document.getElementById("lock-summary");
+    if (sum) {
+      sum.textContent = "上鎖到 " + fmtHHMM(new Date(lockDraft.until)) + "（" + fmtLeftTime(lockDraft.until - Date.now()) + "）· " +
+        (lockDraft.strict ? "期間唔會出「仍然要開」" : "期間仍然可以 3 分鐘放行");
+    }
+    document.querySelectorAll('[data-act="guard-lock-pick"]').forEach(function (c) {
+      c.classList.toggle("active", Number(c.getAttribute("data-until")) === lockDraft.until);
+    });
+    document.querySelectorAll('[data-act="guard-lock-strict"]').forEach(function (c) {
+      c.classList.toggle("active", (c.getAttribute("data-on") === "1") === lockDraft.strict);
+    });
   }
 
   function renderTodayMistakeCard(todayStr) {
@@ -7203,10 +7320,13 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     if (!b) return null;
     try {
       const g = JSON.parse(b.getGuardState());
+      const lu = Number(g.lockUntil) || 0;
       return {
         enabled: Boolean(g.enabled),
         service: Boolean(g.service),
-        blocked: String(g.blocked || "").split(",").filter(Boolean)
+        blocked: String(g.blocked || "").split(",").filter(Boolean),
+        lockUntil: lu > Date.now() ? lu : 0,
+        lockStrict: g.lockStrict !== false
       };
     } catch (_) {
       return null;
@@ -7737,11 +7857,35 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       case "guard-toggle": {
         const g0 = readGuardState();
         if (!g0) break;
+        if (g0.lockUntil > Date.now()) { showToast("🔒 已上鎖到 " + fmtHHMM(new Date(g0.lockUntil)) + "，時間到先可以改", 2200); break; }
         const on = btn.getAttribute("data-on") === "1";
         try { window.AndroidBridge.setGuard(on ? "1" : "0", g0.blocked.join(",")); } catch (_) {}
         if (on && !g0.service) showToast("記得去系統設定開啟「衝刺守衛」無障礙服務", 2600);
         else showToast(on ? "專注守衛已開啟" : "專注守衛已關閉");
         render();
+        break;
+      }
+      case "guard-lock-open": {
+        openGuardLockSheet();
+        break;
+      }
+      case "guard-lock-pick": {
+        lockDraft.until = Number(btn.getAttribute("data-until")) || lockDraft.until;
+        lockDraft.label = btn.getAttribute("data-label") || "";
+        syncLockSheet();
+        break;
+      }
+      case "guard-lock-strict": {
+        lockDraft.strict = btn.getAttribute("data-on") === "1";
+        syncLockSheet();
+        break;
+      }
+      case "guard-lock-confirm": {
+        if (!lockDraft.until || lockDraft.until <= Date.now()) break;
+        try { window.AndroidBridge.setGuardLock(lockDraft.until, lockDraft.strict); } catch (_) {}
+        closeSheet();
+        render();
+        showToast("🔒 已上鎖到 " + fmtHHMM(new Date(lockDraft.until)) + "，時間到自動解鎖", 2600);
         break;
       }
       case "guard-add-app": {
@@ -7751,6 +7895,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       case "gapp-toggle": {
         const gg = readGuardState();
         if (!gg) break;
+        if (gg.lockUntil > Date.now()) { showToast("🔒 已上鎖，時間到先可以改", 2000); break; }
         const gpkg = btn.getAttribute("data-pkg");
         const gname = btn.getAttribute("data-name") || gpkg;
         const glist = gg.blocked.slice();
@@ -7770,6 +7915,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       case "guard-app-remove": {
         const gr = readGuardState();
         if (!gr) break;
+        if (gr.lockUntil > Date.now()) { showToast("🔒 已上鎖，時間到先可以改", 2000); break; }
         const rpkg = btn.getAttribute("data-pkg");
         const rlist = gr.blocked.filter(function (x) { return x !== rpkg; });
         try { window.AndroidBridge.setGuard(gr.enabled ? "1" : "0", rlist.join(",")); } catch (_) {}
@@ -7779,6 +7925,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       case "guard-app": {
         const g1 = readGuardState();
         if (!g1) break;
+        if (g1.lockUntil > Date.now()) { showToast("🔒 已上鎖，時間到先可以改", 2000); break; }
         const pkg = btn.getAttribute("data-pkg");
         const list = g1.blocked.slice();
         const idx = list.indexOf(pkg);
@@ -8009,6 +8156,17 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 
   // Live countdown ticker (1s) — does not re-render whole page
   setInterval(updateCountdownDigits, 1000);
+
+  // Lock countdown refresh (30s) — only touches the progress tab while a lock is active
+  setInterval(function () {
+    if (activeTab !== "progress") return;
+    const g = readGuardState();
+    if (g && g.lockUntil > Date.now() - 1000) {
+      const wasLocked = window.__lockWasActive;
+      window.__lockWasActive = g.lockUntil > Date.now();
+      if (wasLocked !== window.__lockWasActive || wasLocked) render();
+    }
+  }, 30000);
 
   // Day rollover check (30s)
   setInterval(function () {

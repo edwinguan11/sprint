@@ -1,7 +1,7 @@
 {
-  "versionCode": 13,
-  "versionName": "1.6.0",
-  "apk": "https://edwinguan11.github.io/sprint/sprint-1.6.0.apk",
+  "versionCode": 14,
+  "versionName": "1.6.1",
+  "apk": "https://edwinguan11.github.io/sprint/sprint-1.6.1.apk",
   "web": "https://edwinguan11.github.io/sprint/",
-  "notes": "1.6.0：\n· 專注守衛可以「＋ 自選 App」：由你部機嘅 App 清單逐個揀（可搜尋），撳一下加入／移除\n· 預設名單加咗「抖音」（大陸版）、Bilibili、微博"
+  "notes": "1.6.1：\n· 守衛新增「🔒 上鎖（唔俾自己熄）」：揀 30 分鐘／1 小時／2 小時／到今晚 23:00／到聽朝 07:00\n· 上鎖期間：App 內冇熄守衛掣、改唔到名單（原生層都會拒絕）\n· 可揀「封埋『仍然要開』」→ 上鎖期間攔截頁只剩「返去溫習」\n· 時間到自動解鎖"
 }

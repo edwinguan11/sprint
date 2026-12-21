@@ -4165,7 +4165,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         deepFocus: true,
         appNames: {}
       },
-      school: { items: [], lastSync: 0, err: "", filter: "all", url: "" },
+      school: { items: [], lastSync: 0, err: "", filter: "school", url: "" },
       seen: { intro: true },
       focusTimer: null
     };
@@ -4366,7 +4366,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       const ls = Number(rs.lastSync);
       s.school.lastSync = (isFinite(ls) && ls > 0) ? ls : 0;
       s.school.err = typeof rs.err === "string" ? rs.err.slice(0, 200) : "";
-      s.school.filter = schFilters[rs.filter] ? rs.filter : "all";
+      s.school.filter = (rs.filter === "all" || !rs.filter) ? "school" : (schFilters[rs.filter] ? rs.filter : "school");
       s.school.url = (typeof rs.url === "string" && rs.url.indexOf("https://script.google.com/") === 0) ? rs.url.slice(0, 500) : "";
     }
 
@@ -6789,13 +6789,29 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   const SCH_MAX_ITEMS = 60;
   const SCH_KIND_LABEL = { homework: "功課", quiz: "測驗", exam: "考試", notice: "通知" };
   const SCH_FILTERS = [
-    { k: "all", label: "全部" },
+    { k: "school", label: "學校" },
     { k: "unread", label: "未讀" },
     { k: "homework", label: "功課" },
     { k: "quiz", label: "測驗" },
     { k: "exam", label: "考試" },
-    { k: "notice", label: "通知" }
+    { k: "other", label: "其他郵件" }
   ];
+  /* Scope: 學校相關（預設顯示）/ chat（Teams 聊天通知）/ other（廣告、驗證碼、私人事務等雜訊） */
+  const SCH_NOISE_RE = /安全性代碼|安全代碼|安全性快訊|安全提示|security\s*code|verification\s*code|two[- ]step|兩步驟驗證|Google Play|accounts\.google\.com|no-reply@accounts|重設密碼|reset (your )?password|newsletter|電子報|trial (expired|ends)|unsubscribe|HKU SPACE|mo-but|巫筆|feedback on support/i;
+  const SCH_CHAT_RE = /(posted|sent) a message|new activity in Teams|You have \d+ (message|post)|在 Teams (發佈|傳送)|Teams.*(訊息|message)/i;
+  const SCH_SCHOOL_RE = /bmkc\.edu\.hk|作業|功課|家課|測驗|小測|默書|考試|統測|期考|範圍|遞交|提交|截止|繳交|補課|特別上課|school|assignment|homework|quiz|exam|test|submission|due\b|Lesson|課室|班主任|科任|學校/i;
+  function schScope(subj, from, body) {
+    const t = String(subj || "") + "\n" + String(body || "").slice(0, 600);
+    if (SCH_NOISE_RE.test(String(subj || "")) || SCH_NOISE_RE.test(String(from || ""))) return "other";
+    if (SCH_CHAT_RE.test(String(subj || ""))) return "chat";
+    if (/@[a-z0-9.-]*bmkc\.edu\.hk/i.test(String(from || ""))) return "school";
+    if (SCH_SCHOOL_RE.test(t)) return "school";
+    if (SCH_NOISE_RE.test(t)) return "other";
+    return "other";
+  }
+  function schItemScope(it) {
+    return (it && it.scope) ? it.scope : "school";
+  }
   const SCH_SCRIPT_CODE = [
     "const TOKEN = 'sprint-school-7k3q';",
     "function doGet(e) {",
@@ -6866,7 +6882,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 
   function schoolSt() {
     if (!state.school || typeof state.school !== "object" || !Array.isArray(state.school.items)) {
-      state.school = { items: [], lastSync: 0, err: "", filter: "all", url: "" };
+      state.school = { items: [], lastSync: 0, err: "", filter: "school", url: "" };
     }
     return state.school;
   }
@@ -6875,7 +6891,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     const sc = state.school;
     if (!sc || !Array.isArray(sc.items)) return 0;
     let n = 0;
-    sc.items.forEach(function (it) { if (it.status === "new") n++; });
+    sc.items.forEach(function (it) { if (it.status === "new" && schItemScope(it) === "school") n++; });
     return n;
   }
 
@@ -7096,15 +7112,17 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     let sub = schDetectSub(subj);
     if (sub === "other") sub = schDetectSub(snippet);
     const base = (msg && Number(msg.date) > 0) ? ymd(new Date(Number(msg.date))) : todayStr;
-    const due = schFindDue(subj + "\n" + body, base, todayStr);
+    let due = schFindDue(subj + "\n" + body, base, todayStr);
+    if (due && due < todayStr) due = "";   // 過咗期嘅日期唔再當截止日
     const subName = (SUBJECTS[sub] || SUBJECTS.other).name;
+    const scope = schScope(subj, (msg && msg.from) || "", body);
     let summary;
     if (kind === "notice") {
       summary = subName + " · 通知" + (due ? " · " + fmtMD(due) : "");
     } else {
       summary = subName + " · " + SCH_KIND_LABEL[kind] + " · " + (due ? fmtMD(due) + " 或之前" : "未見截止日");
     }
-    return { kind: kind, sub: sub, due: due, summary: summary };
+    return { kind: kind, sub: sub, due: due, summary: summary, scope: scope };
   }
 
   function schErrText(code) {
@@ -7199,6 +7217,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       const ex = byId[id];
       if (ex) {
         ex.read = read;   // keep status / taskId as the user left them
+        if (!ex.scope) {
+          const sm0 = summariseSchoolMail(ex);
+          ex.scope = sm0.scope; ex.kind = sm0.kind; ex.sub = sm0.sub; ex.due = sm0.due; ex.summary = sm0.summary;
+        }
         return;
       }
       let dt = Number(m.date);
@@ -7215,13 +7237,15 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         sub: "other",
         due: "",
         summary: "",
-        taskId: ""
+        taskId: "",
+        scope: "school"
       };
       const sm = summariseSchoolMail(item);
       item.kind = sm.kind;
       item.sub = sm.sub;
       item.due = sm.due;
       item.summary = sm.summary;
+      item.scope = sm.scope;
       sc.items.push(item);
       byId[id] = item;
       freshIds[id] = 1;
@@ -7233,7 +7257,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     sc.items.forEach(function (it) {
       if (!freshIds[it.id]) return;
       freshCount++;
-      if (it.status === "new") freshUnread++;
+      if (it.status === "new" && schItemScope(it) === "school") freshUnread++;
     });
     sc.lastSync = Date.now();
     sc.err = "";
@@ -7296,7 +7320,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     const connected = !!(st && st.connected);
     const lastSync = sc.lastSync || (st && st.lastSync) || 0;
     const visible = sc.items.filter(function (it) { return it.status !== "hidden"; });
-    const unread = visible.filter(function (it) { return it.status === "new"; }).length;
+    const unread = visible.filter(function (it) { return it.status === "new" && schItemScope(it) === "school"; }).length;
 
     let h = '<header class="page-head stagger" style="--si:0"><div class="sch-head-row"><div>';
     h += '<h1 class="page-title">學校通知</h1>';
@@ -7333,13 +7357,15 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     h += '</div>';
 
     const list = visible.filter(function (it) {
-      if (sc.filter === "all") return true;
-      if (sc.filter === "unread") return it.status === "new";
-      return it.kind === sc.filter;
+      const scope = schItemScope(it);
+      if (sc.filter === "other") return scope !== "school";
+      if (sc.filter === "unread") return it.status === "new" && scope === "school";
+      if (sc.filter === "school") return scope === "school";
+      return scope === "school" && it.kind === sc.filter;
     }).sort(function (a, b) { return b.date - a.date; });
 
     if (!visible.length) {
-      h += '<div class="empty-box stagger" style="--si:3">未有通知。按『同步』試下。</div>';
+      h += '<div class="empty-box stagger" style="--si:3">未有學校通知。按『同步』試下，或者去「其他郵件」睇下。</div>';
     } else if (!list.length) {
       h += '<div class="empty-box stagger" style="--si:3">呢個分類未有嘢。</div>';
     } else {

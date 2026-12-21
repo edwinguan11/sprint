@@ -1,7 +1,7 @@
 {
-  "versionCode": 15,
-  "versionName": "1.7.0",
-  "apk": "https://edwinguan11.github.io/sprint/sprint-1.7.0.apk",
+  "versionCode": 16,
+  "versionName": "1.7.1",
+  "apk": "https://edwinguan11.github.io/sprint/sprint-1.7.1.apk",
   "web": "https://edwinguan11.github.io/sprint/",
-  "notes": "1.7.0：\n· 新分頁「學校」：連接你個 Gmail（bmkc221034@gmail.com），列出學校／Teams 通知\n· 自動判斷 功課／測驗／考試／通知、科目、截止日，每個通知可以一鍵「加入計劃」變成任務\n· 未讀有紅點，可以篩選 未讀／功課／測驗／考試／通知\n· 設定 → 跟 3 步整一條 Apps Script 連結（唔使登入 Google、唔使 IT 批）"
+  "notes": "1.7.1：\n· 學校分頁只顯示學校相關通知（bmkc.edu.hk、Teams 作業／測驗／考試）；驗證碼、廣告、Teams 聊天通知收入「其他郵件」\n· 過咗期嘅截止日唔再顯示"
 }

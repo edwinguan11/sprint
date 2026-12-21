@@ -3,7 +3,7 @@
 單頁離線溫習計劃工具（2026-12-18 → 2027-01-20），無任何框架或外部網絡依賴，可於 Android WebView（`file:///android_asset/index.html`）或 iPad Safari / Chrome 使用。
 
 - 網頁版：https://edwinguan11.github.io/sprint/
-- Android APK：https://edwinguan11.github.io/sprint/sprint-1.6.1.apk
+- Android APK：https://edwinguan11.github.io/sprint/sprint-1.7.0.apk
 
 ## 功能
 - 34 日 / 79 項計劃任務、打勾完成、積分＋等級＋連續打卡、全清彩紙

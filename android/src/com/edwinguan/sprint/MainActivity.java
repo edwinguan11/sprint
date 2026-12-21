@@ -528,6 +528,25 @@ public class MainActivity extends Activity {
         return super.onKeyDown(code, e);
     }
 
+    private void postSchoolResult(String json) {
+        try {
+            if (json != null && json.contains("\"ok\":true")) {
+                GmailInbox.touchSync(this);
+            }
+        } catch (Exception ignored) {
+        }
+        final String quoted = JSONObject.quote(json == null ? "{\"ok\":false}" : json);
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    web.evaluateJavascript("window.__schoolCb && window.__schoolCb(" + quoted + ")", null);
+                } catch (Exception ignored) {
+                }
+            }
+        });
+    }
+
     public class Bridge {
         @JavascriptInterface
         public void setTheme(final String mode) {
@@ -585,6 +604,68 @@ public class MainActivity extends Activity {
             } catch (Exception ignored) {
             }
             return arr.toString();
+        }
+
+        /* ── 學校通知橋（Apps Script URL，唔使 OAuth） ── */
+        @JavascriptInterface
+        public String schoolStatus() {
+            return GmailInbox.statusJson(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void schoolSetConfig(final String url) {
+            GmailInbox.setUrl(MainActivity.this, url);
+        }
+
+        @JavascriptInterface
+        public void schoolClear() {
+            GmailInbox.clear(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void copyText(final String text) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                        cm.setPrimaryClip(android.content.ClipData.newPlainText("sprint", text == null ? "" : text));
+                        Toast.makeText(MainActivity.this, "已複製", Toast.LENGTH_SHORT).show();
+                    } catch (Exception ignored) {
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void openUrl(final String url) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        Intent i = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url));
+                        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(i);
+                    } catch (Exception ignored) {
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void schoolFetch() {
+            final String url = GmailInbox.getUrl(MainActivity.this);
+            if (url == null || url.isEmpty()) {
+                postSchoolResult("{\"ok\":false,\"error\":\"not_connected\"}");
+                return;
+            }
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    String res = GmailInbox.fetchSync(url, 30);
+                    postSchoolResult(res);
+                }
+            }).start();
         }
 
         /* ── 深度專注：番茄鐘期間攔截所有娛樂 App（時限由 JS 傳入 epoch ms，0 = 關） ── */

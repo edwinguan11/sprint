@@ -1,7 +1,7 @@
 {
-  "versionCode": 14,
-  "versionName": "1.6.1",
-  "apk": "https://edwinguan11.github.io/sprint/sprint-1.6.1.apk",
+  "versionCode": 15,
+  "versionName": "1.7.0",
+  "apk": "https://edwinguan11.github.io/sprint/sprint-1.7.0.apk",
   "web": "https://edwinguan11.github.io/sprint/",
-  "notes": "1.6.1：\n· 守衛新增「🔒 上鎖（唔俾自己熄）」：揀 30 分鐘／1 小時／2 小時／到今晚 23:00／到聽朝 07:00\n· 上鎖期間：App 內冇熄守衛掣、改唔到名單（原生層都會拒絕）\n· 可揀「封埋『仍然要開』」→ 上鎖期間攔截頁只剩「返去溫習」\n· 時間到自動解鎖"
+  "notes": "1.7.0：\n· 新分頁「學校」：連接你個 Gmail（bmkc221034@gmail.com），列出學校／Teams 通知\n· 自動判斷 功課／測驗／考試／通知、科目、截止日，每個通知可以一鍵「加入計劃」變成任務\n· 未讀有紅點，可以篩選 未讀／功課／測驗／考試／通知\n· 設定 → 跟 3 步整一條 Apps Script 連結（唔使登入 Google、唔使 IT 批）"
 }

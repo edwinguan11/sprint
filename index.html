@@ -2196,7 +2196,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   background: var(--paper-2);
   border-top: 1px solid var(--rule);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   z-index: 500;
   box-shadow: 0 -4px 18px -14px rgba(34,40,44,.4);
 }
@@ -3250,6 +3250,345 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   font-size: 14px;
 }
 
+/* ── 學校通知 ── */
+.sch-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sch-head-btns {
+  display: flex;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding-top: 4px;
+}
+
+.sch-muted {
+  font-size: 12px;
+  color: var(--ink-3);
+  margin: 2px 0 0;
+}
+
+.sch-err {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--red);
+  border: 1px dashed var(--red);
+  border-radius: 3px;
+  padding: 7px 10px;
+  margin: 0 0 10px;
+  background: var(--paper-2);
+}
+
+.sch-setup-card {
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.sch-setup-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.sch-steps {
+  list-style: none;
+  counter-reset: schstep;
+  margin: 6px 0 12px;
+  padding: 0;
+}
+
+.sch-steps li {
+  counter-increment: schstep;
+  position: relative;
+  padding: 6px 0 6px 30px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+  border-bottom: 1px dashed var(--rule);
+}
+
+.sch-steps li:last-child {
+  border-bottom: 0;
+}
+
+.sch-steps li::before {
+  content: counter(schstep);
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--ink-2);
+  border-radius: 50%;
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  line-height: 18px;
+  text-align: center;
+  color: var(--ink-2);
+}
+
+.sch-setup-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sch-filter-count {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--red);
+  margin-left: 3px;
+}
+
+.sch-card {
+  border-left: 3px solid var(--rule);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.sch-card.is-unread {
+  border-left-color: var(--green);
+}
+
+.sch-hit {
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  user-select: text;
+}
+
+.sch-hit:active {
+  transform: none;
+}
+
+.sch-hit:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.sch-subject-line {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .02em;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.sch-card.is-open .sch-subject-line {
+  -webkit-line-clamp: unset;
+}
+
+.sch-dot,
+.sch-unread-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  margin-right: 6px;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+}
+
+.sch-meta {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sch-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.sch-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: .04em;
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--sub-color, var(--ink-3));
+  color: var(--sub-color, var(--ink-2));
+  background: transparent;
+}
+
+.sch-tag.k-homework { --sub-color: var(--green); }
+.sch-tag.k-quiz { --sub-color: var(--sub-bafs); }
+.sch-tag.k-exam { --sub-color: var(--red); }
+.sch-tag.k-notice { --sub-color: var(--ink-3); border-style: dashed; }
+
+.sch-due {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  line-height: 1.25;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.sch-due.is-soon {
+  background: transparent;
+  border: 1px solid var(--red);
+  color: var(--red);
+  font-weight: 700;
+}
+
+.sch-snippet {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin-top: 6px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  word-break: break-word;
+  max-height: 3.2em;
+  transition: opacity 180ms ease, max-height 220ms ease, margin-top 220ms ease;
+}
+
+.sch-card.is-open .sch-snippet {
+  opacity: 0;
+  max-height: 0;
+  margin-top: 0;
+}
+
+.sch-body-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 240ms cubic-bezier(.2,.8,.2,1), opacity 200ms ease;
+}
+
+.sch-card.is-open .sch-body-wrap {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.sch-body-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sch-body {
+  margin-top: 8px;
+  padding: 9px 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 46vh;
+  overflow: auto;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  user-select: text;
+}
+
+.sch-added-line {
+  font-size: 11.5px;
+  color: var(--green);
+  margin-top: 6px;
+}
+
+.sch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.sch-btn {
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.sch-btn.ink {
+  border-color: var(--ink);
+}
+
+.sch-btn.ghost {
+  color: var(--ink-3);
+}
+
+.sch-btn.is-done {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.sch-btn:disabled {
+  opacity: .6;
+  cursor: default;
+  transform: none;
+}
+
+.sch-code {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  max-height: 200px;
+  overflow: auto;
+  white-space: pre;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.sch-sheet-note {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  margin: 0 0 12px;
+}
+
+.sch-sheet-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
 /* ── 任務選單／改期 ── */
 .menu-task {
   display: flex;
@@ -3650,6 +3989,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     <span>錯題</span>
     <span class="tab-badge" id="nav-mis-badge" hidden>0</span>
   </button>
+  <button class="tab-btn" data-act="tab" data-tab="school">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6v4.3c1.6 1.4 3.5 2.1 5.5 2.1s3.9-.7 5.5-2.1v-4.3"/><path d="M21.5 9.5v5"/></svg>
+    <span>學校</span>
+    <span class="tab-badge" id="nav-school-badge" hidden>0</span>
+  </button>
   <button class="tab-btn" data-act="tab" data-tab="progress">
     <svg class="ico" viewBox="0 0 24 24"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8"/></svg>
     <span>進度</span>
@@ -3821,6 +4165,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         deepFocus: true,
         appNames: {}
       },
+      school: { items: [], lastSync: 0, err: "", filter: "all", url: "" },
       seen: { intro: true },
       focusTimer: null
     };
@@ -3983,6 +4328,46 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 
     if (raw.seen && typeof raw.seen === "object") {
       s.seen.intro = Boolean(raw.seen.intro);
+    }
+
+    /* 學校通知 — plain checks only (FIRST_DAY / LAST_DAY are not initialised yet here) */
+    if (raw.school && typeof raw.school === "object" && !Array.isArray(raw.school)) {
+      const rs = raw.school;
+      const schKinds = { homework: 1, quiz: 1, exam: 1, notice: 1 };
+      const schStats = { "new": 1, added: 1, read: 1, hidden: 1 };
+      const schSubs = { math: 1, chi: 1, eng: 1, ict: 1, bafs: 1, csd: 1, other: 1 };
+      const schFilters = { all: 1, unread: 1, homework: 1, quiz: 1, exam: 1, notice: 1 };
+      const schSeen = {};
+      if (Array.isArray(rs.items)) {
+        rs.items.forEach(function (it) {
+          if (!it || typeof it !== "object" || !it.id) return;
+          const id = String(it.id).slice(0, 80);
+          if (schSeen[id]) return;
+          schSeen[id] = 1;
+          const dt = Number(it.date);
+          s.school.items.push({
+            id: id,
+            subject: typeof it.subject === "string" ? it.subject.slice(0, 300) : "",
+            from: typeof it.from === "string" ? it.from.slice(0, 200) : "",
+            date: (isFinite(dt) && dt > 0) ? dt : 0,
+            body: typeof it.body === "string" ? it.body.slice(0, 3000) : "",
+            read: Boolean(it.read),
+            status: schStats[it.status] ? it.status : "read",
+            kind: schKinds[it.kind] ? it.kind : "notice",
+            sub: schSubs[it.sub] ? it.sub : "other",
+            due: (typeof it.due === "string" && /^\d{4}-\d{2}-\d{2}$/.test(it.due)) ? it.due : "",
+            summary: typeof it.summary === "string" ? it.summary.slice(0, 120) : "",
+            taskId: typeof it.taskId === "string" ? it.taskId.slice(0, 80) : ""
+          });
+        });
+      }
+      s.school.items.sort(function (a, b) { return b.date - a.date; });
+      if (s.school.items.length > 60) s.school.items.length = 60;
+      const ls = Number(rs.lastSync);
+      s.school.lastSync = (isFinite(ls) && ls > 0) ? ls : 0;
+      s.school.err = typeof rs.err === "string" ? rs.err.slice(0, 200) : "";
+      s.school.filter = schFilters[rs.filter] ? rs.filter : "all";
+      s.school.url = (typeof rs.url === "string" && rs.url.indexOf("https://script.google.com/") === 0) ? rs.url.slice(0, 500) : "";
     }
 
     if (raw.focusTimer && typeof raw.focusTimer === "object") {
@@ -6399,6 +6784,762 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     } catch (_) { return null; }
   }
 
+  /* ── 學校通知（Gmail → 自己嘅 Apps Script → AndroidBridge） ── */
+  const SCH_TOKEN = "sprint-school-7k3q";
+  const SCH_MAX_ITEMS = 60;
+  const SCH_KIND_LABEL = { homework: "功課", quiz: "測驗", exam: "考試", notice: "通知" };
+  const SCH_FILTERS = [
+    { k: "all", label: "全部" },
+    { k: "unread", label: "未讀" },
+    { k: "homework", label: "功課" },
+    { k: "quiz", label: "測驗" },
+    { k: "exam", label: "考試" },
+    { k: "notice", label: "通知" }
+  ];
+  const SCH_SCRIPT_CODE = [
+    "const TOKEN = 'sprint-school-7k3q';",
+    "function doGet(e) {",
+    "  if (!e || e.parameter.t !== TOKEN) {",
+    "    return ContentService.createTextOutput(JSON.stringify({ok:false,error:'bad_token'})).setMimeType(ContentService.MimeType.JSON);",
+    "  }",
+    "  var max = Math.min(parseInt(e.parameter.max || '30', 10) || 30, 50);",
+    "  var out = [];",
+    "  var threads = GmailApp.search('in:inbox newer_than:45d -category:promotions -category:social', 0, max);",
+    "  for (var i = 0; i < threads.length; i++) {",
+    "    var th = threads[i];",
+    "    var msgs = th.getMessages();",
+    "    var m = msgs[msgs.length - 1];",
+    "    var body = '';",
+    "    try { body = m.getPlainBody(); } catch (err) { body = ''; }",
+    "    out.push({ id: m.getId(), subject: m.getSubject() || '', from: m.getFrom() || '', date: m.getDate().getTime(), read: !th.isUnread(), body: body.length > 3000 ? body.substring(0, 3000) : body });",
+    "  }",
+    "  return ContentService.createTextOutput(JSON.stringify({ok:true, messages: out})).setMimeType(ContentService.MimeType.JSON);",
+    "}"
+  ].join("\n");
+  const SCH_MON_RE = "(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)";
+  const SCH_MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+  /* Lines that are notification chrome, not content (Teams / Outlook / Gmail footers) */
+  const SCH_BOILER = [
+    /^(microsoft\s*)?teams(\s*(notification|通知))?$/i,
+    /(你|您)有一項新作業|(你|您)有新(的)?作業|有一項新作業/,
+    /^(老師|教師|科任|班主任)?\s*(指派|新增|發佈|發布|布置|出)\s*了?\s*(一項|1\s*項|一份)?\s*新?\s*(作業|功課)/,
+    /^(a\s+)?new assignment (has been|was|is) (assigned|posted|created|added)/i,
+    /^(you have\s+)?(a\s+)?new assignment\b/i,
+    /^(view|open|see)\s+(the\s+)?(assignment|in teams|details|message)/i,
+    /^(檢視|查看|開啟|打開)\s*(作業|teams|詳細|訊息)/i,
+    /^(get|download)\s+(the\s+)?(microsoft\s+)?teams/i,
+    /下載\s*(microsoft\s*)?teams/i,
+    /^(ios|android)$/i,
+    /unsubscribe|取消訂閱|manage (your )?(email|notification) (settings|preferences)|通知設定/i,
+    /privacy statement|隱私權聲明|隱私聲明/i,
+    /microsoft corporation|one microsoft way|redmond,?\s*wa/i,
+    /^this (e-?mail|message|notification) (was|is|has been) (sent|generated|automatically)/i,
+    /^(此|這)(封)?(電子)?郵件.*(發送|傳送|產生|寄出)/,
+    /^(sent from my|get outlook for|從我的|寄自我的)/i,
+    /^\[連結\]$/
+  ];
+  const SCH_FWD_MARK = /^[-_=\s]*(forwarded message|begin forwarded message|original message|轉寄的郵件|轉寄郵件|原始郵件)/i;
+  const SCH_HDR_LINE = /^(from|date|sent|to|cc|bcc|subject|reply-to|寄件者|寄件人|日期|傳送時間|收件者|收件人|主旨|副本)\s*[:：]/i;
+  const SCH_REPLY_CUT = [/^on\s.+wrote:\s*$/i, /^(於|在).+(寫道|写道)[:：]?\s*$/, /^-{2,}\s*reply above this line/i];
+
+  let schoolSyncing = false;
+  let schoolSyncTimer = null;
+  let schoolAutoSynced = false;   // auto-sync at most once per app session
+  let schoolOpen = {};            // id -> expanded (non-persisted)
+  let schCleanCache = {};         // id -> cleaned body text
+
+  function schBridgeFn(name) {
+    try {
+      const b = window.AndroidBridge;
+      return (b && typeof b[name] === "function") ? b : null;
+    } catch (_) { return null; }
+  }
+
+  function schoolStatusRead() {
+    const b = schBridgeFn("schoolStatus");
+    if (!b) return null;
+    try {
+      const r = JSON.parse(b.schoolStatus());
+      return { connected: !!(r && r.connected), lastSync: Number(r && r.lastSync) || 0 };
+    } catch (_) { return null; }
+  }
+
+  function schoolSt() {
+    if (!state.school || typeof state.school !== "object" || !Array.isArray(state.school.items)) {
+      state.school = { items: [], lastSync: 0, err: "", filter: "all", url: "" };
+    }
+    return state.school;
+  }
+
+  function schoolNewCount() {
+    const sc = state.school;
+    if (!sc || !Array.isArray(sc.items)) return 0;
+    let n = 0;
+    sc.items.forEach(function (it) { if (it.status === "new") n++; });
+    return n;
+  }
+
+  function updateSchoolBadge() {
+    const el = document.getElementById("nav-school-badge");
+    if (!el) return;
+    const n = schoolNewCount();
+    if (n > 0) {
+      el.textContent = String(n);
+      el.hidden = false;
+    } else {
+      el.hidden = true;
+    }
+  }
+
+  function findSchoolItem(id) {
+    const sc = schoolSt();
+    for (let i = 0; i < sc.items.length; i++) if (sc.items[i].id === id) return sc.items[i];
+    return null;
+  }
+
+  function schFmtStamp(ms) {
+    if (!ms) return "";
+    const d = new Date(Number(ms));
+    return pad2(d.getDate()) + "/" + pad2(d.getMonth() + 1) + " " + fmtHHMM(d);
+  }
+
+  function schSenderName(from) {
+    const s = String(from || "").trim();
+    const m = s.match(/^"?([^"<]*?)"?\s*<([^>]+)>/);
+    let name = m && m[1].trim() ? m[1].trim() : "";
+    if (!name) name = (m ? m[2] : s).replace(/[<>"]/g, "").split("@")[0];
+    name = name || "未知寄件人";
+    return name.length > 24 ? name.slice(0, 23) + "…" : name;
+  }
+
+  function isSchBoiler(t) {
+    for (let i = 0; i < SCH_BOILER.length; i++) if (SCH_BOILER[i].test(t)) return true;
+    return false;
+  }
+
+  /* Plain-text body → readable text: drops quoted replies, forwarded headers, long tracking links, Teams chrome */
+  function cleanSchoolBody(body) {
+    const lines = String(body || "").replace(/\r\n?/g, "\n").replace(/\u00a0/g, " ").split("\n");
+    const out = [];
+    let inHdr = false;
+    for (let i = 0; i < lines.length; i++) {
+      let ln = lines[i];
+      const t = ln.trim();
+      let cut = false;
+      for (let k = 0; k < SCH_REPLY_CUT.length; k++) if (SCH_REPLY_CUT[k].test(t)) cut = true;
+      if (cut) break;
+      if (t.charAt(0) === ">") continue;
+      if (SCH_FWD_MARK.test(t) || /^_{6,}$/.test(t)) { inHdr = true; continue; }
+      if (inHdr) {
+        if (!t || SCH_HDR_LINE.test(t)) continue;
+        inHdr = false;
+      }
+      ln = ln.replace(/<mailto:[^>]*>/gi, "")
+        .replace(/<?(https?:\/\/[^\s<>"]+)>?/g, function (m0, url) { return url.length <= 50 ? url : "[連結]"; });
+      const t2 = ln.trim();
+      if (t2 && isSchBoiler(t2)) continue;
+      out.push(t2);
+    }
+    return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
+
+  function schCleanedBody(it) {
+    if (!it) return "";
+    if (!Object.prototype.hasOwnProperty.call(schCleanCache, it.id)) schCleanCache[it.id] = cleanSchoolBody(it.body);
+    return schCleanCache[it.id];
+  }
+
+  function schCleanSubject(subj) {
+    let s = String(subj || "").replace(/\s+/g, " ").trim();
+    let prev = "";
+    while (s && s !== prev) {
+      prev = s;
+      s = s.replace(/^(re|fw|fwd|aw|回覆|回复|答覆|轉寄|转发|轉送)\s*[:：]\s*/i, "")
+        .replace(/^(新作業|新功課|作業|功課|new assignment)\s*[:：\-–]\s*/i, "")
+        .replace(/^microsoft\s*teams\s*[:：\-–|]?\s*/i, "")
+        .replace(/^((你|您)有一項新作業|new assignment)\s*[:：\-–]?\s*/i, "")
+        .trim();
+    }
+    return s;
+  }
+
+  function schMeaningful(t) {
+    if (!t || t.length < 2) return false;
+    if (isSchBoiler(t)) return false;
+    if (/^(dear|hi|hello|good (morning|afternoon|evening)|各位|親愛的|敬啟者|致)/i.test(t)) return false;
+    if (/^(due|deadline|截止|到期|限期)/i.test(t)) return false;
+    if (/^[-=_*~#·.]{3,}$/.test(t)) return false;
+    const bare = t.replace(/\[連結\]/g, "").replace(/[\d\s\/\-:.,;!?()（）。，、！？：；「」『』\[\]【】~*_#|=+<>'"`·…]/g, "");
+    return bare.length >= 2;
+  }
+
+  /* Task title for a school mail: first meaningful content line (≤ 28 chars), else the (cleaned) subject */
+  function parseTeamsLike(it) {
+    const body = schCleanedBody(it);
+    const lines = body.split("\n");
+    let first = "";
+    for (let i = 0; i < lines.length; i++) {
+      const t = lines[i].trim().replace(/[:：]\s*$/, "");
+      if (schMeaningful(t)) { first = t; break; }
+    }
+    // Prefer the (cleaned) subject when it is specific; fall back to the first meaningful body line.
+    const cs = schCleanSubject(it.subject);
+    const generic = !cs || cs.length < 3 || /^(作業|功課|新作業|家課|assignment|homework|通知|notification|測驗|小測|quiz|test|訊息|message)(\s*(通知|提醒|通知信|reminder))?$/i.test(cs);
+    let title = "";
+    if (!generic) title = cs;
+    else if (first && first.length <= 28) title = first;
+    if (!title) title = first || "學校通知";
+    if (title.length > 40) title = title.slice(0, 39) + "…";
+    return { title: title, body: body };
+  }
+
+  function schDetectKind(text) {
+    if (/考試|統測|期考|\bexams?\b/i.test(text)) return "exam";
+    if (/測驗|小測|默書|評估|\bquiz(zes)?\b|\btests?\b|dictation/i.test(text)) return "quiz";
+    if (/功課|作業|家課|遞交|提交|截止|繳交|assignment|homework|submission|\bdue\b/i.test(text)) return "homework";
+    return "notice";
+  }
+
+  function schDetectSub(text) {
+    const rules = [
+      ["eng", /英國語文|英文|\benglish\b/i],
+      ["chi", /中文|中國語文|中國文學|語文|\bchinese\b/i],
+      ["eng", /\blang/i],
+      ["math", /數學|\bmaths?\b|\bmathematics\b|\bM[12]\b/i],
+      ["ict", /\bICT\b|資訊|電腦|編程/i],
+      ["bafs", /\bBAFS\b|企會財|會計|商業/i],
+      ["csd", /公社|公民|通識|\bCSD\b/i]
+    ];
+    for (let i = 0; i < rules.length; i++) if (rules[i][1].test(text)) return rules[i][0];
+    return "other";
+  }
+
+  function schMkYmd(y, m, d) {
+    y = Number(y); m = Number(m); d = Number(d);
+    if (!(y >= 2000 && y <= 2100 && m >= 1 && m <= 12 && d >= 1 && d <= 31)) return "";
+    const dt = new Date(y, m - 1, d, 0, 0, 0, 0);
+    if (dt.getMonth() !== m - 1 || dt.getDate() !== d) return "";
+    return ymd(dt);
+  }
+
+  /* Year missing → this year; > 120 days in the past rolls to next year; far-future (Dec mail read in Jan) rolls back */
+  function schNoYear(m, d, todayStr) {
+    const ty = Number(todayStr.slice(0, 4));
+    const c = schMkYmd(ty, m, d);
+    if (!c) return schMkYmd(ty + 1, m, d);
+    const dd = diffDays(todayStr, c);
+    if (dd < -120) return schMkYmd(ty + 1, m, d);
+    if (dd > 240) return schMkYmd(ty - 1, m, d) || c;
+    return c;
+  }
+
+  function schFullYear(y) {
+    const n = Number(y);
+    return n < 100 ? 2000 + n : n;
+  }
+
+  /* Returns "YYYY-MM-DD" or "" — explicit dates first, then 明天/今日-style words, then "before HH:MM" */
+  function schFindDue(text, baseYmd, todayStr) {
+    let work = String(text || "")
+      .replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+      .replace(/／/g, "/").replace(/：/g, ":")
+      .replace(/https?:\/\/\S+/g, " ");
+    const tiers = [[], [], []];
+    function take(re, tier, fn) {
+      work = work.replace(re, function () {
+        const a = Array.prototype.slice.call(arguments);
+        const ds = fn(a);
+        if (ds) tiers[tier].push({ i: a[a.length - 2], d: ds });
+        return String(a[0]).replace(/[^\n]/g, " ");
+      });
+    }
+    function mon(s) { return SCH_MON[String(s || "").slice(0, 3).toLowerCase()] || 0; }
+
+    take(/(^|[^\d])(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?!\d)/g, 0, function (a) { return schMkYmd(a[2], a[3], a[4]); });
+    take(/(?:(\d{4})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*[日號号]/g, 0, function (a) {
+      return a[1] ? schMkYmd(a[1], a[2], a[3]) : schNoYear(a[2], a[3], todayStr);
+    });
+    take(new RegExp("(^|[^\\d])(\\d{1,2})(?:st|nd|rd|th)?\\s+" + SCH_MON_RE + "\\b\\.?(?:,?\\s+(\\d{4}))?", "gi"), 0, function (a) {
+      const m = mon(a[3]);
+      return a[4] ? schMkYmd(a[4], m, a[2]) : schNoYear(m, a[2], todayStr);
+    });
+    take(new RegExp("\\b" + SCH_MON_RE + "\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b(?:,?\\s+(\\d{4}))?", "gi"), 0, function (a) {
+      const m = mon(a[1]);
+      return a[3] ? schMkYmd(a[3], m, a[2]) : schNoYear(m, a[2], todayStr);
+    });
+    take(/(^|[^\d\/])(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?![\d\/])/g, 0, function (a) {
+      return a[4] ? schMkYmd(schFullYear(a[4]), a[3], a[2]) : schNoYear(a[3], a[2], todayStr);
+    });
+    take(/後天|後日|day after tomorrow/gi, 1, function () { return addDays(baseYmd, 2); });
+    take(/明天|明日|聽日|听日|tomorrow/gi, 1, function () { return addDays(baseYmd, 1); });
+    take(/今日內|今日|今天|今晚/g, 1, function () { return baseYmd; });
+    take(/before\s+(\d{1,2}):(\d{2})|(\d{1,2}):(\d{2})\s*(?:或)?(?:之前|前)/gi, 2, function () { return baseYmd; });
+
+    let pastFallback = "";
+    for (let t = 0; t < tiers.length; t++) {
+      const list = tiers[t].filter(function (c) { return Math.abs(diffDays(todayStr, c.d)) <= 200; });
+      list.sort(function (x, y) { return x.i - y.i; });
+      for (let k = 0; k < list.length; k++) {
+        if (list[k].d >= todayStr) return list[k].d;
+        if (!pastFallback) pastFallback = list[k].d;
+      }
+    }
+    return pastFallback;
+  }
+
+  function summariseSchoolMail(msg) {
+    const todayStr = getTodayYmd();
+    const subj = String((msg && msg.subject) || "");
+    const body = cleanSchoolBody((msg && msg.body) || "");
+    const snippet = body.slice(0, 800);
+    const kind = schDetectKind(subj + "\n" + snippet);
+    let sub = schDetectSub(subj);
+    if (sub === "other") sub = schDetectSub(snippet);
+    const base = (msg && Number(msg.date) > 0) ? ymd(new Date(Number(msg.date))) : todayStr;
+    const due = schFindDue(subj + "\n" + body, base, todayStr);
+    const subName = (SUBJECTS[sub] || SUBJECTS.other).name;
+    let summary;
+    if (kind === "notice") {
+      summary = subName + " · 通知" + (due ? " · " + fmtMD(due) : "");
+    } else {
+      summary = subName + " · " + SCH_KIND_LABEL[kind] + " · " + (due ? fmtMD(due) + " 或之前" : "未見截止日");
+    }
+    return { kind: kind, sub: sub, due: due, summary: summary };
+  }
+
+  function schErrText(code) {
+    const c = String(code == null ? "" : code).trim();
+    const lc = c.toLowerCase();
+    if (!c) return "同步失敗，遲啲再試。";
+    if (lc.indexOf("not_connected") !== -1) return "未設定連結：按「設定」貼上 Apps Script 網址。";
+    if (lc.indexOf("bad_token") !== -1) return "Token 唔啱：網址最尾要有 ?t=" + SCH_TOKEN + "，同程式碼入面嘅 TOKEN 一樣。";
+    const hm = lc.match(/http[_\s-]?(\d{3})/);
+    if (hm) {
+      const n = Number(hm[1]);
+      if (n === 401 || n === 403) return "Google 拒絕存取（HTTP " + n + "）：部署時「存取權」要揀「所有人」，改完要重新部署。";
+      if (n === 404) return "搵唔到呢個網址（HTTP 404）：檢查係咪 /exec 結尾，或者重新部署再複製網址。";
+      if (n >= 500) return "Google 伺服器出錯（HTTP " + n + "），遲啲再試。";
+      return "同步失敗（HTTP " + n + "）：檢查網址再試。";
+    }
+    if (lc.indexOf("timeout") !== -1 || lc.indexOf("timed out") !== -1) return "連線逾時：檢查網絡，再按「同步」。";
+    if (/json|parse|html/.test(lc)) return "回傳唔係 JSON：多數係「存取權」唔係「所有人」，或者 Apps Script 未授權讀 Gmail。";
+    if (/network|unknownhost|unable to resolve|offline/.test(lc)) return "連唔到網絡，檢查 Wi-Fi／數據再試。";
+    return "同步失敗：" + c.slice(0, 80);
+  }
+
+  function startSchoolSync() {
+    if (schoolSyncing) return;
+    const b = schBridgeFn("schoolFetch");
+    const st = schoolStatusRead();
+    if (!b || !st || !st.connected) {
+      openSchoolSetupSheet();
+      return;
+    }
+    const sc = schoolSt();
+    schoolSyncing = true;
+    sc.err = "";
+    saveState();
+    if (activeTab === "school") render();
+    clearTimeout(schoolSyncTimer);
+    schoolSyncTimer = setTimeout(function () {
+      if (!schoolSyncing) return;
+      schoolSyncing = false;
+      schoolSt().err = schErrText("timeout");
+      saveState();
+      if (activeTab === "school") render();
+    }, 60000);
+    try {
+      b.schoolFetch();
+    } catch (_) {
+      schoolSyncing = false;
+      clearTimeout(schoolSyncTimer);
+      sc.err = "同步失敗：呢個 App 版本未支援，請更新 App。";
+      saveState();
+      if (activeTab === "school") render();
+    }
+  }
+
+  function maybeAutoSchoolSync() {
+    if (schoolAutoSynced || schoolSyncing || activeTab !== "school") return;
+    const st = schoolStatusRead();
+    if (!st || !st.connected) return;
+    const sc = schoolSt();
+    const last = sc.lastSync || st.lastSync || 0;
+    if (sc.items.length === 0 || Date.now() - last > 10 * 60000) {
+      schoolAutoSynced = true;
+      startSchoolSync();
+    }
+  }
+
+  /* Native → JS: called by the APK when AndroidBridge.schoolFetch() finishes */
+  window.__schoolCb = function (raw) {
+    const wasSyncing = schoolSyncing;
+    schoolSyncing = false;
+    clearTimeout(schoolSyncTimer);
+    const sc = schoolSt();
+    let res = null;
+    try { res = typeof raw === "string" ? JSON.parse(raw) : raw; } catch (_) { res = null; }
+    if (!res || typeof res !== "object") res = { ok: false, error: "bad_json" };
+
+    if (!res.ok) {
+      sc.err = schErrText(res.error);
+      saveState();
+      if (activeTab === "school") render();
+      return;
+    }
+
+    const msgs = Array.isArray(res.messages) ? res.messages : [];
+    const byId = {};
+    sc.items.forEach(function (it) { byId[it.id] = it; });
+    const freshIds = {};
+    msgs.forEach(function (m) {
+      if (!m || typeof m !== "object" || !m.id) return;
+      const id = String(m.id).slice(0, 80);
+      const read = Boolean(m.read);
+      const ex = byId[id];
+      if (ex) {
+        ex.read = read;   // keep status / taskId as the user left them
+        return;
+      }
+      let dt = Number(m.date);
+      if (!isFinite(dt) || dt <= 0) dt = Date.parse(m.date) || Date.now();
+      const item = {
+        id: id,
+        subject: String(m.subject || "").slice(0, 300),
+        from: String(m.from || "").slice(0, 200),
+        date: dt,
+        body: String(m.body || "").slice(0, 3000),
+        read: read,
+        status: read ? "read" : "new",
+        kind: "notice",
+        sub: "other",
+        due: "",
+        summary: "",
+        taskId: ""
+      };
+      const sm = summariseSchoolMail(item);
+      item.kind = sm.kind;
+      item.sub = sm.sub;
+      item.due = sm.due;
+      item.summary = sm.summary;
+      sc.items.push(item);
+      byId[id] = item;
+      freshIds[id] = 1;
+    });
+    sc.items.sort(function (a, b) { return b.date - a.date; });
+    if (sc.items.length > SCH_MAX_ITEMS) sc.items.length = SCH_MAX_ITEMS;
+    let freshCount = 0;
+    let freshUnread = 0;
+    sc.items.forEach(function (it) {
+      if (!freshIds[it.id]) return;
+      freshCount++;
+      if (it.status === "new") freshUnread++;
+    });
+    sc.lastSync = Date.now();
+    sc.err = "";
+    saveState();
+
+    if (activeTab === "school") {
+      render();
+      if (wasSyncing) showToast(freshCount ? "已同步 · " + freshCount + " 封新通知" : "已同步，冇新通知");
+    } else {
+      updateSchoolBadge();
+      if (freshUnread > 0) showToast("學校通知：" + freshUnread + " 封新未讀", 2400);
+    }
+  };
+
+  function renderSchoolCard(it, si, todayStr) {
+    const sub = SUBJECTS[it.sub] || SUBJECTS.other;
+    const isNew = it.status === "new";
+    const open = !!schoolOpen[it.id];
+    const task = it.taskId ? state.custom.filter(function (c) { return c.id === it.taskId; })[0] : null;
+    const added = it.status === "added" && !!task;
+    const body = schCleanedBody(it);
+    const snippet = body.replace(/\s+/g, " ").slice(0, 160);
+    const idAttr = esc(it.id);
+    let h = '<article class="card sch-card stagger' + (isNew ? " is-unread" : "") + (open ? " is-open" : "") +
+      '" style="--si:' + Math.min(si, 12) + '" data-sch-id="' + idAttr + '">';
+    h += '<button type="button" class="sch-hit" data-act="school-open" data-id="' + idAttr + '" aria-expanded="' + (open ? "true" : "false") + '">';
+    h += '<div class="sch-subject-line">' + (isNew ? '<span class="sch-dot" aria-label="未讀"></span>' : "") +
+      esc(String(it.subject || "").trim() || "（冇主旨）") + '</div>';
+    h += '<div class="sch-meta tabular">' + esc(schSenderName(it.from)) + (it.date ? " · " + schFmtStamp(it.date) : "") + '</div>';
+    h += '<div class="sch-tags">';
+    h += '<span class="sch-tag" style="--sub-color:var(' + sub.colorVar + ')">' + esc(sub.name) + '</span>';
+    h += '<span class="sch-tag k-' + esc(it.kind) + '">' + esc(SCH_KIND_LABEL[it.kind] || "通知") + '</span>';
+    if (it.due) {
+      const dd = diffDays(todayStr, it.due);
+      h += '<span class="sch-due' + (dd >= 0 && dd <= 2 ? " is-soon" : "") + '">' + fmtMD(it.due) + ' 前</span>';
+    }
+    h += '</div>';
+    h += '<div class="sch-snippet">' + esc(snippet || "（冇內文）") + '</div>';
+    h += '</button>';
+    h += '<div class="sch-body-wrap"><div class="sch-body-inner">' +
+      (open ? '<div class="sch-body">' + esc(body || "（冇內文）") + '</div>' : "") + '</div></div>';
+    if (added) h += '<div class="sch-added-line tabular">已加入 計劃 ' + fmtMD(task.date) + '</div>';
+    h += '<div class="sch-actions">';
+    if (added) {
+      h += '<button type="button" class="sch-btn is-done" disabled>✓ 已加入</button>';
+    } else {
+      h += '<button type="button" class="sch-btn ink" data-act="school-add" data-id="' + idAttr + '">加入計劃</button>';
+    }
+    if (isNew) h += '<button type="button" class="sch-btn" data-act="school-read" data-id="' + idAttr + '">已讀</button>';
+    h += '<button type="button" class="sch-btn ghost" data-act="school-hide" data-id="' + idAttr + '">唔要</button>';
+    h += '</div></article>';
+    return h;
+  }
+
+  function renderSchoolScreen() {
+    const sc = schoolSt();
+    const todayStr = getTodayYmd();
+    const hasBridge = !!schBridgeFn("schoolStatus");
+    const st = schoolStatusRead();
+    const connected = !!(st && st.connected);
+    const lastSync = sc.lastSync || (st && st.lastSync) || 0;
+    const visible = sc.items.filter(function (it) { return it.status !== "hidden"; });
+    const unread = visible.filter(function (it) { return it.status === "new"; }).length;
+
+    let h = '<header class="page-head stagger" style="--si:0"><div class="sch-head-row"><div>';
+    h += '<h1 class="page-title">學校通知</h1>';
+    h += '<div class="page-stat tabular">' +
+      (connected ? "Gmail 連結 · " + (lastSync ? "上次同步 " + schFmtStamp(lastSync) : "未同步過") : "未連結 Gmail") + '</div>';
+    if (!hasBridge) h += '<p class="sch-muted">只喺 Android App 版本先連接到 Gmail</p>';
+    h += '</div><div class="sch-head-btns">';
+    h += '<button type="button" class="sch-btn ink" data-act="school-sync"' + (schoolSyncing ? " disabled" : "") + '>' +
+      (schoolSyncing ? "同步中…" : "同步") + '</button>';
+    h += '<button type="button" class="sch-btn" data-act="school-setup">設定</button>';
+    h += '</div></div></header>';
+
+    if (sc.err) h += '<div class="sch-err stagger" style="--si:1" role="alert">' + esc(sc.err) + '</div>';
+
+    if (!connected) {
+      h += '<section class="card sch-setup-card stagger" style="--si:1">';
+      h += '<h2 class="sch-setup-title">連結 Gmail，自動收學校通知</h2>';
+      h += '<ol class="sch-steps">';
+      h += '<li>打開 script.google.com</li>';
+      h += '<li>新增專案 → 貼上程式碼（喺「設定連結」入面複製）</li>';
+      h += '<li>部署 → 網頁應用程式 → 執行身分「我」→ 存取權「所有人」→ 複製網址 → 貼落嚟</li>';
+      h += '</ol><div class="sch-setup-btns">';
+      h += '<button type="button" class="btn-outline" data-act="school-open-script">開啟 script.google.com</button>';
+      h += '<button type="button" class="btn-primary" data-act="school-setup">設定連結</button>';
+      h += '</div></section>';
+      if (!sc.items.length) return h;
+    }
+
+    h += '<div class="filter-row stagger" style="--si:2" role="tablist">';
+    SCH_FILTERS.forEach(function (f) {
+      h += '<button class="filter-tab' + (sc.filter === f.k ? " active" : "") + '" data-act="school-filter" data-filter="' + f.k + '">' +
+        f.label + (f.k === "unread" && unread ? '<span class="sch-filter-count">' + unread + '</span>' : "") + '</button>';
+    });
+    h += '</div>';
+
+    const list = visible.filter(function (it) {
+      if (sc.filter === "all") return true;
+      if (sc.filter === "unread") return it.status === "new";
+      return it.kind === sc.filter;
+    }).sort(function (a, b) { return b.date - a.date; });
+
+    if (!visible.length) {
+      h += '<div class="empty-box stagger" style="--si:3">未有通知。按『同步』試下。</div>';
+    } else if (!list.length) {
+      h += '<div class="empty-box stagger" style="--si:3">呢個分類未有嘢。</div>';
+    } else {
+      list.forEach(function (it, i) { h += renderSchoolCard(it, i + 3, todayStr); });
+    }
+    return h;
+  }
+
+  function schFindCardEl(id) {
+    const cards = document.querySelectorAll("#main-view .sch-card");
+    for (let i = 0; i < cards.length; i++) if (cards[i].getAttribute("data-sch-id") === id) return cards[i];
+    return null;
+  }
+
+  /* Expand / collapse one card in place (no full re-render → no stagger replay, height eases open) */
+  function toggleSchoolCard(id) {
+    const it = findSchoolItem(id);
+    if (!it) return;
+    const open = !schoolOpen[id];
+    if (open) schoolOpen[id] = true; else delete schoolOpen[id];
+    const card = schFindCardEl(id);
+    if (!card) { render(); return; }
+    const inner = card.querySelector(".sch-body-inner");
+    const hit = card.querySelector(".sch-hit");
+    if (open) {
+      if (inner && !inner.firstChild) inner.innerHTML = '<div class="sch-body">' + esc(schCleanedBody(it) || "（冇內文）") + '</div>';
+      void card.offsetWidth;
+      card.classList.add("is-open");
+    } else {
+      card.classList.remove("is-open");
+    }
+    if (hit) hit.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function schoolAddTask(id) {
+    const it = findSchoolItem(id);
+    if (!it) return;
+    if (it.status === "added" && it.taskId && state.custom.some(function (c) { return c.id === it.taskId; })) {
+      showToast("已經加咗入計劃");
+      return;
+    }
+    const todayStr = getTodayYmd();
+    const date = (it.due && it.due >= todayStr) ? it.due : todayStr;
+    const kind = it.kind;
+    const cleanTitle = parseTeamsLike(it).title;
+    const prefix = kind === "notice" ? "睇學校通知：" : (kind === "homework" ? "做功課：" : kind === "quiz" ? "溫測驗：" : "溫考試：");
+    const min = kind === "exam" ? 90 : kind === "quiz" ? 45 : kind === "homework" ? 30 : 15;
+    const task = {
+      id: "c_sch_" + Date.now(),
+      date: date,
+      slot: "custom",
+      sub: (it.sub === "other" ? "other" : it.sub),
+      title: prefix + cleanTitle,
+      min: min,
+      pts: 5 * Math.round((10 + min * 0.4) / 5),
+      detail: "來自學校通知：" + String(it.subject || "").trim(),
+      repeat: "none",
+      weekdays: [],
+      until: ""
+    };
+    state.custom.push(task);
+    it.status = "added";
+    it.taskId = task.id;
+    if (DAY_MAP[date]) {
+      openStages[getStageForDate(date).id] = true;
+      openPlanDays[date] = true;
+    }
+    saveState();
+    render();
+    showToast("已加入 " + fmtMD(date) + " 計劃");
+  }
+
+  function schoolSetStatus(id, status) {
+    const it = findSchoolItem(id);
+    if (!it) return;
+    if (status === "read" && it.status !== "new") return;
+    it.status = status;
+    if (status === "hidden") delete schoolOpen[id];
+    saveState();
+    render();
+  }
+
+  function openSchoolSetupSheet() {
+    const sc = schoolSt();
+    const st = schoolStatusRead();
+    const connected = !!(st && st.connected);
+    const hasBridge = !!schBridgeFn("schoolSetConfig");
+    openSheet(
+      '<div class="drag-handle"></div>' +
+      '<div class="sheet-head"><h2 class="sheet-title">連結 Gmail（學校通知）</h2>' +
+        '<button class="btn-text" data-act="close-sheet">關閉</button></div>' +
+      '<p class="sch-sheet-note">App 唔會登入你個 Google 帳戶。你喺自己嘅 Google 帳戶整一個 Apps Script 網頁應用，佢幫手讀 Gmail 再回傳 JSON；連結入面有私密 token，唔好俾人。</p>' +
+      (hasBridge ? "" : '<p class="sch-muted" style="margin-bottom:10px">只喺 Android App 版本先連接到 Gmail</p>') +
+      '<div class="field"><label>Apps Script 程式碼</label>' +
+        '<pre class="sch-code" id="school-code">' + esc(SCH_SCRIPT_CODE) + '</pre>' +
+        '<button type="button" class="btn-outline" data-act="school-copy-code">複製程式碼</button>' +
+      '</div>' +
+      '<div class="field"><label for="school-url">網頁應用程式網址</label>' +
+        '<input type="text" id="school-url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" ' +
+          'placeholder="https://script.google.com/macros/s/…/exec?t=' + SCH_TOKEN + '" value="' + esc(sc.url || "") + '">' +
+      '</div>' +
+      '<div class="sch-sheet-btns">' +
+        '<button type="button" class="btn-primary" data-act="school-save-url">儲存並同步</button>' +
+        (connected ? '<button type="button" class="btn-outline danger" data-act="school-clear">解除連結</button>' : "") +
+      '</div>' +
+      '<p class="weak-hint">同步會讀取你 bmkc221034@gmail.com 嘅收件匣（最近 45 日、最多 30 封）。</p>'
+    );
+  }
+
+  function schoolCopyCode() {
+    let ok = false;
+    const b = schBridgeFn("copyText");
+    if (b) {
+      try { b.copyText(SCH_SCRIPT_CODE); ok = true; } catch (_) { ok = false; }
+    }
+    if (!ok) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = SCH_SCRIPT_CODE;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (_) { ok = false; }
+    }
+    if (!ok) {
+      try {
+        const pre = document.getElementById("school-code");
+        const sel = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch (_) {}
+      showToast("複製唔到，已選取程式碼，請長按複製", 2400);
+      return;
+    }
+    showToast("已複製");
+  }
+
+  function schoolSaveUrl() {
+    const el = document.getElementById("school-url");
+    let v = el ? el.value.trim() : "";
+    if (v.indexOf("https://script.google.com/") !== 0) {
+      showToast("網址要以 https://script.google.com/ 開頭", 2400);
+      if (el) el.focus();
+      return;
+    }
+    if (!/[?&]t=/.test(v)) v += (v.indexOf("?") === -1 ? "?" : "&") + "t=" + SCH_TOKEN;
+    const sc = schoolSt();
+    sc.url = v.slice(0, 500);
+    sc.err = "";
+    saveState();
+    const b = schBridgeFn("schoolSetConfig");
+    let ok = false;
+    if (b) {
+      try { b.schoolSetConfig(sc.url); ok = true; } catch (_) { ok = false; }
+    }
+    closeSheet();
+    if (!ok) {
+      render();
+      showToast(b ? "儲存唔到連結，再試一次" : "已記低網址 · 只喺 Android App 版本先連接到 Gmail", 2600);
+      return;
+    }
+    schoolAutoSynced = true;
+    if (activeTab !== "school") {
+      activeTab = "school";
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+    render();
+    startSchoolSync();
+  }
+
+  function schoolClearLink() {
+    const b = schBridgeFn("schoolClear");
+    if (b) {
+      try { b.schoolClear(); } catch (_) {}
+    }
+    const sc = schoolSt();
+    sc.url = "";
+    sc.err = "";
+    saveState();
+    closeSheet();
+    render();
+  }
+
+  function schoolOpenScriptSite() {
+    const url = "https://script.google.com/";
+    const b = schBridgeFn("openUrl");
+    if (b) {
+      try { b.openUrl(url); return; } catch (_) {}
+    }
+    try { window.open(url, "_blank", "noopener"); } catch (_) {}
+  }
+
   /* ── Main Render ── */
   function render() {
     const main = document.getElementById("main-view");
@@ -6429,6 +7570,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         misBadge.hidden = true;
       }
     }
+    updateSchoolBadge();
 
     tabBtns.forEach(function (btn) {
       btn.classList.toggle("active", btn.getAttribute("data-tab") === activeTab);
@@ -6444,16 +7586,20 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       main.innerHTML = renderPlanScreen();
     } else if (activeTab === "mistake") {
       main.innerHTML = renderMistakeScreen();
+    } else if (activeTab === "school") {
+      main.innerHTML = renderSchoolScreen();
     } else {
       main.innerHTML = renderProgressScreen();
     }
 
+    const enteringSchool = activeTab === "school" && lastRenderedTab !== "school";
     if (lastRenderedTab !== activeTab) {
       main.classList.remove("view-enter");
       void main.offsetWidth;
       main.classList.add("view-enter");
       lastRenderedTab = activeTab;
     }
+    if (enteringSchool) setTimeout(maybeAutoSchoolSync, 120);
 
     // Animate score numbers if on 今日
     if (activeTab === "today") {
@@ -7703,6 +8849,56 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       }
       case "open-custom": {
         openCustomSheet(btn.getAttribute("data-date"));
+        break;
+      }
+      case "school-sync": {
+        startSchoolSync();
+        break;
+      }
+      case "school-setup": {
+        openSchoolSetupSheet();
+        break;
+      }
+      case "school-open-script": {
+        schoolOpenScriptSite();
+        break;
+      }
+      case "school-filter": {
+        const f = btn.getAttribute("data-filter") || "all";
+        const sc = schoolSt();
+        if (sc.filter !== f) {
+          sc.filter = f;
+          saveState();
+          render();
+        }
+        break;
+      }
+      case "school-open": {
+        toggleSchoolCard(btn.getAttribute("data-id"));
+        break;
+      }
+      case "school-add": {
+        schoolAddTask(btn.getAttribute("data-id"));
+        break;
+      }
+      case "school-read": {
+        schoolSetStatus(btn.getAttribute("data-id"), "read");
+        break;
+      }
+      case "school-hide": {
+        schoolSetStatus(btn.getAttribute("data-id"), "hidden");
+        break;
+      }
+      case "school-copy-code": {
+        schoolCopyCode();
+        break;
+      }
+      case "school-save-url": {
+        schoolSaveUrl();
+        break;
+      }
+      case "school-clear": {
+        schoolClearLink();
         break;
       }
       case "close-sheet": {

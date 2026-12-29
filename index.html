@@ -3647,6 +3647,14 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   border-style: dashed;
 }
 
+.task-slot-line {
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+  margin: 2px 0 3px;
+}
+
 /* ── 守衛上鎖 ── */
 .guard-box.is-locked {
   border-style: solid;
@@ -5464,6 +5472,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     html += '<span class="chk-box"><svg class="chk-svg" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
     html += '</button>';
     html += '<div class="task-main">';
+    if (opts.slotLabel) html += '<div class="task-slot-line">' + esc(opts.slotLabel) + '</div>';
     html += '<div class="task-title-row">';
     html += '<div class="task-title"><span class="task-title-text">' + esc(task.title) + '</span></div>';
     if (isDone) {
@@ -5930,7 +5939,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
           matchingDaysHtml += '<div class="empty-box">呢日冇符合篩選嘅任務。</div>';
         } else {
           filtered.forEach(function (t) {
-            matchingDaysHtml += renderTaskCard(t, { showLate: d.date < todayStr });
+            matchingDaysHtml += renderTaskCard(t, { showLate: d.date < todayStr, slotLabel: getSlotLabel(d.date, t.slot) });
           });
         }
         matchingDaysHtml += '<button class="ghost-add-btn" data-act="open-custom" data-date="' + d.date + '">＋ 加一件</button>';

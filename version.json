@@ -1,7 +1,7 @@
 {
-  "versionCode": 16,
-  "versionName": "1.7.1",
-  "apk": "https://edwinguan11.github.io/sprint/sprint-1.7.1.apk",
+  "versionCode": 17,
+  "versionName": "1.8.0",
+  "apk": "https://edwinguan11.github.io/sprint/sprint-1.8.0.apk",
   "web": "https://edwinguan11.github.io/sprint/",
-  "notes": "1.7.1：\n· 學校分頁只顯示學校相關通知（bmkc.edu.hk、Teams 作業／測驗／考試）；驗證碼、廣告、Teams 聊天通知收入「其他郵件」\n· 過咗期嘅截止日唔再顯示"
+  "notes": "1.8.0：\n· 重排 12/30–1/7 衝刺時間表（補回上海 9 篇／ICT 閃卡／BAFS 心算）\n· 12/30–1/3 假期：每日 5 格（09:00 數學｜11:00 第二科｜14:00 主攻｜15:45 短練｜20:30 中文 9 篇回想）\n· 1/4–1/7 返學：17:00 數學 60 分｜19:00 第二科 60 分｜20:30 中文回想 45 分\n· 每張任務卡顯示建議時間；計劃頁同日加時間標籤\n· 限時卷之後一定有「對卷」格；1/7 考前一晚全部輕量"
 }

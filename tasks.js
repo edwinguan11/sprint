@@ -9,10 +9,12 @@ window.PLAN = {
       slots: { core: "時段一 · 核心伏案", side: "時段二 · 副科重點", prep: "時段三 · 準備短練" } },
     { id: 2, from: "2026-12-23", to: "2026-12-28", name: "第二階段 · 上海交流團", note: "每日只做 30–45 分鐘流動記憶（主攻中文 9 篇）＋ 30 分鐘晚間輕量總結。",
       slots: { travel: "車程 · 離線流動記憶", evening: "晚間 · 輕量回想總結" } },
-    { id: 3, from: "2026-12-29", to: "2027-01-07", name: "第三階段 · 返港衝刺", note: "全面轉入計時試卷實戰，最後 3 日收窄至錯題簿與核心定理。",
-      slots: { core: "時段一 · 核心主攻", side: "時段二 · 副科操練", keep: "時段三 · 維持手感" } },
-    { id: 4, from: "2027-01-08", to: "2027-01-20", name: "第四階段 · 考試週應戰", note: "考完即放低，下午只做當日重點；早睡，保持頭腦清醒。",
-      slots: { after: "下午 · 晚間溫習", prep: "休息 · 準備" } }
+    { id: 3, from: "2026-12-29", to: "2027-01-03", name: "第三階段 · 返港衝刺（假期 · 全日）", note: "12/30–1/3 仲放假：每日 5 格（09:00 數學 → 11:00 第二科 → 14:00 主攻 → 15:45 短練 → 20:30 中文 9 篇回想）。12/23–28 上海欠落嘅 9 篇、ICT 閃卡、BAFS 心算已攤分入呢 5 日。1/1 限時數學卷一、1/2 限時卷二 MC、1/3 中文卷二。",
+      slots: { core: "09:00–10:30 · 核心（數學）", side: "11:00–12:00 · 第二科", mid: "14:00–15:30 · 下午主攻", keep: "15:45–16:30 · 短練", eve: "20:30–21:15 · 晚間回想（合書）", prep: "晚上 · 準備" } },
+    { id: 4, from: "2027-01-04", to: "2027-01-07", name: "第四階段 · 返學日衝刺（放學後）", note: "1/4–1/7 要返學：放學 17:00 先做數學 60 分，晚飯後 19:00 第二科 60 分，20:30 中文 9 篇回想 45 分；21:15 後休息，22:30 上床。1/7 考前一晚全部輕量。",
+      slots: { side: "17:00–18:00 · 放學返嚟：數學（先做最硬）", mid: "19:00–20:00 · 晚飯後：第二科", eve: "20:30–21:15 · 晚間回想（中文 9 篇）", prep: "晚上 · 準備" } },
+    { id: 5, from: "2027-01-08", to: "2027-01-20", name: "第五階段 · 考試週應戰", note: "考完即放低，下午只做當日重點；早睡，保持頭腦清醒。",
+      slots: { after: "考後／下午 · 休息夠先做（約 14:30 起）", prep: "晚上 · 早睡準備（22:30 上床）" } }
   ],
   exams: [
     { date: "2027-01-08", name: "數學 卷一及卷二", time: "8:30–11:45", room: "", note: "卷一 8:30–10:00，卷二 10:30–11:45，中間休 30 分鐘" },
@@ -86,104 +88,112 @@ window.PLAN = {
       { id: "d1228a", slot: "travel", sub: "chi", min: 40, pts: 25, title: "中文：9 篇指定篇章總快測，標記遺忘語譯" },
       { id: "d1228b", slot: "evening", sub: "prep", min: 30, pts: 20, title: "休息收拾，睡前 15m 略讀數學圓定理及三角公式表" }
     ]},
-    /* ── 第三階段 12/29–1/7 ── */
-    { date: "2026-12-29", stage: 3, exams: [], tasks: [
-      { id: "d1229a", slot: "core", sub: "math", min: 90, pts: 45, title: "數學：4B Ch.10 續三角（2D/3D、正餘弦、方位角）" },
-      { id: "d1229b", slot: "side", sub: "chi", min: 60, pts: 35, title: "中文：卷二甲部實用文格式 ＋ 寫 2 篇大綱" },
-      { id: "d1229c", slot: "keep", sub: "bafs", min: 45, pts: 30, title: "BAFS：合夥 ＋ 分配帳 ＋ 往來帳" }
-    ]},
+    /* ── 第三階段 12/29–1/3（假期・全日）＋ 第四階段 1/4–1/7（返學・放學後） ── */
+    { date: "2026-12-29", stage: 3, exams: [], tasks: [] },
     { date: "2026-12-30", stage: 3, exams: [], tasks: [
-      { id: "d1230a", slot: "core", sub: "math", min: 90, pts: 45, title: "數學：初中（聯立／百分法／幾何）＋ 重做 Ch.1–4 錯題" },
-      { id: "d1230b", slot: "side", sub: "ict", min: 60, pts: 35, title: "ICT：限時手寫 D1–D6 追蹤表及偽代碼" },
-      { id: "d1230c", slot: "keep", sub: "eng", min: 45, pts: 30, title: "英文：限時卷一閱讀 Part A+B" }
+      { id: "d1230a", slot: "core", sub: "math", min: 90, pts: 45, title: "數學：4B Ch.10 續三角（2D／3D、正餘弦定理、方位角）", detail: "新課題，由基本例題慢慢砌；如果老師講明唔考就轉做錯題簿最弱課題。" },
+      { id: "d1230b", slot: "side", sub: "chi", min: 60, pts: 35, title: "中文：《論語·論仁論孝論君子》＋《魚我所欲也》（睇語譯 → 合書講一次）", detail: "補回上海期間欠落嘅 9 篇。" },
+      { id: "d1230c", slot: "mid", sub: "ict", min: 90, pts: 45, title: "ICT：D1–D2（IPO、流程圖、手寫偽代碼）＋ B1 閃卡（機器架構、CPU、記憶體）" },
+      { id: "d1230d", slot: "keep", sub: "eng", min: 45, pts: 30, title: "英文：卷三聆聽 Part A（第 1 份，戴耳機計時）" },
+      { id: "d1230e", slot: "eve", sub: "chi", min: 45, pts: 30, title: "回想：默寫《論語》名句 ＋ 口述《魚我所欲也》主旨（合書）" }
     ]},
     { date: "2026-12-31", stage: 3, exams: [], tasks: [
-      { id: "d1231a", slot: "core", sub: "chi", min: 90, pts: 45, title: "中文：限時卷二乙部命題作文（70%，3 選 1）" },
-      { id: "d1231b", slot: "side", sub: "bafs", min: 60, pts: 35, title: "BAFS：完整合夥財務報表（損益表＋SOFP）" },
-      { id: "d1231c", slot: "keep", sub: "eng", min: 45, pts: 30, title: "英文：卷三聆聽 Part A 練習" }
+      { id: "d1231a", slot: "core", sub: "math", min: 90, pts: 45, title: "數學：初中弱項（聯立／百分法／幾何）＋ Ch.1–2 圓的性質、切線重溫" },
+      { id: "d1231b", slot: "side", sub: "chi", min: 60, pts: 35, title: "中文：《勸學》＋《師說》（段旨、主旨、名句）" },
+      { id: "d1231c", slot: "mid", sub: "bafs", min: 90, pts: 45, title: "BAFS：合夥＋分配帳＋往來帳；尾 20 分鐘心算自測（折舊／NRV／加成 vs 毛利率）", detail: "心算自測係上海期間欠落嘅。" },
+      { id: "d1231d", slot: "keep", sub: "ict", min: 45, pts: 30, title: "ICT：B2 閃卡（網絡、互聯網）＋ B3 閃卡（系統軟件、OS）" },
+      { id: "d1231e", slot: "eve", sub: "chi", min: 45, pts: 30, title: "回想：《師說》結構口述 ＋ 快掃《論語》《魚我所欲也》" }
     ]},
     { date: "2027-01-01", stage: 3, exams: [], tasks: [
-      { id: "d0101a", slot: "core", sub: "math", min: 90, pts: 45, title: "數學：完整限時卷一（1.5h）＋ 對卷" },
-      { id: "d0101b", slot: "side", sub: "chi", min: 60, pts: 35, title: "中文：完整限時卷一閱讀（含 9 篇）" },
-      { id: "d0101c", slot: "keep", sub: "csd", min: 45, pts: 30, title: "公社：查閱範圍並整理主題重點" }
+      { id: "d0101a", slot: "core", sub: "math", min: 90, pts: 45, title: "數學：限時卷一（1.5 小時）— 計時器一響即停筆", detail: "未做完都照對卷。" },
+      { id: "d0101b", slot: "side", sub: "math", min: 60, pts: 35, title: "數學：對卷 ＋ 錯題簿（錯嘅抄低：不等號／實虛線／漏寫理由）" },
+      { id: "d0101c", slot: "mid", sub: "chi", min: 90, pts: 45, title: "中文：《岳陽樓記》精讀（景物描寫、抒情、寫作手法）" },
+      { id: "d0101d", slot: "keep", sub: "ict", min: 45, pts: 30, title: "ICT：D3–D4（迴圈、陣列、off-by-one）＋ 手寫追蹤表" },
+      { id: "d0101e", slot: "eve", sub: "chi", min: 45, pts: 30, title: "回想：合書講《岳陽樓記》主旨同兩句名句" }
     ]},
     { date: "2027-01-02", stage: 3, exams: [], tasks: [
-      { id: "d0102a", slot: "core", sub: "math", min: 90, pts: 45, title: "數學：完整限時卷二 MC（1h15m）＋ 錯題簿" },
-      { id: "d0102b", slot: "side", sub: "chi", min: 60, pts: 35, title: "中文：完整限時試寫 1 篇甲部實用文" },
-      { id: "d0102c", slot: "keep", sub: "eng", min: 45, pts: 30, title: "英文：限時卷二寫作（200+400 字 speech）" }
+      { id: "d0102a", slot: "core", sub: "math", min: 90, pts: 45, title: "數學：限時卷二 MC（75 分）＋ 即場對卷" },
+      { id: "d0102b", slot: "side", sub: "chi", min: 60, pts: 35, title: "中文：丙組三詩《山居秋暝》《月下獨酌》《登樓》（意象、情感、手法）" },
+      { id: "d0102c", slot: "mid", sub: "bafs", min: 90, pts: 45, title: "BAFS：完整合夥財務報表（損益表＋財務狀況表）" },
+      { id: "d0102d", slot: "keep", sub: "eng", min: 45, pts: 30, title: "英文：卷三綜合 Part B 資料檔" },
+      { id: "d0102e", slot: "eve", sub: "chi", min: 45, pts: 30, title: "回想：三首詩默寫名句 ＋ 講出三首情感分別" }
     ]},
     { date: "2027-01-03", stage: 3, exams: [], tasks: [
-      { id: "d0103a", slot: "core", sub: "math", min: 90, pts: 45, title: "數學：專項特訓最弱 2 個課題" },
-      { id: "d0103b", slot: "side", sub: "bafs", min: 60, pts: 35, title: "BAFS：限時綜合題（折舊＋存貨＋加成＋合夥）" },
-      { id: "d0103c", slot: "keep", sub: "eng", min: 45, pts: 30, title: "英文：限時卷三綜合 Part B 資料檔" }
+      { id: "d0103a", slot: "core", sub: "math", min: 90, pts: 45, title: "數學：專項特訓最弱 2 個課題（揀錯題簿最多嗰兩類）" },
+      { id: "d0103b", slot: "side", sub: "chi", min: 60, pts: 35, title: "中文：《廉頗藺相如列傳》上（情節、人物關係圖）" },
+      { id: "d0103c", slot: "mid", sub: "chi", min: 90, pts: 45, title: "中文：《廉頗藺相如列傳》下（寫作手法、人物分析）＋ 單元六論證手法" },
+      { id: "d0103d", slot: "keep", sub: "ict", min: 45, pts: 30, title: "ICT：D5–D6（追蹤表、除錯、人手模擬執行程式碼）" },
+      { id: "d0103e", slot: "eve", sub: "chi", min: 45, pts: 30, title: "回想：9 篇總快測 —— 標記遺忘語譯／名句，抄入錯題本", detail: "呢個係 1/11 中文卷一嘅底。" }
     ]},
-    { date: "2027-01-04", stage: 3, exams: [], tasks: [
-      { id: "d0104a", slot: "core", sub: "math", min: 90, pts: 45, title: "數學：第二份卷一重點題 ＋ 卷二 MC 衝刺" },
-      { id: "d0104b", slot: "side", sub: "chi", min: 60, pts: 35, title: "中文：重做較弱論說／詩歌題 ＋ 背名句" },
-      { id: "d0104c", slot: "keep", sub: "eng", min: 45, pts: 30, title: "英文：口試 10m 準備 ＋ 1m 回應" }
+    { date: "2027-01-04", stage: 4, exams: [], tasks: [
+      { id: "d0104a", slot: "side", sub: "math", min: 60, pts: 35, title: "數學：4A Ch.5 續多項式 ＋ 4B Ch.9 變分 重點題", detail: "放學返嚟趁未累，先做最硬。" },
+      { id: "d0104b", slot: "mid", sub: "chi", min: 60, pts: 35, title: "中文：單元六論證手法 ＋ 單元七 重點 ＋ 重做較弱題" },
+      { id: "d0104c", slot: "eve", sub: "chi", min: 45, pts: 30, title: "9 篇回想 —— 乙組三篇（師說／岳陽樓記／廉頗藺相如列傳）" }
     ]},
-    { date: "2027-01-05", stage: 3, exams: [], tasks: [
-      { id: "d0105a", slot: "core", sub: "math", min: 90, pts: 45, title: "數學：最後總掃描公式與定理" },
-      { id: "d0105b", slot: "side", sub: "ict", min: 60, pts: 35, title: "ICT：D5–D6 追蹤表陷阱 ＋ B1–B3 弱項" },
-      { id: "d0105c", slot: "keep", sub: "csd", min: 45, pts: 30, title: "公社：核心術語及資料回應操練" }
+    { date: "2027-01-05", stage: 4, exams: [], tasks: [
+      { id: "d0105a", slot: "side", sub: "math", min: 60, pts: 35, title: "數學：5A Ch.3–4 不等式／線性規劃 重點題", detail: "如老師講明唔考線性規劃 → 改做錯題簿最弱 2 課題。" },
+      { id: "d0105b", slot: "mid", sub: "chi", min: 60, pts: 35, title: "中文：限時卷二 —— 1 篇甲部實用文（45 分）＋ 乙部命題作文大綱" },
+      { id: "d0105c", slot: "eve", sub: "chi", min: 45, pts: 30, title: "9 篇回想 —— 甲組三篇 ＋ 丙組三詩（默名句）" }
     ]},
-    { date: "2027-01-06", stage: 3, exams: [], tasks: [
-      { id: "d0106a", slot: "core", sub: "chi", min: 90, pts: 45, title: "中文：重溫乙部作文大綱與過渡句" },
-      { id: "d0106b", slot: "side", sub: "math", min: 60, pts: 35, title: "數學：只重做錯題簿（不等號／實虛線／理由）" },
-      { id: "d0106c", slot: "keep", sub: "prep", min: 45, pts: 30, title: "執齊計數機、間尺、圓規、量角器" }
+    { date: "2027-01-06", stage: 4, exams: [], tasks: [
+      { id: "d0106a", slot: "side", sub: "math", min: 60, pts: 35, title: "數學：錯題簿 ＋ 公式定理總掃描（唔開新卷）" },
+      { id: "d0106b", slot: "mid", sub: "eng", min: 60, pts: 35, title: "英文：限時卷二寫作（Part A 200 字 ＋ Part B speech 大綱）" },
+      { id: "d0106c", slot: "eve", sub: "chi", min: 45, pts: 30, title: "9 篇回想 —— 今日只讀最唔熟 3 篇" },
+      { id: "d0106d", slot: "prep", sub: "prep", min: 15, pts: 15, title: "準備：執齊計數機、間尺、圓規、量角器、准考證" }
     ]},
-    { date: "2027-01-07", stage: 3, exams: [], tasks: [
-      { id: "d0107a", slot: "core", sub: "math", min: 60, pts: 35, title: "數學（輕量）：略看錯題簿，不做新卷" },
-      { id: "d0107b", slot: "side", sub: "chi", min: 60, pts: 35, title: "中文（輕量）：翻閱 9 篇語譯及核心論點" },
-      { id: "d0107c", slot: "keep", sub: "prep", min: 30, pts: 20, title: "早睡（翌日 8:30 數學開考）" }
+    { date: "2027-01-07", stage: 4, exams: [], tasks: [
+      { id: "d0107a", slot: "side", sub: "math", min: 45, pts: 30, title: "數學（輕量）：錯題簿 ＋ 公式表，唔做新卷" },
+      { id: "d0107b", slot: "mid", sub: "eng", min: 45, pts: 30, title: "英文（輕量）：卷三 20 分鐘聆聽熱身 ＋ 口試 1 分鐘回應" },
+      { id: "d0107c", slot: "eve", sub: "chi", min: 45, pts: 30, title: "中文（輕量）：9 篇語譯及核心論點快覽" },
+      { id: "d0107d", slot: "prep", sub: "prep", min: 15, pts: 15, title: "準備：執書包（准考證、文具、水）＋ 22:30 上床", detail: "聽日 8:30 數學卷一；唔好開新課題，早啲瞓。" }
     ]},
-    /* ── 第四階段 1/8–1/20 考試週 ── */
-    { date: "2027-01-08", stage: 4, exams: ["2027-01-08"], tasks: [
+    /* ── 第五階段 1/8–1/20 考試週 ── */
+    { date: "2027-01-08", stage: 5, exams: ["2027-01-08"], tasks: [
       { id: "d0108a", slot: "after", sub: "chi", min: 60, pts: 35, title: "中文：甲組及乙組篇章深度回想（名句、語譯、主旨）", detail: "考完數學休息 2 小時後再做。" }
     ]},
-    { date: "2027-01-09", stage: 4, exams: [], tasks: [
+    { date: "2027-01-09", stage: 5, exams: [], tasks: [
       { id: "d0109a", slot: "after", sub: "chi", min: 60, pts: 35, title: "中文：丙組三詩 ＋ 單元六／七 重點" },
       { id: "d0109b", slot: "after", sub: "chi", min: 60, pts: 35, title: "中文：限時 1 篇甲部實用文 ＋ 溫乙部大綱" }
     ]},
-    { date: "2027-01-10", stage: 4, exams: [], tasks: [
+    { date: "2027-01-10", stage: 5, exams: [], tasks: [
       { id: "d0110a", slot: "after", sub: "chi", min: 45, pts: 30, title: "中文（輕）：9 篇及實用文格式快覽" },
       { id: "d0110b", slot: "after", sub: "eng", min: 30, pts: 20, title: "英文卷三：30m 核對資料檔格式" },
       { id: "d0110c", slot: "prep", sub: "prep", min: 15, pts: 15, title: "早睡（翌日 8:30 中文卷一）" }
     ]},
-    { date: "2027-01-11", stage: 4, exams: ["2027-01-11"], tasks: [
+    { date: "2027-01-11", stage: 5, exams: ["2027-01-11"], tasks: [
       { id: "d0111a", slot: "after", sub: "eng", min: 60, pts: 35, title: "英文卷三：1 份限時聆聽／綜合熱身", detail: "考完中文，休息過後再做。" }
     ]},
-    { date: "2027-01-12", stage: 4, exams: ["2027-01-12"], tasks: [
+    { date: "2027-01-12", stage: 5, exams: ["2027-01-12"], tasks: [
       { id: "d0112a", slot: "after", sub: "ict", min: 90, pts: 45, title: "ICT X1：B1–B3 高頻筆記 ＋ D1–D4 流程圖／偽代碼／陣列", detail: "考完英文卷三，休息過後再做。" }
     ]},
-    { date: "2027-01-13", stage: 4, exams: [], tasks: [
+    { date: "2027-01-13", stage: 5, exams: [], tasks: [
       { id: "d0113a", slot: "after", sub: "ict", min: 90, pts: 45, title: "AM：ICT X1 D5–D6 追蹤表／除錯模擬 ＋ B1–B3 選擇題核對", detail: "全日空檔，上午做 ICT。" },
       { id: "d0113b", slot: "after", sub: "eng", min: 90, pts: 45, title: "PM：英文卷二 1 篇 Part A（200w）＋ 1 篇 Part B speech 大綱（400w）", detail: "下午轉英文卷二。" }
     ]},
-    { date: "2027-01-14", stage: 4, exams: ["2027-01-14"], tasks: [
+    { date: "2027-01-14", stage: 5, exams: ["2027-01-14"], tasks: [
       { id: "d0114a", slot: "after", sub: "csd", min: 60, pts: 35, title: "公社：1h 輕鬆讀筆記", detail: "連續考兩科後充分休息（30 分鐘空檔記住帶水及小食），之後輕鬆讀。" }
     ]},
-    { date: "2027-01-15", stage: 4, exams: [], tasks: [
+    { date: "2027-01-15", stage: 5, exams: [], tasks: [
       { id: "d0115a", slot: "after", sub: "csd", min: 90, pts: 45, title: "AM：公社 資料回應題操練", detail: "全日空檔，上午做公社。" },
       { id: "d0115b", slot: "after", sub: "eng", min: 60, pts: 35, title: "PM：英文口試（3 份 10m 準備紙 ＋ 1m 回應）" },
       { id: "d0115c", slot: "after", sub: "bafs", min: 60, pts: 35, title: "BAFS：1h 折舊／存貨熱身" }
     ]},
-    { date: "2027-01-16", stage: 4, exams: [], tasks: [
+    { date: "2027-01-16", stage: 5, exams: [], tasks: [
       { id: "d0116a", slot: "after", sub: "bafs", min: 120, pts: 55, title: "BAFS：完整操練 合夥＋往來帳＋損益表＋財務狀況表" },
       { id: "d0116b", slot: "after", sub: "csd", min: 45, pts: 30, title: "公社：重溫工作紙" }
     ]},
-    { date: "2027-01-17", stage: 4, exams: [], tasks: [
+    { date: "2027-01-17", stage: 5, exams: [], tasks: [
       { id: "d0117a", slot: "after", sub: "csd", min: 45, pts: 30, title: "公社：重點摘要快覽" },
       { id: "d0117b", slot: "after", sub: "eng", min: 30, pts: 20, title: "英文口試：30m 開聲熱身及過渡語句" }
     ]},
-    { date: "2027-01-18", stage: 4, exams: ["2027-01-18"], tasks: [
+    { date: "2027-01-18", stage: 5, exams: ["2027-01-18"], tasks: [
       { id: "d0118a", slot: "after", sub: "eng", min: 90, pts: 45, title: "英文卷一：1 份限時 Part A+B 閱讀篇章 ＋ 檢討詞彙陷阱", detail: "公社及口試之後，休息過後再做。" }
     ]},
-    { date: "2027-01-19", stage: 4, exams: ["2027-01-19"], tasks: [
+    { date: "2027-01-19", stage: 5, exams: ["2027-01-19"], tasks: [
       { id: "d0119a", slot: "after", sub: "bafs", min: 120, pts: 55, title: "BAFS 全面衝刺：重溫全部 7 個範疇 ＋ 核對錯題簿", detail: "考完英文卷一後做。" },
       { id: "d0119b", slot: "prep", sub: "prep", min: 15, pts: 15, title: "早睡（明日 8:30 BAFS）" }
     ]},
-    { date: "2027-01-20", stage: 4, exams: ["2027-01-20"], tasks: [
+    { date: "2027-01-20", stage: 5, exams: ["2027-01-20"], tasks: [
       { id: "d0120a", slot: "prep", sub: "other", min: 0, pts: 50, title: "考完 BAFS：好好放鬆，恭喜完成整個考試！" }
     ]}
   ]

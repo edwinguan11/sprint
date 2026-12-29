@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sprint-v15';
+const CACHE_NAME = 'sprint-v16';
 const CORE_ASSETS = [
   './',
   './index.html',
